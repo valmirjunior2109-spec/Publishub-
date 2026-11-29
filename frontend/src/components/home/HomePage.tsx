@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Bot, ClipboardList, ExternalLink, Globe, ScanEye, TriangleAlert } from "lucide-react";
+import { ArrowRight, Bot, Check, ClipboardList, ExternalLink, Globe, ScanEye, TriangleAlert } from "lucide-react";
 import { CheckStatsLine } from "@/components/check/CheckStatsLine";
 import { FaqList } from "@/components/FaqList";
 import { FeedbackForm } from "@/components/FeedbackForm";
@@ -10,6 +10,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { PixelIcon } from "@/components/ui/Pixel";
 import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutButton";
 import { FoundingPriceAmount, FoundingPriceText } from "@/components/waitlist/FoundingPrice";
+import { FoundingSpots } from "@/components/waitlist/FoundingSpots";
 import { StillworksBanner } from "@/components/waitlist/StillworksBanner";
 import { WaitlistCount } from "@/components/waitlist/WaitlistCount";
 import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
@@ -228,6 +229,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.founding.title}
             </h2>
             <p className="mt-4 text-lg text-muted">{t.founding.sub}</p>
+            <FoundingSpots locale={locale} className="mt-4 justify-center" />
           </Reveal>
           <div className="relative mx-auto mt-12 flex max-w-2xl flex-col rounded-md border-2 border-action bg-card p-6 shadow-pixel-lg sm:p-8">
             <p className="absolute -top-4 left-6 inline-flex items-center gap-2 border-2 border-action bg-bg px-3 py-0.5 font-pixel text-sm uppercase tracking-[0.06em] text-accent">
@@ -249,6 +251,15 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <span aria-hidden="true" className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center text-accent">
                     <PixelIcon name="star" size={14} />
                   </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 font-semibold text-muted">{t.founding.launchTitle}</p>
+            <ul className="mt-3 grid gap-2 text-[15px] text-muted">
+              {t.founding.launchPerks.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
                   {item}
                 </li>
               ))}

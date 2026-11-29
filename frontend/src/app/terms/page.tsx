@@ -46,7 +46,12 @@ export default function TermsPage() {
           subscription is active while the product is in development.
         </li>
         <li>
-          <strong>No immediate access.</strong> A reservation doesn&apos;t give you access to the product now. You get early access when it launches. We haven&apos;t set a launch date.
+          <strong>No immediate access to the automated product.</strong> A reservation doesn&apos;t give you access to the automated product now. You get early access when it launches. We haven&apos;t set a launch date.
+        </li>
+        <li>
+          <strong>Manual checks before launch.</strong> Until launch, the founder checks up to 5 flows of your app by hand: a first report after a short call, then a re-check about once a week and after deploys you tell us
+          about. These checks are free, best effort and read-only unless you give us a test account. They are not a guaranteed monitoring service, and we may pause them with notice. There are {FOUNDING_TERMS.spots}{" "}
+          Founding Customer spots; canceling a reservation frees the spot.
         </li>
         <li>
           <strong>When billing starts.</strong> When the product launches, we email you at least {FOUNDING_TERMS.noticeDays} days before your first charge, with the exact date and amount. Recurring monthly billing at the founding

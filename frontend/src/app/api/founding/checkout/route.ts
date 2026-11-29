@@ -1,5 +1,6 @@
 import { ConfigError } from "@/lib/server/db";
 import { EMAIL_RE, errorJson, json } from "@/lib/server/request";
+import { foundingSpots } from "@/lib/server/founding";
 import { foundingCustomersPriceId, stripe } from "@/lib/server/stripe";
 import { cleanUtm, crossSite, readJson } from "@/lib/server/waitlist";
 import { FOUNDING_CUSTOMERS_PRODUCT, FOUNDING_TERMS, formatFoundingPrice, PAYMENT_SUCCESS_PATH, PRICING_ANCHOR } from "@/lib/founding";
@@ -24,6 +25,12 @@ export async function POST(request: Request) {
   const pt = body.locale === "pt";
   const priceId = foundingCustomersPriceId();
 
+  // as vagas são limitadas porque o "agora" é feito à mão. Se o banco não responder, não bloqueia ninguém.
+  const spots = await foundingSpots();
+  if (spots && spots.left <= 0) {
+    return errorJson("Founding Customer spots are full. Join the waitlist to hear when more open.", 409, "SOLD_OUT");
+  }
+
   try {
     // o preço que vai valer no lançamento: precisa ser recorrente e ativo (e o Checkout mostra o valor certo)
     const price = await stripe().prices.retrieve(priceId);
@@ -47,8 +54,8 @@ export async function POST(request: Request) {
       custom_text: {
         submit: {
           message: pt
-            ? `Você não será cobrado hoje. O Publishub ainda não está disponível. No lançamento, avisamos por e-mail pelo menos ${FOUNDING_TERMS.noticeDays} dias antes da primeira cobrança de ${amount}${per}, e você pode cancelar antes sem custo.`
-            : `You won't be charged today. Publishub isn't available yet. When it launches, we'll email you at least ${FOUNDING_TERMS.noticeDays} days before your first ${amount}${per} charge, and you can cancel before then at no cost.`,
+            ? `Você não será cobrado hoje. Em até 48 horas, te mando um e-mail para marcar a call e começar as verificações manuais. No lançamento do produto automático, avisamos por e-mail pelo menos ${FOUNDING_TERMS.noticeDays} dias antes da primeira cobrança de ${amount}${per}, e você pode cancelar antes sem custo.`
+            : `You won't be charged today. Within 48 hours, I'll email you to book a call and start the manual checks. When the automated product launches, we'll email you at least ${FOUNDING_TERMS.noticeDays} days before your first ${amount}${per} charge, and you can cancel before then at no cost.`,
         },
       },
       success_url: `${SITE_URL}${PAYMENT_SUCCESS_PATH}?session_id={CHECKOUT_SESSION_ID}`,
