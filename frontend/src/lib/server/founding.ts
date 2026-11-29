@@ -1,5 +1,5 @@
 import type Stripe from "stripe";
-import { FOUNDING_CUSTOMERS_PRODUCT } from "@/lib/founding";
+import { FOUNDING_CUSTOMERS_PRODUCT, FOUNDING_TERMS } from "@/lib/founding";
 import { db } from "./db";
 import { captureServer } from "./posthog";
 
@@ -101,5 +101,25 @@ export async function applyFoundingEvent(event: Stripe.Event): Promise<boolean> 
     }
     default:
       return false;
+  }
+}
+
+export interface FoundingSpots {
+  limit: number;
+  taken: number;
+  left: number;
+}
+
+/**
+ * Quantas das FOUNDING_TERMS.spots vagas já foram reservadas (reservas ativas ou já ativadas; canceladas liberam a vaga).
+ * null quando o banco não responde: aí o site mostra só o limite, e o checkout não bloqueia ninguém por causa disso.
+ */
+export async function foundingSpots(): Promise<FoundingSpots | null> {
+  try {
+    const { count, error } = await db().from("founding_commitments").select("id", { count: "exact", head: true }).in("status", ["reserved", "activated"]);
+    if (error || typeof count !== "number") return null;
+    return { limit: FOUNDING_TERMS.spots, taken: count, left: Math.max(0, FOUNDING_TERMS.spots - count) };
+  } catch {
+    return null;
   }
 }

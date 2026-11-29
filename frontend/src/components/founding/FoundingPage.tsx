@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { FaqList } from "@/components/FaqList";
@@ -5,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { PixelIcon } from "@/components/ui/Pixel";
 import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutButton";
 import { FoundingPriceAmount, FoundingPriceText } from "@/components/waitlist/FoundingPrice";
+import { FoundingSpots } from "@/components/waitlist/FoundingSpots";
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { FOUNDING_COPY } from "@/content/founding";
 import { FOUNDING_TERMS_ANCHOR } from "@/lib/founding";
@@ -12,7 +14,7 @@ import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 
 /**
  * A página do Founding Customers nos dois idiomas. O botão de reserva abre o Stripe Checkout (US$ 0 hoje); o preço
- * vem do Stripe (FoundingPrice), então a página continua estática.
+ * vem do Stripe (FoundingPrice) e as vagas restantes do banco (FoundingSpots), então a página continua estática.
  */
 export function FoundingPage({ locale }: { locale: Locale }) {
   const t = FOUNDING_COPY[locale];
@@ -27,6 +29,7 @@ export function FoundingPage({ locale }: { locale: Locale }) {
         <div aria-hidden="true" className="landing-beam" />
         <div className="container-page relative pb-16 pt-14 text-center sm:pb-20 sm:pt-20">
           <p className="eyebrow justify-center">{t.hero.eyebrow}</p>
+          <FoundingSpots locale={locale} className="mt-4 justify-center" />
           <h1 id="founding-heading" className="mx-auto mt-4 max-w-3xl text-[2.4rem] font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
             {t.hero.title}
           </h1>
@@ -56,23 +59,32 @@ export function FoundingPage({ locale }: { locale: Locale }) {
         </Reveal>
       </section>
 
-      {/* ---------- 3. o que você recebe (quando lançar) ---------- */}
+      {/* ---------- 3. o que você recebe: agora (à mão) e no lançamento (automático) ---------- */}
       <section aria-labelledby="perks-heading" className="border-y border-line bg-surface">
         <div className="container-page py-16 sm:py-24">
           <h2 id="perks-heading" className="text-3xl font-bold sm:text-[2.5rem] sm:leading-[1.1]">
             {t.perks.title}
           </h2>
-          <p className="mt-3 text-lg text-muted">{t.perks.lead}</p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {t.perks.items.map((item) => (
-              <li key={item} className="flex items-start gap-3 rounded-md border border-line bg-card p-4">
-                <span aria-hidden="true" className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center text-accent">
-                  <PixelIcon name="star" size={14} />
-                </span>
-                {item}
-              </li>
+          <div className="mt-8 grid gap-8 lg:grid-cols-2">
+            {[
+              { title: t.perks.nowTitle, items: t.perks.nowItems, now: true },
+              { title: t.perks.launchTitle, items: t.perks.launchItems, now: false },
+            ].map((group) => (
+              <div key={group.title}>
+                <h3 className={group.now ? "text-xl font-bold text-accent" : "text-xl font-bold"}>{group.title}</h3>
+                <ul className="mt-4 grid gap-3">
+                  {group.items.map((item) => (
+                    <li key={item} className={group.now ? "flex items-start gap-3 rounded-md border-2 border-action bg-card p-4" : "flex items-start gap-3 rounded-md border border-line bg-card p-4"}>
+                      <span aria-hidden="true" className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center text-accent">
+                        <PixelIcon name="star" size={14} />
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
           <div className="mt-8 max-w-2xl border-l-4 border-action bg-accent-soft px-4 py-3 text-[15px]">
             <p className="font-semibold">{t.perks.zero}</p>
             <p className="mt-1">{t.perks.notYet}</p>
@@ -103,6 +115,23 @@ export function FoundingPage({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ---------- quem faz as verificações até o lançamento: o fundador ---------- */}
+      <section aria-labelledby="founder-heading" className="container-page pb-16 sm:pb-24">
+        <div className="grid max-w-3xl gap-6 rounded-md border border-line-strong bg-card p-6 sm:grid-cols-[auto_1fr] sm:p-8">
+          <Image src="/founder/valmir.jpg" alt={t.founder.photoAlt} width={112} height={112} className="h-24 w-24 rounded-md border border-line-strong object-cover sm:h-28 sm:w-28" />
+          <div>
+            <h2 id="founder-heading" className="text-2xl font-bold sm:text-3xl">
+              {t.founder.title}
+            </h2>
+            <div className="mt-4 space-y-4 text-lg text-muted">
+              <p>{t.founder.p1}</p>
+              <p className="text-ink">{t.founder.p2}</p>
+            </div>
+            <p className="mt-5 font-semibold">{t.founder.sign}</p>
+          </div>
         </div>
       </section>
 
@@ -150,6 +179,7 @@ export function FoundingPage({ locale }: { locale: Locale }) {
         <h2 id="final-heading" className="text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]">
           {t.final.title}
         </h2>
+        <FoundingSpots locale={locale} className="mt-4 justify-center" />
         <div className="mx-auto mt-7 max-w-md">
           <FoundingCheckoutButton label={t.final.reserve} locale={locale} />
         </div>

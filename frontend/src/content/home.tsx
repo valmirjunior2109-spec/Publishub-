@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { FaqItem } from "@/components/FaqList";
-import { FOUNDING_PERKS, FOUNDING_PERKS_PT, FOUNDING_TERMS, STILLWORKS_URL } from "@/lib/founding";
+import { FOUNDING_PERKS_LAUNCH, FOUNDING_PERKS_LAUNCH_PT, FOUNDING_PERKS_NOW, FOUNDING_PERKS_NOW_PT, FOUNDING_TERMS, STILLWORKS_URL } from "@/lib/founding";
 import type { Locale } from "@/lib/i18n";
 import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
@@ -92,15 +92,17 @@ const en = {
   },
   founding: {
     eyebrow: "Founding Customers",
-    title: "Reserve your Founding Customer spot.",
-    sub: "For people who want to protect the flows that can't break.",
+    title: "Know your sign-up broke before your users do.",
+    sub: `I'll personally map and check the 5 flows in your app that must never break, starting this week. ${FOUNDING_TERMS.spots} spots.`,
     badge: "Pre-launch",
     today: "$0 today",
     afterLaunch: "after launch",
-    perksTitle: "What you get when Publishub launches:",
-    perks: [...FOUNDING_PERKS] as string[],
-    zero: "Reserving costs $0 today. Nothing is charged before launch.",
-    notYet: `${SITE_NAME} isn't available yet. Reserving doesn't give you immediate access, and there's no launch date yet.`,
+    perksTitle: "Starting this week, done by me:",
+    perks: [...FOUNDING_PERKS_NOW] as string[],
+    launchTitle: `When ${SITE_NAME} launches, automated:`,
+    launchPerks: [...FOUNDING_PERKS_LAUNCH] as string[],
+    zero: "Reserving costs $0 today. Nothing is charged before launch, including the manual checks.",
+    notYet: `The automated product is still in development, with no launch date yet. Until then, I do the checks by hand, so there are only ${FOUNDING_TERMS.spots} spots.`,
     howTitle: "How the reservation works",
     step1: (
       <>
@@ -114,7 +116,7 @@ const en = {
     ) as ReactNode,
     step3a: "After that:",
     step3b: `, billed monthly at the founding price. Cancel anytime; your first payment is refundable on request within ${R} days.`,
-    reserve: "Reserve a Founding Customer spot",
+    reserve: "Claim a founding spot",
     details: "Everything about Founding Customers",
     secure: "Secure card storage by Stripe. Cancel anytime by emailing",
     terms: "Full terms",
@@ -264,15 +266,17 @@ const pt: HomeCopy = {
   },
   founding: {
     eyebrow: "Founding Customers",
-    title: "Reserve sua vaga de Founding Customer.",
-    sub: "Para quem quer proteger os fluxos que não podem quebrar.",
+    title: "Saiba que seu cadastro quebrou antes dos seus usuários.",
+    sub: `Eu mapeio e verifico pessoalmente os 5 fluxos do seu app que nunca podem quebrar, a partir desta semana. ${FOUNDING_TERMS.spots} vagas.`,
     badge: "Pré-lançamento",
     today: "US$ 0 hoje",
     afterLaunch: "depois do lançamento",
-    perksTitle: "O que você recebe quando a Publishub lançar:",
-    perks: [...FOUNDING_PERKS_PT] as string[],
-    zero: "A reserva é por US$ 0 hoje. Não haverá cobrança antes do lançamento.",
-    notYet: `A ${SITE_NAME} ainda não está disponível. A reserva não dá acesso imediato, e ainda não há data de lançamento.`,
+    perksTitle: "A partir desta semana, feito por mim:",
+    perks: [...FOUNDING_PERKS_NOW_PT] as string[],
+    launchTitle: `Quando a ${SITE_NAME} lançar, automático:`,
+    launchPerks: [...FOUNDING_PERKS_LAUNCH_PT] as string[],
+    zero: "A reserva é por US$ 0 hoje. Não haverá cobrança antes do lançamento, nem pelas verificações manuais.",
+    notYet: `O produto automático ainda está em desenvolvimento, sem data de lançamento. Até lá, eu faço as verificações à mão, por isso são só ${FOUNDING_TERMS.spots} vagas.`,
     howTitle: "Como a reserva funciona",
     step1: (
       <>
@@ -286,7 +290,7 @@ const pt: HomeCopy = {
     ) as ReactNode,
     step3a: "Depois disso:",
     step3b: `, cobrado por mês no preço de fundador. Cancele quando quiser; o primeiro pagamento é reembolsável a pedido em até ${R} dias.`,
-    reserve: "Reservar Founding Customer",
+    reserve: "Quero uma vaga de fundador",
     details: "Tudo sobre Founding Customers",
     secure: "Cartão guardado com segurança pelo Stripe. Cancele quando quiser pelo e-mail",
     terms: "Termos completos (em inglês)",

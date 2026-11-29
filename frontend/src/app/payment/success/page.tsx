@@ -53,7 +53,11 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
           <h2 className="mt-10 text-xl font-semibold">What happens next</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-6 text-[17px]">
             <li>
-              <strong>Until launch:</strong> nothing is charged and no subscription is running. Publishub isn&apos;t available yet, and we haven&apos;t set a launch date.
+              <strong>Within 48 hours:</strong> I&apos;ll email you to book a 20-minute call. We&apos;ll pick the 5 flows in your app that must never break, and you&apos;ll get your first report, with screenshots, that same week.
+            </li>
+            <li>
+              <strong>Until launch:</strong> I re-check your flows by hand every week, and after deploys you tell me about. Nothing is charged and no subscription is running. The automated product isn&apos;t
+              available yet, and we haven&apos;t set a launch date.
             </li>
             <li>
               <strong>At launch:</strong> we email you at least {FOUNDING_TERMS.noticeDays} days before your first charge, with the exact date. Changed your mind? Tell us before then and you pay nothing.
