@@ -10,34 +10,50 @@ export const FOUNDING_CUSTOMERS_PRODUCT = "founding_customers";
 export const DEFAULT_FOUNDING_CUSTOMERS_PRICE_ID = "price_1UaLsA2cdYlX3v8aM3XWVcLT";
 
 /**
- * Os termos do modelo pré-lançamento, num lugar só (o card, o Checkout, a página de sucesso e /terms leem daqui).
- * Hoje nada é cobrado: o cartão fica guardado no Stripe. No lançamento, avisamos por e-mail pelo menos
- * NOTICE_DAYS dias antes da primeira cobrança; quem desistir antes não paga nada. Depois disso, a primeira
- * mensalidade pode ser reembolsada a pedido em até REFUND_DAYS dias.
+ * Os termos do Founding Customers, num lugar só (o card, o Checkout, a página de sucesso e /terms leem daqui).
+ * Desde dezembro de 2026: a primeira verificação é grátis; quem assina paga a mensalidade a partir do dia em que
+ * assina, e a primeira mensalidade pode ser reembolsada a pedido em até REFUND_DAYS dias.
+ * noticeDays vale só para as reservas do modelo anterior (cartão guardado, US$ 0 até o lançamento): elas são
+ * avisadas pelo menos NOTICE_DAYS dias antes da primeira cobrança.
  *
- * spots: quantas vagas de Founding Customer existem. O "agora" é trabalho manual do fundador, então o limite
- * é real: /api/founding/spots conta as reservas e o checkout recusa quando acabam.
+ * spots: quantas vagas de Founding Customer existem. O serviço é manual até o produto automático lançar, então o
+ * limite é real: /api/founding/spots conta assinaturas ativas (e reservas antigas) e o checkout recusa quando acabam.
  */
 export const FOUNDING_TERMS = { noticeDays: 7, refundDays: 14, spots: 10 } as const;
 export const FOUNDING_TERMS_ANCHOR = "founding-customers";
 
 /**
- * O que um Founding Customer recebe, em duas partes. "Agora" é feito à mão pelo fundador desde a semana da
- * reserva: é o que faz a vaga valer algo antes de o produto existir. "No lançamento" é o produto automático.
+ * O funil do Founding Customers, em três partes (dezembro de 2026, depois dos comentários no Indie Hackers):
+ *   1. FOUNDING_FREE_STEPS: a primeira verificação, grátis e feita à mão. A pessoa manda a URL e os fluxos
+ *      (a call é opcional) e recebe o relatório com prints em até 48 horas. Pedido via /api/verification-request.
+ *   2. FOUNDING_PERKS_NOW: o que a assinatura dá a partir do dia em que a pessoa assina (cobrada já, não "no lançamento").
+ *   3. FOUNDING_PERKS_LAUNCH: o produto automático, que entra na mesma assinatura quando lançar.
  * O card da home e a página /founding leem daqui.
  */
+export const FOUNDING_FREE_STEPS = [
+  "Send me your app's URL and the flows that matter most. A call is optional.",
+  "I test those flows by hand on your live app, or on a preview URL if you prefer.",
+  "Within 48 hours you get a report with screenshots of every step, and how to reproduce anything that failed.",
+] as const;
+
+export const FOUNDING_FREE_STEPS_PT = [
+  "Você me manda a URL do seu app e os fluxos que mais importam. A call é opcional.",
+  "Eu testo esses fluxos à mão no seu app em produção, ou numa URL de preview, se preferir.",
+  "Em até 48 horas você recebe um relatório com prints de cada passo e como reproduzir o que falhou.",
+] as const;
+
 export const FOUNDING_PERKS_NOW = [
-  "A 20-minute call with the founder to map the 5 flows in your app that must never break",
-  "Those flows tested by hand on your live app, with a report and screenshots, the same week",
-  "A re-check every week, and after any deploy you tell me about, until launch",
-  "A personal email from me if something breaks, with what failed and how to reproduce it",
+  "Up to 5 critical flows re-checked by hand every week, on production or a preview URL",
+  "A re-check after any deploy you tell me about",
+  "An email from me when something breaks, with screenshots and steps to reproduce",
+  "The founding price, locked for as long as you stay",
 ] as const;
 
 export const FOUNDING_PERKS_NOW_PT = [
-  "Uma call de 20 minutos com o fundador para mapear os 5 fluxos do seu app que nunca podem quebrar",
-  "Esses fluxos testados à mão no seu app em produção, com relatório e prints, na mesma semana",
-  "Uma nova verificação toda semana, e depois de cada deploy que você me avisar, até o lançamento",
-  "Um e-mail meu se algo quebrar, com o que falhou e como reproduzir",
+  "Até 5 fluxos críticos verificados à mão toda semana, em produção ou numa URL de preview",
+  "Uma nova verificação depois de cada deploy que você me avisar",
+  "Um e-mail meu quando algo quebrar, com prints e os passos para reproduzir",
+  "O preço de fundador, travado enquanto você continuar",
 ] as const;
 
 export const FOUNDING_PERKS_LAUNCH = [
@@ -45,7 +61,6 @@ export const FOUNDING_PERKS_LAUNCH = [
   "An alert when a flow breaks, only after it fails twice in a row",
   "Each run compared with your last working version",
   "No terminal or CI needed: works for Lovable, Bolt and v0 apps too",
-  "The founding price, locked for as long as you stay",
 ] as const;
 
 export const FOUNDING_PERKS_LAUNCH_PT = [
@@ -53,8 +68,10 @@ export const FOUNDING_PERKS_LAUNCH_PT = [
   "Um alerta quando um fluxo quebra, só depois de falhar duas vezes seguidas",
   "Cada execução comparada com a última versão que funcionava",
   "Sem terminal nem CI: funciona também para apps feitos no Lovable, Bolt e v0",
-  "O preço de fundador, travado enquanto você continuar",
 ] as const;
+
+/** A âncora do formulário da primeira verificação grátis na página /founding. */
+export const FREE_CHECK_ANCHOR = "free-check";
 
 /** Onde mora o núcleo open source. */
 export const STILLWORKS_URL = "https://github.com/valmirjunior2109-spec/stillworks";

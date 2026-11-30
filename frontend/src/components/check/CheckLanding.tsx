@@ -53,9 +53,9 @@ const en = {
     { title: "Delete it anytime", text: "From the browser you used, delete the report and its screenshots with one click." },
   ],
   fullTitle: "Don't let your next bug be found by a user.",
-  fullText: `The free check looks at your public pages once. ${SITE_NAME} is building continuous checks of the flows that can't break, like sign-up, login and checkout. Join the waitlist to follow the launch, or reserve a Founding Customer spot.`,
+  fullText: `The free check looks at your public pages once. ${SITE_NAME} is building continuous checks of the flows that can't break, like sign-up, login and checkout. Join the waitlist to follow the launch, or ask for a free manual check of those flows.`,
   join: "Join the waitlist",
-  founding: "Reserve a Founding Customer spot",
+  founding: "Get a free manual check",
   faqTitle: "Questions",
   faq: [
     {
@@ -123,9 +123,9 @@ const pt: CheckCopy = {
     { title: "Apague quando quiser", text: "No navegador que você usou, apague o relatório e as capturas de tela com um clique." },
   ],
   fullTitle: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
-  fullText: `O teste grátis olha suas páginas públicas uma vez. A ${SITE_NAME} está desenvolvendo a verificação contínua dos fluxos que não podem quebrar, como cadastro, login e checkout. Entre na waitlist para acompanhar o lançamento, ou reserve uma vaga de Founding Customer.`,
+  fullText: `O teste grátis olha suas páginas públicas uma vez. A ${SITE_NAME} está desenvolvendo a verificação contínua dos fluxos que não podem quebrar, como cadastro, login e checkout. Entre na waitlist para acompanhar o lançamento, ou peça uma verificação manual grátis desses fluxos.`,
   join: "Entrar na waitlist",
-  founding: "Reservar Founding Customer",
+  founding: "Pedir verificação manual grátis",
   faqTitle: "Dúvidas",
   faq: [
     {

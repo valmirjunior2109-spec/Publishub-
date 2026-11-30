@@ -12,7 +12,7 @@ export default function TermsPage() {
       <h2>The service</h2>
       <p>
         {SITE_NAME} is building a verification product for applications built with AI coding tools: it is planned to run real user journeys in a browser and report broken flows and regressions. That product is in development
-        and not available yet. Today getpublishub.com offers Publishub Check (a free app check), Publishub Monitor (a daily check of public pages, in beta), an early-access waitlist and the Founding Customers reservation described below.
+        and not available yet. Today getpublishub.com offers Publishub Check (a free app check), Publishub Monitor (a daily check of public pages, in beta), an early-access waitlist and the Founding Customers plan described below.
       </p>
       <h2>Acceptable use</h2>
       <ul>
@@ -38,35 +38,32 @@ export default function TermsPage() {
       </p>
       <h2 id={FOUNDING_TERMS_ANCHOR}>Founding Customers (Publishub for AI-generated code)</h2>
       <p>
-        {SITE_NAME}&apos;s verification product for AI-generated code is in development and not available yet. Founding Customers is a reservation for it, under these terms:
+        {SITE_NAME}&apos;s automated verification product for AI-generated code is in development and not available yet. Until it launches, Founding Customers get manual checks done by the founder, under these terms:
       </p>
       <ul>
         <li>
-          <strong>No charge before launch.</strong> Reserving stores your card with Stripe, our payment processor, and authorizes future charges for the Founding Customers subscription. You are charged $0 when you reserve, and no
-          subscription is active while the product is in development.
+          <strong>Free first check.</strong> You can ask for one free manual check of your app by sending its URL and the flows you care about. No card is needed. We aim to send the report within 48 hours, but it is best effort.
         </li>
         <li>
-          <strong>No immediate access to the automated product.</strong> A reservation doesn&apos;t give you access to the automated product now. You get early access when it launches. We haven&apos;t set a launch date.
+          <strong>The founding plan.</strong> If you subscribe, you are charged the founding price shown on our site and in checkout on the day you subscribe, and then monthly. Stripe, our payment processor, handles the payment.
         </li>
         <li>
-          <strong>Manual checks before launch.</strong> Until launch, the founder checks up to 5 flows of your app by hand: a first report after a short call, then a re-check about once a week and after deploys you tell us
-          about. These checks are free, best effort and read-only unless you give us a test account. They are not a guaranteed monitoring service, and we may pause them with notice. There are {FOUNDING_TERMS.spots}{" "}
-          Founding Customer spots; canceling a reservation frees the spot.
+          <strong>What the plan includes before launch.</strong> The founder checks up to 5 flows of your app by hand, about once a week and after deploys you tell us about, on production or a preview URL, and emails you when
+          something breaks. These checks are best effort and read-only unless you give us a test account. They are not a guaranteed monitoring service. There are {FOUNDING_TERMS.spots} Founding Customer spots.
         </li>
         <li>
-          <strong>When billing starts.</strong> When the product launches, we email you at least {FOUNDING_TERMS.noticeDays} days before your first charge, with the exact date and amount. Recurring monthly billing at the founding
-          price, shown on our pricing section and in checkout, starts on that date.
+          <strong>No immediate access to the automated product.</strong> We haven&apos;t set a launch date. When the automated product launches, it is included in your founding plan at the same price.
         </li>
         <li>
-          <strong>Cancel before launch at no cost.</strong> You can cancel your reservation anytime before your first charge by emailing <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. We then remove your stored card and you
-          pay nothing.
-        </li>
-        <li>
-          <strong>After billing starts.</strong> The subscription renews monthly until you cancel. You can cancel anytime by email; cancellation takes effect at the end of the current billing period. Your first payment is refundable on
-          request within {FOUNDING_TERMS.refundDays} days of the charge.
+          <strong>Cancel anytime.</strong> Cancel by emailing <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>; cancellation takes effect at the end of the current billing period. Your first payment is refundable on request
+          within {FOUNDING_TERMS.refundDays} days of the charge. If we ever stop doing the manual checks before the automated product launches, we will tell you and cancel your subscription.
         </li>
         <li>
           <strong>Founding price.</strong> The founding price stays the same for as long as your Founding Customers subscription stays active. If you cancel and come back later, current prices apply.
+        </li>
+        <li>
+          <strong>Reservations made before December 2026.</strong> If you reserved a spot under the earlier model (card stored, $0 charged), nothing changes for you: you are charged nothing before launch, we email you at least{" "}
+          {FOUNDING_TERMS.noticeDays} days before your first charge, and you can cancel before then at no cost.
         </li>
       </ul>
       <h2>Discontinued accessibility scanner and its $49 reservation</h2>

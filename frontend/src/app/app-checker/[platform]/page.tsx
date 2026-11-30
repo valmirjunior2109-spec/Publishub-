@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FOUNDING_PATH, FREE_CHECK_ANCHOR } from "@/lib/founding";
 import { notFound } from "next/navigation";
 import { AlertTriangle, EyeOff, MousePointerClick, ShieldCheck, Trash2 } from "lucide-react";
 import { CheckForm } from "@/components/check/CheckForm";
@@ -137,8 +138,8 @@ export default async function PlatformCheckerPage({ params }: { params: Promise<
             <Link href="/#early-access" data-cta={`platform_${platform.slug}_join`} className={buttonClasses("primary", "lg")}>
               Join the waitlist
             </Link>
-            <Link href="/#pricing" data-cta={`platform_${platform.slug}_founding`} className={buttonClasses("secondary", "lg")}>
-              Founding Customers: $0 today
+            <Link href={`${FOUNDING_PATH}#${FREE_CHECK_ANCHOR}`} data-cta={`platform_${platform.slug}_founding`} className={buttonClasses("secondary", "lg")}>
+              Get a free manual check
             </Link>
           </div>
         </div>

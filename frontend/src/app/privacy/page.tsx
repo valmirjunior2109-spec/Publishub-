@@ -32,13 +32,14 @@ export default function PrivacyPage() {
           If you run a free app check: the URL you enter, the results of the check (errors, failed requests and the addresses of the pages we opened) and screenshots of the public pages we opened. Anyone with
           the report&apos;s link can view it, and you can delete it, with its screenshots, from the browser you used to run the check.
         </li>
-        <li>If you reserve a Founding Customers spot: your card is collected and stored by Stripe. We receive your email, the reservation and payment status, never your full card number.</li>
+        <li>If you ask for a free check: your email, your app&apos;s URL, the flows you want checked, whether your app has paying users, and any note you add.</li>
+        <li>If you subscribe to the Founding Customers plan: your card is collected and stored by Stripe. We receive your email and the subscription and payment status, never your full card number.</li>
         <li>Usage analytics (pages viewed and key actions such as joining the waitlist) through PostHog, without collecting the content of form fields.</li>
       </ul>
       <h2>How we use it</h2>
       <ul>
         <li>To send waitlist members early-access invitations and product updates. Every message lets you unsubscribe.</li>
-        <li>To manage your Founding Customers reservation and contact you about it, including before any charge.</li>
+        <li>To run the manual checks you ask for, send you their reports, and manage your Founding Customers plan.</li>
         <li>To run free app checks and show their reports.</li>
         <li>To place you on the waitlist and credit referrals to the person who referred you.</li>
         <li>To prevent abuse and improve the product.</li>
@@ -50,7 +51,7 @@ export default function PrivacyPage() {
       </p>
       <h2>Retention and your rights</h2>
       <p>
-        We keep waitlist, reservation and free check data for as long as they&apos;re useful for the service, and payment records as required by law. Data from our discontinued accessibility scanner (scanned store URLs, scan
+        We keep waitlist, Founding Customers and free check data for as long as they&apos;re useful for the service, and payment records as required by law. Data from our discontinued accessibility scanner (scanned store URLs, scan
         results and the emails left to see reports) is no longer collected and is kept only as an archive until it is deleted. You can ask us to access, correct or delete your personal information, or to stop contacting you, by emailing{" "}
         <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. If you&apos;re in the EU or UK, you also have rights under the GDPR, including the right to complain to your local data protection authority.
       </p>

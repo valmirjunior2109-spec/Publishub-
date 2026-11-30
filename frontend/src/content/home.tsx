@@ -9,12 +9,11 @@ import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
  * Os textos da home nos dois idiomas. A estrutura (seções, ícones, componentes) fica em components/home/HomePage.tsx;
  * aqui só o que se lê. O português não é tradução palavra por palavra: é o mesmo argumento, escrito para quem lê em português.
  *
- * Regra de honestidade: hoje existe o teste grátis (/check, páginas públicas, só leitura), a lista de espera, a reserva
- * Founding e o stillworks. Jornadas com login, verificação contínua, comparação entre versões e alertas estão em
+ * Regra de honestidade: hoje existe o teste grátis (/check, páginas públicas, só leitura), a lista de espera, o plano
+ * Founding (verificação manual feita pelo fundador) e o stillworks. Jornadas automáticas com login, verificação contínua, comparação entre versões e alertas estão em
  * desenvolvimento, e o texto sempre diz isso.
  */
 
-const N = FOUNDING_TERMS.noticeDays;
 const R = FOUNDING_TERMS.refundDays;
 
 const en = {
@@ -28,7 +27,7 @@ const en = {
     h1: "Don't let your next bug be found by a user.",
     sub: "Publishub is being built to check the journeys your users actually take (sign-up, login and checkout) and tell you before they hit the problem.",
     check: "Check my app free",
-    founding: "Reserve a Founding Customer spot",
+    founding: "Get a free manual check",
     stillworks: "See stillworks on GitHub",
     waitlistLead: "Or just follow the launch: join the free waitlist.",
     waitlistSubmit: "Join the waitlist",
@@ -93,32 +92,32 @@ const en = {
   founding: {
     eyebrow: "Founding Customers",
     title: "Know your sign-up broke before your users do.",
-    sub: `I'll personally map and check the 5 flows in your app that must never break, starting this week. ${FOUNDING_TERMS.spots} spots.`,
+    sub: "Send me your app's URL. I'll test the flows that matter by hand and email you a report with screenshots within 48 hours. Free.",
     badge: "Pre-launch",
-    today: "$0 today",
-    afterLaunch: "after launch",
-    perksTitle: "Starting this week, done by me:",
+    today: "First check free",
+    per: "if you want weekly checks",
+    perksTitle: "The founding plan, from the day you subscribe, done by me:",
     perks: [...FOUNDING_PERKS_NOW] as string[],
     launchTitle: `When ${SITE_NAME} launches, automated:`,
     launchPerks: [...FOUNDING_PERKS_LAUNCH] as string[],
-    zero: "Reserving costs $0 today. Nothing is charged before launch, including the manual checks.",
-    notYet: `The automated product is still in development, with no launch date yet. Until then, I do the checks by hand, so there are only ${FOUNDING_TERMS.spots} spots.`,
-    howTitle: "How the reservation works",
+    zero: "The first check is free: no card, no call needed.",
+    notYet: `The automated product is still in development, with no launch date yet. Until then, I do the checks by hand, so there are only ${FOUNDING_TERMS.spots} founding spots.`,
+    howTitle: "How it works",
     step1: (
       <>
-        <strong>Today:</strong> reserve your spot with your card. Stripe stores it securely and <strong>you&apos;re charged $0</strong>. No subscription starts.
+        <strong>Free first check:</strong> send the URL and the flows that matter. You get a report with screenshots within 48 hours.
       </>
     ) as ReactNode,
     step2: (
       <>
-        <strong>At launch:</strong> we email you at least {N} days before your first charge, with the exact date. Cancel before then and you pay nothing.
+        <strong>If it&apos;s useful:</strong> subscribe to the founding plan and I keep checking every week, by hand, until the automated product launches.
       </>
     ) as ReactNode,
-    step3a: "After that:",
-    step3b: `, billed monthly at the founding price. Cancel anytime; your first payment is refundable on request within ${R} days.`,
-    reserve: "Claim a founding spot",
+    step3a: "The founding plan:",
+    step3b: `, charged from the day you subscribe. Cancel anytime; your first payment is refundable on request within ${R} days.`,
+    reserve: "Get my free first check",
     details: "Everything about Founding Customers",
-    secure: "Secure card storage by Stripe. Cancel anytime by emailing",
+    secure: "Secure payments by Stripe. Cancel anytime by emailing",
     terms: "Full terms",
   },
   stillworks: {
@@ -161,8 +160,8 @@ const en = {
       a: "For public pages, now: after a free check, turn on the daily check from your report and you'll get an email only when something new breaks (beta). Continuous checks of sign-up, login and checkout are still in development, with no launch date yet; join the waitlist to follow it.",
     },
     {
-      q: "Does the Founding Customer reservation charge anything today?",
-      a: `No. Reserving stores your card securely with Stripe and charges $0, and no subscription starts. When Publishub launches, we'll email you at least ${N} days before your first charge. Cancel before then and you pay nothing. After that, the founding price is billed monthly, you can cancel anytime, and your first payment is refundable on request within ${R} days.`,
+      q: "What does a Founding Customer pay?",
+      a: `The first check is free, with no card. If you want weekly checks after that, the founding plan is charged from the day you subscribe, monthly. Cancel anytime; your first payment is refundable on request within ${R} days. When the automated product launches, it's included at the same price.`,
     },
     {
       q: "Will it touch my production database?",
@@ -180,9 +179,9 @@ const en = {
   ] as FaqItem[],
   final: {
     title: "Ship with more confidence.",
-    text: "Check your app's public pages now. Then reserve a Founding Customer spot to protect the flows that can't break.",
+    text: "Check your app's public pages now. Then get a free manual check of the flows that can't break.",
     check: "Check my app free",
-    founding: "Reserve a Founding Customer spot",
+    founding: "Get a free manual check",
     waitlistTitle: "Just want to follow the launch?",
     waitlistText: "Join the free waitlist. Only launch emails, unsubscribe anytime.",
     submit: "Join the waitlist",
@@ -202,7 +201,7 @@ const pt: HomeCopy = {
     h1: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
     sub: "A Publishub está sendo construída para verificar as jornadas que seus usuários realmente fazem (cadastro, login e checkout) e avisar você antes que eles descubram o problema.",
     check: "Testar meu app grátis",
-    founding: "Reservar Founding Customer",
+    founding: "Pedir verificação manual grátis",
     stillworks: "Ver o stillworks no GitHub",
     waitlistLead: "Ou só acompanhe o lançamento: entre na waitlist grátis.",
     waitlistSubmit: "Entrar na waitlist",
@@ -267,32 +266,32 @@ const pt: HomeCopy = {
   founding: {
     eyebrow: "Founding Customers",
     title: "Saiba que seu cadastro quebrou antes dos seus usuários.",
-    sub: `Eu mapeio e verifico pessoalmente os 5 fluxos do seu app que nunca podem quebrar, a partir desta semana. ${FOUNDING_TERMS.spots} vagas.`,
+    sub: "Me mande a URL do seu app. Eu testo à mão os fluxos que importam e te mando por e-mail um relatório com prints em até 48 horas. Grátis.",
     badge: "Pré-lançamento",
-    today: "US$ 0 hoje",
-    afterLaunch: "depois do lançamento",
-    perksTitle: "A partir desta semana, feito por mim:",
+    today: "1ª verificação grátis",
+    per: "se quiser verificação semanal",
+    perksTitle: "O plano de fundador, a partir do dia em que você assina, feito por mim:",
     perks: [...FOUNDING_PERKS_NOW_PT] as string[],
     launchTitle: `Quando a ${SITE_NAME} lançar, automático:`,
     launchPerks: [...FOUNDING_PERKS_LAUNCH_PT] as string[],
-    zero: "A reserva é por US$ 0 hoje. Não haverá cobrança antes do lançamento, nem pelas verificações manuais.",
-    notYet: `O produto automático ainda está em desenvolvimento, sem data de lançamento. Até lá, eu faço as verificações à mão, por isso são só ${FOUNDING_TERMS.spots} vagas.`,
-    howTitle: "Como a reserva funciona",
+    zero: "A primeira verificação é grátis: sem cartão e sem call.",
+    notYet: `O produto automático ainda está em desenvolvimento, sem data de lançamento. Até lá, eu faço as verificações à mão, por isso são só ${FOUNDING_TERMS.spots} vagas de fundador.`,
+    howTitle: "Como funciona",
     step1: (
       <>
-        <strong>Hoje:</strong> você reserva com o seu cartão. O Stripe guarda com segurança e <strong>cobra US$ 0</strong>. Nenhuma assinatura começa.
+        <strong>Primeira verificação grátis:</strong> mande a URL e os fluxos que importam. Você recebe um relatório com prints em até 48 horas.
       </>
     ) as ReactNode,
     step2: (
       <>
-        <strong>No lançamento:</strong> avisamos por e-mail pelo menos {N} dias antes da primeira cobrança, com a data exata. Cancele antes e você não paga nada.
+        <strong>Se for útil:</strong> assine o plano de fundador e eu continuo verificando toda semana, à mão, até o produto automático lançar.
       </>
     ) as ReactNode,
-    step3a: "Depois disso:",
-    step3b: `, cobrado por mês no preço de fundador. Cancele quando quiser; o primeiro pagamento é reembolsável a pedido em até ${R} dias.`,
-    reserve: "Quero uma vaga de fundador",
+    step3a: "O plano de fundador:",
+    step3b: `, cobrado a partir do dia em que você assina. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+    reserve: "Quero minha verificação grátis",
     details: "Tudo sobre Founding Customers",
-    secure: "Cartão guardado com segurança pelo Stripe. Cancele quando quiser pelo e-mail",
+    secure: "Pagamento seguro pelo Stripe. Cancele quando quiser pelo e-mail",
     terms: "Termos completos (em inglês)",
   },
   stillworks: {
@@ -335,8 +334,8 @@ const pt: HomeCopy = {
       a: "Para as páginas públicas, já: depois de um teste grátis, ligue a verificação diária no relatório e receba e-mail só quando algo novo quebrar (beta). A verificação contínua de cadastro, login e checkout ainda está em desenvolvimento, sem data de lançamento; entre na waitlist para acompanhar.",
     },
     {
-      q: "A reserva de Founding Customer cobra algo hoje?",
-      a: `Não. A reserva guarda seu cartão com segurança no Stripe e cobra US$ 0, e nenhuma assinatura começa. No lançamento, avisamos por e-mail pelo menos ${N} dias antes da primeira cobrança. Cancele antes e você não paga nada. Depois disso, o preço de fundador é cobrado por mês, você cancela quando quiser e o primeiro pagamento é reembolsável a pedido em até ${R} dias.`,
+      q: "Quanto paga um Founding Customer?",
+      a: `A primeira verificação é grátis, sem cartão. Se quiser verificação semanal depois, o plano de fundador é cobrado a partir do dia em que você assina, todo mês. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${R} dias. Quando o produto automático lançar, ele entra no mesmo preço.`,
     },
     {
       q: "Ela vai mexer no meu banco de dados em produção?",
@@ -354,9 +353,9 @@ const pt: HomeCopy = {
   ] as FaqItem[],
   final: {
     title: "Publique com mais confiança.",
-    text: "Teste as páginas públicas do seu app agora. Depois, reserve uma vaga de Founding Customer para proteger os fluxos que não podem quebrar.",
+    text: "Teste as páginas públicas do seu app agora. Depois, peça uma verificação manual grátis dos fluxos que não podem quebrar.",
     check: "Testar meu app grátis",
-    founding: "Reservar Founding Customer",
+    founding: "Pedir verificação manual grátis",
     waitlistTitle: "Só quer acompanhar o lançamento?",
     waitlistText: "Entre na waitlist grátis. Só e-mails sobre o lançamento, saia quando quiser.",
     submit: "Entrar na waitlist",
