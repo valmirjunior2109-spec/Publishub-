@@ -3,19 +3,17 @@ import { EMAIL_RE, errorJson, json } from "@/lib/server/request";
 import { foundingSpots } from "@/lib/server/founding";
 import { foundingCustomersPriceId, stripe } from "@/lib/server/stripe";
 import { cleanUtm, crossSite, readJson } from "@/lib/server/waitlist";
-import { FOUNDING_CUSTOMERS_PRODUCT, FOUNDING_TERMS, formatFoundingPrice, PAYMENT_SUCCESS_PATH, PRICING_ANCHOR } from "@/lib/founding";
+import { FOUNDING_CUSTOMERS_PRODUCT, FOUNDING_PATH, FOUNDING_TERMS, formatFoundingPrice, PAYMENT_SUCCESS_PATH } from "@/lib/founding";
 import { SITE_URL } from "@/lib/site";
 
 export const runtime = "nodejs";
 
 /**
- * POST { email?, utm? } → { url } do Stripe Checkout da RESERVA Founding Customers (modelo pré-lançamento).
+ * POST { email?, utm?, locale? } → { url } do Stripe Checkout da ASSINATURA Founding Customers.
  *
- * Modo "setup": o Stripe guarda o cartão, com autorização para cobranças futuras, e cria o cliente.
- * Nada é cobrado e nenhuma assinatura é criada agora. No lançamento, scripts/founding-activate.mjs cria a
- * assinatura com o preço recorrente (o mesmo Price ID), com a primeira cobrança no mínimo
- * FOUNDING_TERMS.noticeDays dias depois do aviso por e-mail.
- * Quem grava a reserva é o webhook (/api/stripe/webhook), nunca esta rota.
+ * Modo "subscription", cobrado no dia (desde dezembro de 2026; antes era uma reserva em modo "setup", US$ 0 até o
+ * lançamento). O serviço é a verificação manual semanal feita pelo fundador, que vira o produto automático quando
+ * lançar, sem mudar o preço. Quem grava a assinatura é o webhook (/api/stripe/webhook → founding_subscriptions).
  */
 export async function POST(request: Request) {
   if (crossSite(request)) return errorJson("Not allowed.", 403, "FORBIDDEN");
@@ -42,24 +40,21 @@ export async function POST(request: Request) {
 
     const metadata = { product: FOUNDING_CUSTOMERS_PRODUCT, price_id: priceId, ...utm };
     const session = await stripe().checkout.sessions.create({
-      mode: "setup",
-      // só cartão: é o meio que aceita cobranças futuras sem a pessoa presente (a assinatura no lançamento).
-      // Nesta versão da API o campo se chama allowed_payment_method_types (antes, payment_method_types).
-      allowed_payment_method_types: ["card"],
-      customer_creation: "always",
+      mode: "subscription",
+      line_items: [{ price: priceId, quantity: 1 }],
       customer_email: email,
       metadata,
-      setup_intent_data: { metadata, description: `Publishub Founding Customers reservation: ${amount}${per} after launch` },
+      subscription_data: { metadata, description: "Publishub Founding Customers: weekly manual checks until the automated product launches" },
       locale: pt ? "pt-BR" : "auto",
       custom_text: {
         submit: {
           message: pt
-            ? `Você não será cobrado hoje. Em até 48 horas, te mando um e-mail para marcar a call e começar as verificações manuais. No lançamento do produto automático, avisamos por e-mail pelo menos ${FOUNDING_TERMS.noticeDays} dias antes da primeira cobrança de ${amount}${per}, e você pode cancelar antes sem custo.`
-            : `You won't be charged today. Within 48 hours, I'll email you to book a call and start the manual checks. When the automated product launches, we'll email you at least ${FOUNDING_TERMS.noticeDays} days before your first ${amount}${per} charge, and you can cancel before then at no cost.`,
+            ? `Você paga ${amount}${per} a partir de hoje. Em até 48 horas, te mando um e-mail para combinar seus fluxos. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${FOUNDING_TERMS.refundDays} dias.`
+            : `You'll pay ${amount}${per} starting today. Within 48 hours, I'll email you to set up your flows. Cancel anytime; your first payment is refundable on request within ${FOUNDING_TERMS.refundDays} days.`,
         },
       },
       success_url: `${SITE_URL}${PAYMENT_SUCCESS_PATH}?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${SITE_URL}${pt ? "/pt" : "/"}#${PRICING_ANCHOR}`,
+      cancel_url: `${SITE_URL}${pt ? "/pt" : ""}${FOUNDING_PATH}`,
     });
     if (!session.url) return errorJson("Checkout is unavailable right now.", 502, "CHECKOUT_ERROR");
     return json({ url: session.url });

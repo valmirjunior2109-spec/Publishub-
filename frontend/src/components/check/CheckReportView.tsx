@@ -33,7 +33,6 @@ import { VerificationRequest } from "./VerificationRequest";
  */
 
 const POLL_MS = 2500;
-const N = FOUNDING_TERMS.noticeDays;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** O link do stillworks (GitHub) a partir do relatório, com a origem marcada. */
@@ -108,7 +107,7 @@ const COPY = {
     ],
     join: "Join the waitlist",
     founding: "Claim a founding spot",
-    foundingNote: `Reserving costs $0 today and nothing is charged before launch. At launch we email you at least ${N} days before any charge.`,
+    foundingNote: `The first manual check is free. The founding plan is charged only if you subscribe; cancel anytime, first payment refundable within ${FOUNDING_TERMS.refundDays} days.`,
     terms: "Terms",
     stillworks: "See stillworks on GitHub",
     stillworksText: "Build with Claude Code or Cursor? stillworks is the free, open-source version you run yourself, on your machine.",
@@ -182,7 +181,7 @@ const COPY = {
     ],
     join: "Entrar na waitlist",
     founding: "Quero uma vaga de fundador",
-    foundingNote: `A reserva custa US$ 0 hoje e nada é cobrado antes do lançamento. No lançamento, avisamos por e-mail pelo menos ${N} dias antes de qualquer cobrança.`,
+    foundingNote: `A primeira verificação manual é grátis. O plano de fundador só é cobrado se você assinar; cancele quando quiser, primeira mensalidade reembolsável em até ${FOUNDING_TERMS.refundDays} dias.`,
     terms: "Termos (em inglês)",
     stillworks: "Ver o stillworks no GitHub",
     stillworksText: "Usa Claude Code ou Cursor? O stillworks é a versão grátis e open source que você roda sozinho, na sua máquina.",

@@ -14,7 +14,7 @@ const MIN_FILL_MS = 1500;
 const MAX_PER_HOUR = 5;
 
 /**
- * POST { email, flow, paying?, appUrl?, note?, checkId?, locale?, elapsedMs, website } → { status: "received" } (201).
+ * POST { email, flow, paying?, appUrl?, note?, checkId?, locale?, source?, elapsedMs, website } → { status: "received" } (201).
  * "Quero que o Valmir verifique meu fluxo": grava em public.verification_requests e encaminha por e-mail ao fundador
  * (com o reply-to da pessoa). Responde sucesso se pelo menos um dos dois funcionou.
  * Erros: 400 (campos inválidos, robô), 403, 429, 500.
@@ -36,6 +36,8 @@ export async function POST(request: Request) {
   const note = cleanText(body.note, VERIFICATION_NOTE_MAX);
   const checkId = typeof body.checkId === "string" && UUID_RE.test(body.checkId) ? body.checkId : null;
   const locale = body.locale === "pt" ? "pt" : "en";
+  // "founding" = a primeira verificação grátis pedida na página /founding; "check" = o fim do relatório do /check
+  const source = body.source === "founding" ? "founding" : "check";
   const ipHash = hashIp(clientIp(request));
 
   let saved: { id: string } | null = null;
@@ -55,7 +57,7 @@ export async function POST(request: Request) {
   }
 
   const emailed = await emailOwner({
-    subject: `Verification request: ${PRIORITY_FLOW_LABELS[flow].en}${paying === "yes" ? " · PAYING USERS" : ""} · ${email}`,
+    subject: `${source === "founding" ? "FREE FIRST CHECK (founding)" : "Verification request"}: ${PRIORITY_FLOW_LABELS[flow].en}${paying === "yes" ? " · PAYING USERS" : ""} · ${email}`,
     replyTo: email,
     fields: [
       ["Email", email],
@@ -64,6 +66,7 @@ export async function POST(request: Request) {
       ["App", appUrl ?? "(not given)"],
       ["Report", checkId ? `${SITE_URL}${locale === "pt" ? "/pt" : ""}/check/${checkId}` : "(none)"],
       ["Language", locale],
+      ["From", source === "founding" ? "/founding page (free first check, reply within 48h)" : "/check report"],
     ],
     body: note,
   });

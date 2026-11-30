@@ -38,8 +38,8 @@ export function StillworksBanner({ locale = "en" }: { locale?: Locale }) {
           <strong className="font-semibold">{fail ? (pt ? "O stillworks acabou de pegar um bug antes dos seus usuários." : "stillworks just caught a bug before your users did.") : pt ? "Obrigado por usar o stillworks." : "Thanks for using stillworks."}</strong>{" "}
           {fail
             ? pt
-              ? "O Publishub, em desenvolvimento, vai rodar essas mesmas verificações para você, de hora em hora, e avisar quando algo quebrar. Founding Customers terão tudo configurado 1:1."
-              : "Publishub, in development, will run those same checks for you every hour and alert you when one breaks. Founding Customers will get it set up 1:1."
+              ? "Quer que eu verifique seus fluxos à mão, de graça, e te mande o que encontrar? É o primeiro passo dos Founding Customers."
+              : "Want me to check your flows by hand, for free, and send you what I find? It's the first step for Founding Customers."
             : pt
               ? "Quer que rode sozinho, de hora em hora, com alertas? É isso que o Publishub está construindo."
               : "Want it running on its own, every hour, with alerts? That's what Publishub is building."}
@@ -49,7 +49,7 @@ export function StillworksBanner({ locale = "en" }: { locale?: Locale }) {
           onClick={() => sendFunnelEvent("cta_click", fail ? "stillworks_banner_fail" : "stillworks_banner")}
           className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-semibold"
         >
-          {fail ? (pt ? "Reservar vaga de fundador · US$ 0 hoje" : "Reserve a founding spot · $0 today") : pt ? "Ver Founding Customers" : "See Founding Customers"}
+          {fail ? (pt ? "Pedir verificação grátis do meu app" : "Get a free check of my app") : pt ? "Ver Founding Customers" : "See Founding Customers"}
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </a>
       </div>

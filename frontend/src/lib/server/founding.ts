@@ -111,14 +111,20 @@ export interface FoundingSpots {
 }
 
 /**
- * Quantas das FOUNDING_TERMS.spots vagas já foram reservadas (reservas ativas ou já ativadas; canceladas liberam a vaga).
+ * Quantas das FOUNDING_TERMS.spots vagas estão ocupadas: assinaturas que estão valendo (active, trialing, past_due ou ainda sem status)
+ * mais as reservas do modelo anterior que ainda não viraram assinatura. Canceladas liberam a vaga.
  * null quando o banco não responde: aí o site mostra só o limite, e o checkout não bloqueia ninguém por causa disso.
  */
 export async function foundingSpots(): Promise<FoundingSpots | null> {
   try {
-    const { count, error } = await db().from("founding_commitments").select("id", { count: "exact", head: true }).in("status", ["reserved", "activated"]);
-    if (error || typeof count !== "number") return null;
-    return { limit: FOUNDING_TERMS.spots, taken: count, left: Math.max(0, FOUNDING_TERMS.spots - count) };
+    const [subscriptions, reservations] = await Promise.all([
+      // status nulo = o checkout acabou de concluir e o evento customer.subscription.* ainda não chegou
+      db().from("founding_subscriptions").select("id", { count: "exact", head: true }).or("status.in.(active,trialing,past_due),status.is.null"),
+      db().from("founding_commitments").select("id", { count: "exact", head: true }).eq("status", "reserved"),
+    ]);
+    if (subscriptions.error || reservations.error || typeof subscriptions.count !== "number" || typeof reservations.count !== "number") return null;
+    const taken = subscriptions.count + reservations.count;
+    return { limit: FOUNDING_TERMS.spots, taken, left: Math.max(0, FOUNDING_TERMS.spots - taken) };
   } catch {
     return null;
   }

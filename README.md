@@ -227,17 +227,23 @@ The waitlist lives on the landing page (`/`). Migrations: `supabase/migrations/2
 
 **PostHog events:** `waitlist_cta_clicked`, `waitlist_joined`, `waitlist_share_clicked`, `app_check_started`, `app_check_viewed`, `app_check_shared` and, from the server, `app_check_completed`. The database count is the source of truth. Launch copy and UTM links: [`marketing/waitlist-launch/`](marketing/waitlist-launch/README.md). Growth playbook: [`marketing/growth-playbook.md`](marketing/growth-playbook.md).
 
-## Founding Customers (pre-launch reservation)
+## Founding Customers (free first check, then a paid plan)
 
-The product doesn't exist yet, so **nothing is charged before launch**. The Founding Customers card is in the landing page's pricing section (`#pricing`).
+Since December 2026 the funnel has two steps. The automated product doesn't exist yet; until it does, the founder does the checks by hand.
 
-**Today: the reservation**
-- The button calls `POST /api/founding/checkout`, which opens Stripe Checkout in **`mode: "setup"`**: Stripe stores the card (authorized for future charges) and creates the customer. **$0 is charged and no subscription is created.** Card only.
-- The webhook (`checkout.session.completed` in setup mode) records the reservation in `public.founding_commitments` with status `reserved`, the customer, the SetupIntent, the price and UTM.
-- The Price ID (`price_1UaLsA2cdYlX3v8aM3XWVcLT`, or `STRIPE_FOUNDING_CUSTOMERS_PRICE_ID`) is stored in the reservation metadata. Checkout verifies it is recurring and shows the amount.
-- The terms live in `FOUNDING_TERMS` (`src/lib/founding.ts`): **7 days'** notice before the first charge, first payment refundable on request within **14 days**. The card, Checkout, success page and `/terms#founding-customers` all read from there.
+**1. Free first check (no card)**
+- The form at `/founding#free-check` is the same verification request as the `/check` report (`components/check/VerificationRequest.tsx`, `variant="founding"`). It posts to `POST /api/verification-request` with `source: "founding"`: saved in `public.verification_requests` and emailed to the founder with the subject `FREE FIRST CHECK (founding)`. The founder replies with the report within 48 hours.
+- `/founding` also shows a sample report (`components/founding/SampleReport.tsx`), labeled as an illustrative example. Swap it for a real report, with permission, when there is one.
 
-**At launch: activation** (`frontend/scripts/founding-activate.mjs`)
+**2. The founding plan (charged from the day you subscribe)**
+- The button calls `POST /api/founding/checkout`, which opens Stripe Checkout in **`mode: "subscription"`** with the Price ID (`price_1UaLsA2cdYlX3v8aM3XWVcLT`, or `STRIPE_FOUNDING_CUSTOMERS_PRICE_ID`). The subscription carries `metadata.product = founding_customers`.
+- The webhook records it in `public.founding_subscriptions` (`checkout.session.completed`, `customer.subscription.*`, `invoice.paid`, `invoice.payment_failed`). **Those events must be enabled on the Stripe webhook endpoint.**
+- There are `FOUNDING_TERMS.spots` (10) spots. `/api/founding/spots` counts active subscriptions (plus any reservation from the earlier model still pending), and the checkout answers `409 SOLD_OUT` when they're gone.
+- Terms live in `FOUNDING_TERMS` (`src/lib/founding.ts`): first payment refundable on request within **14 days**. `/terms#founding-customers` has the full text.
+
+**Earlier model (reservations, before December 2026):** checkout in `mode: "setup"`, card stored, $0 until launch. Any reservation made that way is still honored: the steps below activate it with at least 7 days' notice.
+
+**At launch: activating earlier reservations** (`frontend/scripts/founding-activate.mjs`, only if any exist)
 1. Dry run (creates nothing, lists the emails): `node scripts/founding-activate.mjs --first-charge=YYYY-MM-DD`.
 2. Email that list with the first charge date (at least 7 days later), the amount and how to cancel.
 3. Run again with `--confirm`. For each reservation with a confirmed card, it creates the Stripe subscription with the **price stored on the reservation**, the saved card and `trial_end` = the announced date. The reservation becomes `activated`.

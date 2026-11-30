@@ -59,17 +59,55 @@ const COPY = {
   },
 } satisfies Record<Locale, unknown>;
 
+/** A variante da página /founding: a primeira verificação grátis, antes de qualquer assinatura. */
+const FOUNDING_COPY = {
+  en: {
+    title: "Get your free first check",
+    text: "Tell me your app's URL and the flow that matters most. I'll test it by hand and email you a report with screenshots within 48 hours. No card, no call needed.",
+    flow: "Which flow matters most?",
+    note: "Other flows to check, or anything I should know (optional)",
+    notePlaceholder: "e.g. also checkout; login is with Google; prefer a quick call",
+    send: "Get my free check",
+    done: "Got it. You'll hear from me within 48 hours.",
+    doneText: "I read every request myself. If I need a test login or anything else, I'll ask by email.",
+  },
+  pt: {
+    title: "Peça sua primeira verificação grátis",
+    text: "Me diga a URL do seu app e o fluxo que mais importa. Eu testo à mão e te mando por e-mail um relatório com prints em até 48 horas. Sem cartão e sem call.",
+    flow: "Qual fluxo mais importa?",
+    note: "Outros fluxos para verificar, ou algo que eu deva saber (opcional)",
+    notePlaceholder: "ex.: o checkout também; o login é com Google; prefiro uma call rápida",
+    send: "Quero minha verificação grátis",
+    done: "Recebido. Você recebe notícias minhas em até 48 horas.",
+    doneText: "Eu leio cada pedido pessoalmente. Se eu precisar de um login de teste ou outra coisa, peço por e-mail.",
+  },
+} satisfies Record<Locale, unknown>;
+
 const SELECT = "min-h-11 w-full rounded-md border border-line-strong bg-card px-3 text-base text-ink disabled:cursor-not-allowed disabled:bg-surface";
 
 /**
  * O pedido de verificação manual, no fim do relatório: o teste grátis não abre cadastro, login nem checkout,
  * então quem quer esses fluxos verificados pede direto ao fundador. É o começo do serviço feito à mão com os
  * primeiros clientes. Grava no banco e chega por e-mail ao Valmir (/api/verification-request).
+ * variant="founding": o mesmo pedido na página /founding, como a primeira verificação grátis (já aberto, sem relatório).
  */
-export function VerificationRequest({ checkId, appUrl, clean, locale }: { checkId: string; appUrl: string; clean: boolean; locale: Locale }) {
-  const t = COPY[locale];
+export function VerificationRequest({
+  checkId,
+  appUrl = "",
+  clean = false,
+  locale,
+  variant = "check",
+}: {
+  checkId?: string;
+  appUrl?: string;
+  clean?: boolean;
+  locale: Locale;
+  variant?: "check" | "founding";
+}) {
+  const founding = variant === "founding";
+  const t = founding ? { ...COPY[locale], ...FOUNDING_COPY[locale] } : COPY[locale];
   const ids = { flow: useId(), paying: useId(), email: useId(), app: useId(), note: useId(), error: useId(), honeypot: useId() };
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(founding);
   const [flow, setFlow] = useState("");
   const [paying, setPaying] = useState<Paying | "">("");
   const [email, setEmail] = useState("");
@@ -85,9 +123,10 @@ export function VerificationRequest({ checkId, appUrl, clean, locale }: { checkI
   useEffect(() => {
     if (open) {
       openedAt.current = Date.now();
-      flowRef.current?.focus();
+      // na /founding o formulário já nasce aberto: não rouba o foco de quem acabou de chegar na página
+      if (!founding) flowRef.current?.focus();
     }
-  }, [open]);
+  }, [open, founding]);
   useEffect(() => {
     if (state === "done") doneRef.current?.focus();
   }, [state]);
@@ -110,12 +149,12 @@ export function VerificationRequest({ checkId, appUrl, clean, locale }: { checkI
       const response = await fetch("/api/verification-request", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), flow, paying: paying || undefined, appUrl: app.trim() || undefined, note: note.trim() || undefined, checkId, locale, website, elapsedMs: Date.now() - openedAt.current }),
+        body: JSON.stringify({ email: email.trim(), flow, paying: paying || undefined, appUrl: app.trim() || undefined, note: note.trim() || undefined, checkId, locale, source: founding ? "founding" : "check", website, elapsedMs: Date.now() - openedAt.current }),
       });
       const data = (await response.json().catch(() => ({}))) as { status?: string; error?: { message?: string; code?: string } };
       if (!response.ok || data.status !== "received") throw new Error(apiError(locale, data.error, t.error));
-      sendFunnelEvent("cta_click", "check_verification_request_sent");
-      track("verification_requested", { flow, paying: paying || null, clean });
+      sendFunnelEvent("cta_click", founding ? "founding_free_check_sent" : "check_verification_request_sent");
+      track("verification_requested", { flow, paying: paying || null, clean, source: founding ? "founding" : "check" });
       setState("done");
     } catch (err) {
       setError(err instanceof Error ? err.message : t.error);
@@ -128,7 +167,7 @@ export function VerificationRequest({ checkId, appUrl, clean, locale }: { checkI
   return (
     <section aria-labelledby={`${ids.flow}-title`} className="rounded-md border-2 border-action bg-card p-5 shadow-pixel-lg sm:p-8">
       <h2 id={`${ids.flow}-title`} className="text-2xl font-bold sm:text-3xl">
-        {clean ? t.titleClean : t.titleProblems}
+        {founding ? FOUNDING_COPY[locale].title : clean ? t.titleClean : t.titleProblems}
       </h2>
       <p className="mt-3 max-w-2xl text-lg text-muted">{t.text}</p>
       <p className="mt-2 text-sm font-semibold">— {t.by}</p>

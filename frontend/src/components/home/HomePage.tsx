@@ -8,7 +8,6 @@ import { FeedbackForm } from "@/components/FeedbackForm";
 import { Reveal } from "@/components/Reveal";
 import { buttonClasses } from "@/components/ui/Button";
 import { PixelIcon } from "@/components/ui/Pixel";
-import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutButton";
 import { FoundingPriceAmount, FoundingPriceText } from "@/components/waitlist/FoundingPrice";
 import { FoundingSpots } from "@/components/waitlist/FoundingSpots";
 import { StillworksBanner } from "@/components/waitlist/StillworksBanner";
@@ -16,7 +15,7 @@ import { WaitlistCount } from "@/components/waitlist/WaitlistCount";
 import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { HOME_COPY } from "@/content/home";
-import { FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, PRICING_ANCHOR, stillworksLink } from "@/lib/founding";
+import { FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, FREE_CHECK_ANCHOR, PRICING_ANCHOR, stillworksLink } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { SUPPORT_EMAIL } from "@/lib/site";
 
@@ -240,7 +239,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               {/* o preço vem do Stripe (/api/founding/price): a home continua estática */}
               <p className="flex min-h-12 flex-wrap items-baseline gap-x-2">
                 <FoundingPriceAmount locale={locale} />
-                <span className="text-[15px] text-muted">{t.founding.afterLaunch}</span>
+                <span className="text-[15px] text-muted">{t.founding.per}</span>
               </p>
               <span className="border-2 border-success px-2.5 py-0.5 font-pixel text-base text-success">{t.founding.today}</span>
             </div>
@@ -289,8 +288,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               </li>
             </ol>
 
+            {/* o primeiro passo é a verificação grátis; a assinatura fica na /founding, depois do relatório de exemplo */}
             <div className="mt-7">
-              <FoundingCheckoutButton label={t.founding.reserve} locale={locale} />
+              <Link href={`${to(FOUNDING_PATH)}#${FREE_CHECK_ANCHOR}`} data-cta="home_founding_free_check" className={buttonClasses("primary", "lg", "h-auto w-full !whitespace-normal py-3")}>
+                {t.founding.reserve}
+                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </Link>
             </div>
             <p className="mt-3 text-sm text-muted">
               {t.founding.secure} <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. <Link href={`/terms#${FOUNDING_TERMS_ANCHOR}`}>{t.founding.terms}</Link>.

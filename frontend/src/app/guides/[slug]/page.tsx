@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FOUNDING_PATH, FREE_CHECK_ANCHOR } from "@/lib/founding";
 import { notFound } from "next/navigation";
 import { CheckForm } from "@/components/check/CheckForm";
 import { FaqList } from "@/components/FaqList";
@@ -134,8 +135,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <Link href="/#early-access" data-cta={`${guide.source}_join`} className={buttonClasses("primary", "lg")}>
               Join the waitlist
             </Link>
-            <Link href="/#pricing" data-cta={`${guide.source}_founding`} className={buttonClasses("secondary", "lg")}>
-              Founding Customers: $0 today
+            <Link href={`${FOUNDING_PATH}#${FREE_CHECK_ANCHOR}`} data-cta={`${guide.source}_founding`} className={buttonClasses("secondary", "lg")}>
+              Get a free manual check
             </Link>
           </div>
         </section>
