@@ -3,7 +3,8 @@ import type { Locale } from "@/lib/i18n";
 
 /**
  * Um relatório de exemplo na página /founding: "an audit is too vague", então a página mostra o formato do que
- * chega na caixa de entrada antes de a pessoa pedir qualquer coisa. É um EXEMPLO ILUSTRATIVO, e diz isso:
+ * chega na caixa de entrada antes de a pessoa pedir qualquer coisa. Inclui uma falha silenciosa (o formulário diz
+ * "obrigado" e a mensagem nunca chega), o caso mais caro e o que um teste comum não pega. É um EXEMPLO ILUSTRATIVO, e diz isso:
  * app fictício, nenhum dado de cliente. Trocar por um relatório real (com permissão) quando houver.
  */
 
@@ -30,7 +31,7 @@ const COPY = {
       { flow: "Login", result: "pass", detail: "Email and password, then Google. Both land on the dashboard." },
       { flow: "Password reset", result: "pass", detail: "Email arrived in 40 seconds; the link works once and then expires, as it should." },
       { flow: "Checkout", result: "warn", detail: "Payment works, but the confirmation page shows the price as “1,900 c” instead of “$19.00”." },
-      { flow: "Booking form", result: "pass", detail: "Submitted, then read back: the booking appears in the list with the right date." },
+      { flow: "Contact form", result: "fail", detail: "Silent failure: the page says “Thanks, we'll be in touch”, but the tagged test message never reached the inbox. No error anywhere. From the outside, it just looks like a quiet week." },
     ] as Step[],
     reproTitle: "How to reproduce the sign-up failure",
     repro: ["Open the site on an iPhone (Safari)", "Tap Sign up, fill in email and password", "Tap Create account: nothing happens, no error shown"],
@@ -51,7 +52,7 @@ const COPY = {
       { flow: "Login", result: "pass", detail: "E-mail e senha, depois Google. Os dois chegam ao painel." },
       { flow: "Recuperar senha", result: "pass", detail: "O e-mail chegou em 40 segundos; o link funciona uma vez e depois expira, como deveria." },
       { flow: "Checkout", result: "warn", detail: "O pagamento funciona, mas a página de confirmação mostra o preço como “1.900 c” em vez de “US$ 19,00”." },
-      { flow: "Formulário de agendamento", result: "pass", detail: "Enviado e lido de volta: o agendamento aparece na lista com a data certa." },
+      { flow: "Formulário de contato", result: "fail", detail: "Falha silenciosa: a página diz “Obrigado, entraremos em contato”, mas a mensagem de teste marcada nunca chegou à caixa de entrada. Nenhum erro em lugar nenhum. De fora, parece só uma semana fraca." },
     ] as Step[],
     reproTitle: "Como reproduzir a falha no cadastro",
     repro: ["Abra o site num iPhone (Safari)", "Toque em Cadastrar, preencha e-mail e senha", "Toque em Criar conta: nada acontece, nenhum erro aparece"],
