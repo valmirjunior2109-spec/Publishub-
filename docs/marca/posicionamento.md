@@ -2,13 +2,13 @@
 
 O documento de referência da marca: o que a Publishub é, para quem, como os nomes se organizam e como ela fala. Vale para o site, o produto, os e-mails, o README do stillworks e as redes.
 
-*Atualizado em novembro de 2026. Substitui a versão anterior, que era de outro produto (um editor de vídeos curtos).*
+*Atualizado em dezembro de 2026: a segurança passou a fazer parte da proposta de valor. O produto e o MVP estão em [`../produto/proposta-de-valor-e-mvp.md`](../produto/proposta-de-valor-e-mvp.md).*
 
 ---
 
 ## 1. Em uma frase
 
-**A Publishub verifica se o app que você criou com IA continua funcionando, e avisa antes que os seus usuários descubram.**
+**A Publishub verifica se o app que você criou com IA continua funcionando e se ele está deixando os dados dos seus usuários expostos, e corrige o código antes que os seus usuários descubram.**
 
 > *Check that your AI-built app still works, before your users do.*
 
@@ -47,7 +47,9 @@ Ferramentas como Claude Code, Cursor, Codex, Lovable, Bolt e v0 escrevem código
 
 Quem decide se a mudança funcionou costuma ser o mesmo agente que a escreveu, e ele sempre diz "pronto". No fim, quem descobre o problema é o usuário.
 
-**O argumento central:** a verificação precisa ser **independente de quem escreveu o código**.
+E tem o que a IA nem tenta fazer: a segurança. Chave secreta no JavaScript, banco sem RLS, rota de admin sem login. O app funciona na tela e os dados dos usuários ficam expostos.
+
+**O argumento central:** a verificação precisa ser **independente de quem escreveu o código**, tanto para ver se funciona quanto para ver se está seguro.
 
 ## 5. Para quem
 
@@ -57,8 +59,9 @@ Quem decide se a mudança funcionou costuma ser o mesmo agente que a escreveu, e
 
 ## 6. O que a Publishub não é
 
-- Não é um scanner de segurança: não procura vazamentos de dados nem vulnerabilidades.
-- Não escreve nem corrige código: mostra o que quebrou, e quem corrige é você ou o seu agente.
+- Não é uma auditoria completa de segurança: procura as falhas mais comuns em apps feitos com IA, não todas. Nunca prometa "100% seguro" nem "protegido contra hackers".
+- Não testa app de quem não é dono: os testes de segurança só rodam em domínios verificados.
+- Não mexe no projeto da pessoa por conta própria: não acessa repositório, servidor nem banco. A pessoa envia o arquivo, recebe ele corrigido (só a parte com problema) e decide se aplica.
 - Não substitui testes automatizados: é uma camada externa e independente.
 - Não promete "zero bugs", "QA completo" nem "monitoramento 24/7".
 
@@ -70,7 +73,9 @@ Quem decide se a mudança funcionou costuma ser o mesmo agente que a escreveu, e
 | Publishub Monitor (diário, páginas públicas, beta) | Verificação depois de cada deploy |
 | Relatório para o agente de IA e "testar de novo" com comparação | Painel do cliente |
 | Pedido de verificação manual ao fundador | Alertas de fluxos com login |
-| stillworks (open source) | |
+| stillworks (open source) | Verificação de segurança (chaves expostas, banco aberto, rotas sem proteção) |
+| | Acesso sem login: paga, recebe uma chave e usa |
+| | Correção no chat: envia o arquivo, recebe ele corrigido |
 
 **Regra:** nunca escreva como se o que está na coluna da direita já existisse. Use "em desenvolvimento" ou "planejado".
 
