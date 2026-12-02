@@ -13,6 +13,8 @@ Publishub is an independent check for applications built with AI coding tools. T
 
 Positioning, naming and voice: [`docs/marca/posicionamento.md`](docs/marca/posicionamento.md).
 
+Value proposition and MVP (reliability **and** security, no-login access with payment up front): [`docs/produto/proposta-de-valor-e-mvp.md`](docs/produto/proposta-de-valor-e-mvp.md). Read it before building the MVP.
+
 Website: [getpublishub.com](https://getpublishub.com/)
 
 > **Status: pre-launch.** What this repository runs in production today: the landing page, **Publishub Check** (a real-browser pass over an app's public pages, with a report you can copy to your coding agent, "check again" comparison and safe sharing), **Publishub Monitor** (that check every day, alerting only on new problems), manual **verification requests** to the founder, the early-access **waitlist** with referrals, the **Founding Customers** reservation (Stripe, $0 charged before launch) and the owner's **admin** dashboard. User journeys with login (sign-up, login, checkout) are in development and not part of this repository yet; nothing below describes them as shipped.
