@@ -6,7 +6,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://ge
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "copilot@getpublishub.com";
 
 /** A descrição padrão (metadata, Open Graph e X) das páginas que não têm a própria. */
-export const SITE_DESCRIPTION = "Publishub checks that your AI-built app still works, before your users find out it doesn't. Free check and daily monitor of your public pages; checks of login flows in development.";
+export const SITE_DESCRIPTION = "Publishub checks that your AI-built app still works and isn't exposing your users' data, before your users find out. Free check and daily monitor of your public pages; login flows, security checks and fixes in a chat in development.";
 
 /**
  * A frase que acompanha o nome. "Publishub" sozinho não diz o que o produto faz (lembra "publicar conteúdo"),
