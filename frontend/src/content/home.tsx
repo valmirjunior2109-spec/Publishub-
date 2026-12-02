@@ -11,7 +11,8 @@ import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
  *
  * Regra de honestidade: hoje existe o teste grátis (/check, páginas públicas, só leitura), a lista de espera, o plano
  * Founding (verificação manual feita pelo fundador) e o stillworks. Jornadas automáticas com login, verificação contínua, comparação entre versões e alertas estão em
- * desenvolvimento, e o texto sempre diz isso.
+ * desenvolvimento, e o texto sempre diz isso. O mesmo vale para o que vem com a nova proposta (docs/produto/proposta-de-valor-e-mvp.md):
+ * verificação de segurança, acesso sem login (paga e recebe uma chave) e correção no chat. Nada disso existe ainda: a seção "next" diz "em desenvolvimento".
  */
 
 const R = FOUNDING_TERMS.refundDays;
@@ -20,12 +21,12 @@ const en = {
   meta: {
     title: "Don't let your next bug be found by a user",
     description:
-      "Publishub is an independent check for apps built with AI. Check your app's public pages free in a real browser today; continuous checks of sign-up, login and checkout are in development.",
+      "Publishub is an independent check for apps built with AI: does it still work, and is it exposing your users' data? Check your app's public pages free today; security checks and fixes in a chat are in development.",
   },
   hero: {
     context: "Pre-launch. The free check is available now.",
     h1: "Don't let your next bug be found by a user.",
-    sub: "Publishub is being built to check the journeys your users actually take (sign-up, login and checkout) and tell you before they hit the problem.",
+    sub: "Publishub is being built to check two things in your AI-built app: that sign-up, login and checkout still work, and that it isn't exposing your users' data. Then it helps you fix only the part that's broken.",
     check: "Check my app free",
     founding: "Get a free manual check",
     stillworks: "See stillworks on GitHub",
@@ -39,7 +40,7 @@ const en = {
     eyebrow: "The problem",
     title: "Building an app with AI got easy. Knowing it still works didn't.",
     p1: "Tools like Claude Code, Cursor, Lovable, Bolt and v0 make building software fast. But a change can compile, pass lint and tests, and still break sign-up, login, a form or checkout.",
-    p2: "Whoever decides if the change worked is usually the same agent that wrote it. And it always says “done”.",
+    p2: "And the AI often skips what you can't see on screen: a secret key shipped to the browser, a database anyone can read. Whoever decides if the change worked is usually the same agent that wrote it. And it always says “done”.",
     p3: "In the end, the person who finds the problem is your user.",
     label: "A night you might recognize",
     timeline: [
@@ -61,7 +62,30 @@ const en = {
       { title: "Hand it to your agent", text: "Copy the report into Claude Code, Cursor or another agent to investigate." },
     ],
     today: "Available now: Publishub Check, the free check of your public pages, read-only (it never logs in or submits forms), and Publishub Monitor, a daily check of those pages that emails you only when something new breaks (beta, turned on from the report).",
-    planned: "In development: checks of sign-up, login and checkout.",
+    planned: "In development: checks of sign-up, login and checkout, security checks and fixes in a chat (see below).",
+  },
+  next: {
+    eyebrow: "What's coming",
+    badge: "In development",
+    title: "Does it work? Is it safe? And then, the fix.",
+    sub: "The full Publishub answers two questions about your app and helps you fix what it finds. No account, no password: you pay, get an access key and use it.",
+    pillars: [
+      { title: "Does it work?", text: "Sign-up, login, checkout and the pages that matter, in a real browser, compared with the last version that worked." },
+      { title: "Is it safe?", text: "The holes AI-built apps leave most often: secret keys in the browser code, databases anyone can read, admin routes without a login, files that should never be public." },
+    ],
+    flowTitle: "How it will work",
+    flow: [
+      { title: "Pick a plan and pay", text: "Pix or card. No sign-up." },
+      { title: "Get your access key", text: "Shown once. It's your only login, so keep it safe." },
+      { title: "Paste your app's link", text: "And prove it's yours with a DNS record or a file. We only test apps their owners verify." },
+      { title: "Get the report", text: "What broke and what's exposed, with the evidence." },
+      { title: "Fix it in the chat", text: "Upload the file with the problem and get it back fixed. Only the broken part changes, and you see every change before you apply it." },
+      { title: "Check again", text: "Publishub runs again and shows what's fixed and whether anything new broke." },
+    ],
+    notes: [
+      "Your code is deleted after the conversation and never used to train AI.",
+      "It finds the most common problems in AI-built apps. It's not a full security audit, and nobody can promise 100% security.",
+    ],
   },
   proof: {
     eyebrow: "What you get",
@@ -137,15 +161,23 @@ const en = {
   faq: [
     {
       q: "Does Publishub replace automated tests?",
-      a: "No. It's an external, independent layer of verification. It shows what broke; you or your agent fix it.",
+      a: "No. It's an external, independent layer of verification that shows what broke and, once fixes in the chat launch, helps you fix it.",
     },
     {
-      q: "Is Publishub a security scanner?",
-      a: "No. It doesn't look for data leaks or vulnerabilities.",
+      q: "Will Publishub check my app's security?",
+      a: "That's in development. It will look for the problems AI-built apps have most often (exposed keys, databases anyone can read, unprotected routes), read-only and only on apps whose owner proves they own them. It's not a full security audit. Today's free check doesn't test security.",
     },
     {
-      q: "Does Publishub write or fix code?",
-      a: "No. It shows what broke. You or your agent fix it.",
+      q: "Will Publishub fix my code?",
+      a: "That's in development: you upload the file with the problem in a chat and get it back fixed, with only the broken part changed and every change shown before you apply it. Publishub never touches your repository, server or database. Today, the report is something you hand to your own agent.",
+    },
+    {
+      q: "Will I need an account?",
+      a: "No. The plan: pick a plan, pay (Pix or card) and get an access key. The key is your access, with no password. Email is optional, only if you want alerts. Today's founding plan is a Stripe subscription.",
+    },
+    {
+      q: "What happens to the code I upload?",
+      a: "The plan: it lives only for the conversation and is deleted after it, and it's never used to train AI. If the file has a secret key in it, Publishub warns you and tells you to replace it.",
     },
     {
       q: "Does /check test flows behind a login?",
@@ -194,12 +226,12 @@ const pt: HomeCopy = {
   meta: {
     title: "Não deixe o próximo bug ser descoberto pelo seu usuário",
     description:
-      "A Publishub é uma verificação independente para apps criados com IA. Teste grátis as páginas públicas do seu app num navegador de verdade; a verificação contínua de cadastro, login e checkout está em desenvolvimento.",
+      "A Publishub é uma verificação independente para apps criados com IA: ele continua funcionando, e está expondo os dados dos seus usuários? Teste grátis as páginas públicas do seu app hoje; a verificação de segurança e a correção no chat estão em desenvolvimento.",
   },
   hero: {
     context: "Pré-lançamento. O teste gratuito já está disponível.",
     h1: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
-    sub: "A Publishub está sendo construída para verificar as jornadas que seus usuários realmente fazem (cadastro, login e checkout) e avisar você antes que eles descubram o problema.",
+    sub: "A Publishub está sendo construída para verificar duas coisas no seu app feito com IA: se cadastro, login e checkout continuam funcionando, e se ele está expondo os dados dos seus usuários. Depois, ela ajuda a corrigir só a parte que quebrou.",
     check: "Testar meu app grátis",
     founding: "Pedir verificação manual grátis",
     stillworks: "Ver o stillworks no GitHub",
@@ -213,7 +245,7 @@ const pt: HomeCopy = {
     eyebrow: "O problema",
     title: "Criar um app com IA ficou fácil. Saber se ele continua funcionando não.",
     p1: "Ferramentas como Claude Code, Cursor, Lovable, Bolt e v0 aceleram a criação de software. Mas uma mudança pode compilar, passar no lint e nos testes, e ainda quebrar o cadastro, o login, um formulário ou o checkout.",
-    p2: "Quem decide se a mudança funcionou costuma ser o mesmo agente que a escreveu. E ele sempre diz “pronto”.",
+    p2: "E a IA costuma pular o que não aparece na tela: uma chave secreta enviada para o navegador, um banco que qualquer pessoa consegue ler. Quem decide se a mudança funcionou costuma ser o mesmo agente que a escreveu. E ele sempre diz “pronto”.",
     p3: "No fim, quem descobre o problema é o usuário.",
     label: "Uma noite que você talvez conheça",
     timeline: [
@@ -235,7 +267,30 @@ const pt: HomeCopy = {
       { title: "Seu agente investiga", text: "Copie o relatório para o Claude Code, o Cursor ou outro agente investigar." },
     ],
     today: "Disponível hoje: o Publishub Check, o teste grátis das páginas públicas, somente leitura (nunca faz login nem envia formulários), e o Publishub Monitor, a verificação diária dessas páginas, com e-mail só quando algo novo quebrar (beta, ligado pelo relatório).",
-    planned: "Em desenvolvimento: a verificação de cadastro, login e checkout.",
+    planned: "Em desenvolvimento: a verificação de cadastro, login e checkout, a verificação de segurança e a correção no chat (veja abaixo).",
+  },
+  next: {
+    eyebrow: "O que vem aí",
+    badge: "Em desenvolvimento",
+    title: "Funciona? Está seguro? E depois, a correção.",
+    sub: "A Publishub completa responde duas perguntas sobre o seu app e ajuda a corrigir o que encontrar. Sem conta e sem senha: você paga, recebe uma chave de acesso e usa.",
+    pillars: [
+      { title: "Funciona?", text: "Cadastro, login, checkout e as páginas que importam, num navegador real, comparados com a última versão que funcionava." },
+      { title: "Está seguro?", text: "As falhas que apps feitos com IA mais deixam: chave secreta no código do navegador, banco que qualquer pessoa lê, rota de admin sem login, arquivos que nunca deviam ser públicos." },
+    ],
+    flowTitle: "Como vai funcionar",
+    flow: [
+      { title: "Escolha o plano e pague", text: "Pix ou cartão. Sem cadastro." },
+      { title: "Receba sua chave de acesso", text: "Mostrada uma vez. Ela é o seu único acesso, então guarde bem." },
+      { title: "Cole o link do seu app", text: "E prove que ele é seu com um registro no DNS ou um arquivo. Só testamos apps verificados pelo dono." },
+      { title: "Receba o relatório", text: "O que quebrou e o que está exposto, com a evidência." },
+      { title: "Corrija no chat", text: "Envie o arquivo com o problema e receba ele corrigido. Só a parte quebrada muda, e você vê cada mudança antes de aplicar." },
+      { title: "Teste de novo", text: "A Publishub roda outra vez e mostra o que foi corrigido e se algo novo quebrou." },
+    ],
+    notes: [
+      "Seu código é apagado depois da conversa e nunca é usado para treinar IA.",
+      "Ela encontra os problemas mais comuns de apps feitos com IA. Não é uma auditoria completa de segurança, e ninguém pode prometer 100% de segurança.",
+    ],
   },
   proof: {
     eyebrow: "O que você recebe",
@@ -311,15 +366,23 @@ const pt: HomeCopy = {
   faq: [
     {
       q: "A Publishub substitui testes automatizados?",
-      a: "Não. Ela é uma camada de verificação externa e independente. Ela mostra o que quebrou; quem corrige é você ou seu agente.",
+      a: "Não. Ela é uma camada de verificação externa e independente, que mostra o que quebrou e, quando a correção no chat lançar, ajuda a corrigir.",
     },
     {
-      q: "A Publishub é um scanner de segurança?",
-      a: "Não. Ela não procura vazamento de dados nem vulnerabilidades.",
+      q: "A Publishub vai verificar a segurança do meu app?",
+      a: "Está em desenvolvimento. Ela vai procurar os problemas mais comuns de apps feitos com IA (chaves expostas, banco que qualquer pessoa lê, rotas sem proteção), só com leitura e só em apps cujo dono prove que é dono. Não é uma auditoria completa de segurança. O teste grátis de hoje não verifica segurança.",
     },
     {
-      q: "A Publishub escreve ou corrige código?",
-      a: "Não. Ela mostra o que quebrou. Quem corrige é você ou seu agente.",
+      q: "A Publishub vai corrigir meu código?",
+      a: "Está em desenvolvimento: você envia o arquivo com o problema num chat e recebe ele corrigido, só com a parte quebrada alterada e cada mudança mostrada antes de você aplicar. A Publishub nunca mexe no seu repositório, servidor ou banco. Hoje, o relatório é algo que você entrega ao seu próprio agente.",
+    },
+    {
+      q: "Vou precisar criar uma conta?",
+      a: "Não. O plano: você escolhe o plano, paga (Pix ou cartão) e recebe uma chave de acesso. A chave é o seu acesso, sem senha. O e-mail é opcional, só se quiser receber alertas. Hoje, o plano de fundador é uma assinatura pelo Stripe.",
+    },
+    {
+      q: "O que acontece com o código que eu enviar?",
+      a: "O plano: ele existe só durante a conversa e é apagado depois, e nunca é usado para treinar IA. Se o arquivo tiver uma chave secreta, a Publishub avisa e recomenda trocar a chave.",
     },
     {
       q: "O /check testa fluxos com login?",

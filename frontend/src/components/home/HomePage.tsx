@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Bot, Check, ClipboardList, ExternalLink, Globe, ScanEye, TriangleAlert } from "lucide-react";
+import { Activity, ArrowRight, Bot, Check, ClipboardList, CreditCard, ExternalLink, FileSearch, Globe, KeyRound, Link2, MessageSquare, RefreshCw, ScanEye, ShieldCheck, TriangleAlert } from "lucide-react";
 import { CheckStatsLine } from "@/components/check/CheckStatsLine";
 import { FaqList } from "@/components/FaqList";
 import { FeedbackForm } from "@/components/FeedbackForm";
@@ -21,12 +21,14 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 
 /**
  * A home nos dois idiomas: a estrutura é a mesma, os textos vêm de content/home.tsx.
- * A ordem do argumento: a promessa, o problema, como funciona hoje (o /check), um exemplo do que a pessoa
- * recebe, quem está por trás, a oferta Founding, o stillworks, as dúvidas e o convite final.
+ * A ordem do argumento: a promessa, o problema, como funciona hoje (o /check), o que vem aí (segurança, acesso sem login
+ * e correção no chat, tudo em desenvolvimento), um exemplo do que a pessoa recebe, quem está por trás, a oferta Founding, o stillworks, as dúvidas e o convite final.
  * As âncoras #pricing e #early-access continuam existindo: links antigos (README do stillworks, posts) apontam para elas.
  */
 
 const STEP_ICONS = [Globe, ScanEye, TriangleAlert, ClipboardList, Bot];
+const PILLAR_ICONS = [Activity, ShieldCheck];
+const FLOW_ICONS = [CreditCard, KeyRound, Link2, FileSearch, MessageSquare, RefreshCw];
 
 const enter = (delay: number) => ({ "--enter-delay": `${delay}ms` }) as CSSProperties;
 
@@ -156,6 +158,58 @@ export function HomePage({ locale }: { locale: Locale }) {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* ---------- 3b. o que vem aí: os dois pilares e o fluxo sem login (nada disso existe ainda) ---------- */}
+      <section id="whats-next" aria-labelledby="next-heading" className="container-page py-20 sm:py-28">
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow">{t.next.eyebrow}</p>
+          <h2 id="next-heading" className="mt-3 text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]">
+            {t.next.title}
+          </h2>
+          <p className="mt-4 text-lg text-muted">{t.next.sub}</p>
+          <p className="mt-4 inline-flex items-center gap-2 border-2 border-warning px-2.5 py-0.5 font-pixel text-sm uppercase tracking-[0.06em] text-warning">{t.next.badge}</p>
+        </Reveal>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {t.next.pillars.map(({ title, text }, index) => {
+            const Icon = PILLAR_ICONS[index];
+            return (
+              <Reveal key={title} delay={index * 70} className="rounded-md border border-line-strong bg-card p-6 shadow-[5px_5px_0_0_var(--line)]">
+                <span aria-hidden="true" className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface">
+                  <Icon className="h-5 w-5 text-accent" />
+                </span>
+                <h3 className="mt-4 text-xl font-bold">{title}</h3>
+                <p className="mt-2 text-[15px] text-muted">{text}</p>
+              </Reveal>
+            );
+          })}
+        </div>
+        <h3 className="mt-14 text-xl font-bold">{t.next.flowTitle}</h3>
+        <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {t.next.flow.map(({ title, text }, index) => {
+            const Icon = FLOW_ICONS[index];
+            return (
+              <Reveal as="li" key={title} delay={index * 60} className="rounded-2xl border border-line bg-card p-5">
+                <div className="flex items-center justify-between">
+                  <span aria-hidden="true" className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface">
+                    <Icon className="h-5 w-5 text-accent" />
+                  </span>
+                  <span className="font-pixel text-base text-accent">0{index + 1}</span>
+                </div>
+                <h4 className="mt-4 font-semibold">{title}</h4>
+                <p className="mt-1 text-[15px] text-muted">{text}</p>
+              </Reveal>
+            );
+          })}
+        </ol>
+        <ul className="mt-8 grid max-w-3xl gap-2 text-[15px] text-muted">
+          {t.next.notes.map((note) => (
+            <li key={note} className="flex items-start gap-2">
+              <PixelIcon name="inconclusive" size={14} className="mt-1 shrink-0 text-warning" />
+              {note}
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ---------- 4. prova de valor: como é o relatório (exemplo ilustrativo, sem app de ninguém) ---------- */}
