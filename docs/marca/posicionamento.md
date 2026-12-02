@@ -8,7 +8,7 @@ O documento de referência da marca: o que a Publishub é, para quem, como os no
 
 ## 1. Em uma frase
 
-**A Publishub verifica se o app que você criou com IA continua funcionando e se ele está deixando os dados dos seus usuários expostos, e avisa antes que os seus usuários descubram.**
+**A Publishub verifica se o app que você criou com IA continua funcionando e se ele está deixando os dados dos seus usuários expostos, e corrige o código antes que os seus usuários descubram.**
 
 > *Check that your AI-built app still works, before your users do.*
 
@@ -61,7 +61,7 @@ E tem o que a IA nem tenta fazer: a segurança. Chave secreta no JavaScript, ban
 
 - Não é uma auditoria completa de segurança: procura as falhas mais comuns em apps feitos com IA, não todas. Nunca prometa "100% seguro" nem "protegido contra hackers".
 - Não testa app de quem não é dono: os testes de segurança só rodam em domínios verificados.
-- Não altera o código da pessoa: mostra o que quebrou ou está exposto e como corrigir, e quem aplica a correção é você ou o seu agente.
+- Não mexe no projeto da pessoa por conta própria: não acessa repositório, servidor nem banco. A pessoa envia o arquivo, recebe ele corrigido (só a parte com problema) e decide se aplica.
 - Não substitui testes automatizados: é uma camada externa e independente.
 - Não promete "zero bugs", "QA completo" nem "monitoramento 24/7".
 
@@ -75,6 +75,7 @@ E tem o que a IA nem tenta fazer: a segurança. Chave secreta no JavaScript, ban
 | Pedido de verificação manual ao fundador | Alertas de fluxos com login |
 | stillworks (open source) | Verificação de segurança (chaves expostas, banco aberto, rotas sem proteção) |
 | | Acesso sem login: paga, recebe uma chave e usa |
+| | Correção no chat: envia o arquivo, recebe ele corrigido |
 
 **Regra:** nunca escreva como se o que está na coluna da direita já existisse. Use "em desenvolvimento" ou "planejado".
 

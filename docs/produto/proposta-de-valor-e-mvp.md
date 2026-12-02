@@ -8,7 +8,7 @@ O documento de referência do produto: o que a Publishub resolve, como a pessoa 
 
 ## 1. Em uma frase
 
-**A Publishub verifica se o app que você criou com IA continua funcionando e se ele está deixando os dados dos seus usuários expostos, e mostra como corrigir.**
+**A Publishub verifica se o app que você criou com IA continua funcionando e se ele está deixando os dados dos seus usuários expostos, e corrige o código, mexendo só na parte com problema.**
 
 São dois problemas do mesmo app, vistos de fora, num navegador real:
 
@@ -40,26 +40,46 @@ O mesmo público de [`posicionamento.md`](../marca/posicionamento.md#5-para-quem
 Sem conta, sem senha, sem cadastro. A referência é a Mullvad: você paga, recebe uma chave de acesso e usa.
 
 ```text
-1. Paga        → Pix ou cartão, na hora
-2. Recebe a chave de acesso   → mostrada uma vez na tela ("guarde isso")
-3. Cola o link do app
-4. Prova que o app é dela     → registro TXT no DNS ou arquivo em /.well-known/
-5. Recebe o relatório         → o que quebrou + o que está exposto
-6. Corrige                    → cada problema vem com o passo a passo e um prompt pronto para o agente de IA
-7. Testa de novo              → compara com a rodada anterior (corrigido, continua, novo)
+1. Escolhe o plano
+2. Paga                       → Pix ou cartão, na hora
+3. Recebe a chave de acesso   → mostrada uma vez na tela ("guarde isso")
+4. Cola o link do app
+5. Prova que o app é dela     → registro TXT no DNS ou arquivo em /.well-known/
+6. Recebe o relatório         → o que quebrou + o que está exposto
+7. Corrige no chat            → envia o arquivo do código com o problema e recebe ele corrigido
+8. Testa de novo              → compara com a rodada anterior (corrigido, continua, novo)
 ```
 
 ### Regras do fluxo
 
 - **Sem login.** A chave de acesso é a única credencial. Ela é longa e aleatória, e o banco guarda **só o hash** (o mesmo padrão do `delete_token_hash` do Publishub Check). A pessoa pode gerar uma chave nova e invalidar a antiga.
-- **Pagamento antes do uso.** Nada de período grátis no produto pago. O Publishub Check grátis continua existindo como porta de entrada.
+- **Plano e pagamento antes do uso.** Como não há login, o pagamento é o que dá acesso: a pessoa escolhe o plano, paga e só então recebe a chave. Nada de período grátis no produto pago. O Publishub Check grátis continua existindo como porta de entrada.
 - **E-mail opcional.** Só se a pessoa quiser receber a chave ou os alertas por e-mail. A lista de espera usa e-mail porque é só para avisar do lançamento; ela não vira conta.
 - **Dados mínimos.** Guardar só o necessário para entregar o serviço: hash da chave, domínio verificado, resultados. Menos dado guardado é menos dado para vazar, e menos obrigação com a LGPD.
 - **Verificação de domínio é obrigatória** antes de qualquer teste de segurança. Sem ela, qualquer um poderia pagar para escanear o app de outra pessoa. Testar app sem autorização do dono é ilegal, e "só testamos apps verificados" também é argumento de venda.
 
-### "Cola o link e resolve": o que isso significa de verdade
+### Corrigir no chat: enviar o arquivo e receber ele corrigido
 
-A pessoa não precisa entender de segurança nem de testes. Ela cola o link e recebe, para cada problema, **o que está errado, por que importa e como corrigir**, com um prompt pronto para colar no Claude Code, Cursor, Lovable ou Bolt. No MVP, a Publishub **não altera o código da pessoa**: quem aplica a correção é ela ou o agente dela. Corrigir automaticamente fica para depois do MVP, se os clientes pedirem.
+A pessoa não precisa entender de segurança nem de testes. Depois do relatório:
+
+1. **Envia o arquivo** do código onde está o problema (qualquer linguagem). O relatório indica qual arquivo procurar sempre que der.
+2. **Conversa no chat** da Publishub, que já conhece o problema do relatório.
+3. **Recebe o arquivo corrigido**, com as mudanças marcadas (o que saiu e o que entrou) e uma explicação curta de cada uma.
+4. **Aplica** no próprio projeto e roda o teste de novo.
+
+Regras da correção:
+
+- **Mexe só na parte com problema.** A correção é a menor mudança possível que resolve aquele problema. Não reescreve o arquivo, não renomeia, não "melhora" o resto. O objetivo é não quebrar nada que já funciona.
+- **Sempre mostra o que mudou antes de a pessoa aplicar.** Nada é aplicado sem ela ver.
+- **A Publishub nunca acessa o repositório, o servidor nem o banco da pessoa.** Ela só vê o arquivo que a pessoa enviou, naquela conversa.
+- **Depois de aplicar, testar de novo.** A própria Publishub roda a verificação outra vez e mostra se o problema sumiu e se nada novo quebrou. É essa checagem que segura o risco de uma correção feita por IA.
+
+Regras para o código enviado (é o dado mais sensível do produto):
+
+- **Não guardar o código.** O arquivo vive só durante a conversa e é apagado ao final (ou num prazo curto e informado, como 24 horas). Nunca é usado para treinar modelo.
+- **Avisar sobre segredos.** Se o arquivo enviado tiver uma chave ou senha, a Publishub avisa na hora, não repete a chave na resposta e recomenda trocar a chave, porque ela já estava exposta.
+- **Dizer quem processa.** Se a correção usa um modelo de IA de terceiros (por exemplo, a API da Anthropic ou da OpenAI), a política de privacidade diz isso claramente.
+- **Limites claros:** tamanho máximo de arquivo e de arquivos por conversa, para manter o custo do plano sob controle.
 
 ## 5. O que entra no MVP
 
@@ -85,6 +105,7 @@ Só verificações **passivas e de leitura**, feitas de fora, depois da verifica
 ### O que a Publishub promete e o que não promete
 
 - **Promete:** "encontramos as falhas mais comuns em apps feitos com IA e mostramos como corrigir".
+- **Promete na correção:** "corrigimos o problema apontado mexendo só no necessário, e testamos de novo". Não promete que a correção nunca vai precisar de ajuste.
 - **Não promete:** "seu app está 100% seguro", "protegido contra hackers", "auditoria completa". Nenhuma ferramenta garante isso, e prometer cria responsabilidade se o app vazar depois.
 - Todo relatório de segurança termina com a frase: *"Este relatório cobre as verificações listadas acima. Não é uma auditoria completa de segurança."*
 
@@ -96,6 +117,7 @@ Só verificações **passivas e de leitura**, feitas de fora, depois da verifica
 | Recuperar chave perdida | Sem recuperação (modelo Mullvad) ou por e-mail opcional | Recomendado: e-mail opcional. |
 | Entrega do relatório recorrente | Só no painel (com a chave) ou também por e-mail | Sem nenhum canal, a pessoa esquece que paga e cancela. |
 | Preço | A definir | Validar com os 10 Founding Customers antes de fixar. |
+| Limite de uso do chat | Por número de correções, de arquivos ou de mensagens por mês | Cada correção custa chamada de modelo de IA; o limite precisa caber no preço do plano. |
 | Qual pilar vende mais | "Funciona?" ou "Está seguro?" | Testar as duas mensagens na oferta de fundador e deixar os números decidirem a mensagem principal do site. |
 
 ## 7. Construção em público
