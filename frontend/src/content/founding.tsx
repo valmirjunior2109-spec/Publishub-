@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { FaqItem } from "@/components/FaqList";
-import { FOUNDING_FREE_STEPS, FOUNDING_FREE_STEPS_PT, FOUNDING_PERKS_LAUNCH, FOUNDING_PERKS_LAUNCH_PT, FOUNDING_PERKS_NOW, FOUNDING_PERKS_NOW_PT, FOUNDING_TERMS } from "@/lib/founding";
+import { FOUNDING_CLOSES_LABEL, FOUNDING_FREE_STEPS, FOUNDING_FREE_STEPS_PT, FOUNDING_PERKS_LAUNCH, FOUNDING_PERKS_LAUNCH_PT, FOUNDING_PERKS_NOW, FOUNDING_PERKS_NOW_PT, FOUNDING_TERMS } from "@/lib/founding";
 import type { Locale } from "@/lib/i18n";
 import { SITE_NAME } from "@/lib/site";
 
@@ -42,7 +42,7 @@ const en = {
   },
   plan: {
     title: "Then, if it's useful: the founding plan.",
-    lead: `For ${S} founding customers. You pay from the day you subscribe, and I keep checking every week until the automated product is ready.`,
+    lead: `For ${S} founding customers, until ${FOUNDING_CLOSES_LABEL.en}. You pay from the day you subscribe, and I keep checking every week until the automated product is ready.`,
     nowTitle: "From the day you subscribe, done by me",
     nowItems: [...FOUNDING_PERKS_NOW] as string[],
     launchTitle: `When ${SITE_NAME} launches, automated, same price`,
@@ -133,7 +133,7 @@ const pt: FoundingCopy = {
   },
   plan: {
     title: "Depois, se for útil: o plano de fundador.",
-    lead: `Para ${S} founding customers. Você paga a partir do dia em que assina, e eu continuo verificando toda semana até o produto automático ficar pronto.`,
+    lead: `Para ${S} founding customers, até ${FOUNDING_CLOSES_LABEL.pt}. Você paga a partir do dia em que assina, e eu continuo verificando toda semana até o produto automático ficar pronto.`,
     nowTitle: "A partir do dia em que você assina, feito por mim",
     nowItems: [...FOUNDING_PERKS_NOW_PT] as string[],
     launchTitle: `Quando a ${SITE_NAME} lançar, automático, mesmo preço`,

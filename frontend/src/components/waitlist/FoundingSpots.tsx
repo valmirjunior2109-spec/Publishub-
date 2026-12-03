@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
-import { FOUNDING_TERMS } from "@/lib/founding";
+import { FOUNDING_CLOSES_LABEL, FOUNDING_TERMS, foundingClosed } from "@/lib/founding";
 import type { Locale } from "@/lib/i18n";
 
 let cached: Promise<number | null> | null = null;
@@ -22,23 +22,29 @@ function loadLeft(): Promise<number | null> {
  */
 export function FoundingSpots({ className, locale = "en" }: { className?: string; locale?: Locale }) {
   const [left, setLeft] = useState<number | null>(null);
+  // o prazo é checado no navegador, depois de carregar: a página é estática e o HTML foi gerado antes da data
+  const [closed, setClosed] = useState(false);
   const limit = FOUNDING_TERMS.spots;
 
   useEffect(() => {
     let alive = true;
+    const timer = setTimeout(() => setClosed(foundingClosed()), 0);
     void loadLeft().then((value) => {
       if (alive) setLeft(value);
     });
     return () => {
       alive = false;
+      clearTimeout(timer);
     };
   }, []);
 
   const pt = locale === "pt";
+  const closes = FOUNDING_CLOSES_LABEL[pt ? "pt" : "en"];
   let text: string;
-  if (left === null) text = pt ? `Só ${limit} vagas` : `Only ${limit} spots`;
+  if (closed) text = pt ? "Plano de fundador encerrado" : "Founding plan closed";
+  else if (left === null) text = pt ? `Só ${limit} vagas · fecha em ${closes}` : `Only ${limit} spots · closes ${closes}`;
   else if (left <= 0) text = pt ? "Vagas esgotadas" : "All spots taken";
-  else text = pt ? `${left} de ${limit} vagas disponíveis` : `${left} of ${limit} spots left`;
+  else text = pt ? `${left} de ${limit} vagas · fecha em ${closes}` : `${left} of ${limit} spots left · closes ${closes}`;
 
   return (
     <p className={cn("flex items-center gap-2 font-pixel text-base text-accent", className)} aria-live="polite">

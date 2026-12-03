@@ -3,7 +3,7 @@ import { EMAIL_RE, errorJson, json } from "@/lib/server/request";
 import { foundingSpots } from "@/lib/server/founding";
 import { foundingCustomersPriceId, stripe } from "@/lib/server/stripe";
 import { cleanUtm, crossSite, readJson } from "@/lib/server/waitlist";
-import { FOUNDING_CUSTOMERS_PRODUCT, FOUNDING_PATH, FOUNDING_TERMS, formatFoundingPrice, PAYMENT_SUCCESS_PATH } from "@/lib/founding";
+import { FOUNDING_CUSTOMERS_PRODUCT, FOUNDING_PATH, FOUNDING_TERMS, formatFoundingPrice, foundingClosed, PAYMENT_SUCCESS_PATH } from "@/lib/founding";
 import { SITE_URL } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -22,6 +22,11 @@ export async function POST(request: Request) {
   const utm = cleanUtm(body.utm);
   const pt = body.locale === "pt";
   const priceId = foundingCustomersPriceId();
+
+  // o plano de fundador tem prazo (FOUNDING_CLOSES_AT): depois dele, nenhuma assinatura nova
+  if (foundingClosed()) {
+    return errorJson("The founding plan is closed to new subscribers. You can still ask for a free check.", 409, "CLOSED");
+  }
 
   // as vagas são limitadas porque o "agora" é feito à mão. Se o banco não responder, não bloqueia ninguém.
   const spots = await foundingSpots();
