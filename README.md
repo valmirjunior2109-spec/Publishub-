@@ -1,14 +1,14 @@
 # Publishub
 
-**Check that your AI-built app still works, before your users do.**
+**Test your AI-built app in a real browser. Catch broken pages, failed requests and crashes before your users do.**
 
-Publishub is an independent check for applications built with AI coding tools. The agent that wrote a change is usually the one asked whether it works; Publishub checks from the outside, in a real browser, and shows the evidence of what broke.
+Publishub is an AI application testing tool for apps built with AI coding tools. The agent that wrote a change is usually the one asked whether it works; Publishub checks from the outside, in a real browser, and shows the evidence of what broke.
 
 | Name | What it is | Status |
 |---|---|---|
-| **Publishub Check** | Free check of an app's public pages in a real browser (`/check`) | Available |
+| **Publishub Check** | Free check of an app's public pages in a real browser (`/check`), no sign-up, email optional | Available |
 | **Publishub Monitor** | The same check every day, with an email only when a new problem shows up | Beta, free |
-| **Founding Customers** | Reservation of the full product: critical flows set up 1:1 by the founder | $0 today |
+| **Founding Customers** | Critical flows tested by hand by the founder: free first check, then an optional monthly plan | Available (10 spots) |
 | **[stillworks](https://github.com/valmirjunior2109-spec/stillworks)** | The open-source engine (MIT CLI and MCP server) you run yourself | Available |
 
 Positioning, naming and voice: [`docs/marca/posicionamento.md`](docs/marca/posicionamento.md).
@@ -17,7 +17,7 @@ Value proposition and MVP (reliability **and** security, no-login access with pa
 
 Website: [getpublishub.com](https://getpublishub.com/)
 
-> **Status: pre-launch.** What this repository runs in production today: the landing page, **Publishub Check** (a real-browser pass over an app's public pages, with a report you can copy to your coding agent, "check again" comparison and safe sharing), **Publishub Monitor** (that check every day, alerting only on new problems), manual **verification requests** to the founder, the early-access **waitlist** with referrals, the **Founding Customers** reservation (Stripe, $0 charged before launch) and the owner's **admin** dashboard. User journeys with login (sign-up, login, checkout) are in development and not part of this repository yet; nothing below describes them as shipped.
+> **Status: pre-launch.** What this repository runs in production today: the landing page, **Publishub Check** (a real-browser pass over an app's public pages, with a report you can copy to your coding agent, "check again" comparison and safe sharing), **Publishub Monitor** (that check every day, alerting only on new problems), manual **verification requests** to the founder, the early-access **waitlist** with referrals, the **Founding Customers** plan (free first manual check, then an optional Stripe subscription) and the owner's **admin** dashboard. User journeys with login (sign-up, login, checkout) are in development and not part of this repository yet; nothing below describes them as shipped.
 
 ---
 
@@ -34,15 +34,15 @@ Publishub is meant to be an independent check, outside the agent: run the journe
 - Independent developers and small development teams
 - Anyone shipping with Claude Code, Cursor, Codex, Lovable, Bolt or similar tools, without a dedicated QA team
 
-## Planned core capabilities
+## Product status
 
-These are the product's intended capabilities, as described on the landing page. They are **planned**, not available yet:
+The home page shows the same three columns (`frontend/src/content/home.tsx`, `status`). Keep them in sync.
 
-- Real browser-based execution of important user journeys
-- Detection of broken application flows
-- Identification of functional regressions, compared with the last version that worked
-- Verification of AI-generated changes, independent of the tool that wrote them
-- Actionable evidence: the failing step, a screenshot and a bug report
+**Available now:** Publishub Check (real-browser check of public pages on desktop and phone: JavaScript crashes, failed requests, broken pages and links, mobile layout, load time, HTTPS, link previews), a report with evidence for the coding agent, "check again" comparison, Publishub Monitor (daily, beta), manual checks of critical flows by the founder, and stillworks.
+
+**In development:** automated tests of flows behind a login (sign-up, login, checkout), comparison with the last version that worked, frequent checks of those flows with alerts, and checks for the most common security mistakes in AI-built apps (not a full security audit).
+
+**Roadmap:** fixes in a chat, access without an account, and broader quality and reliability workflows.
 
 ---
 

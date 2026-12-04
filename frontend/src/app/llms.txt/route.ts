@@ -17,7 +17,7 @@ export function GET() {
     "",
     "## Free tools",
     "",
-    `- [Publishub Check](${SITE_URL}/check): free. Paste a public URL; Publishub opens it in a real browser (desktop and phone), visits key pages, and reports JavaScript crashes, failed requests, broken links, "not found" pages, mobile layout, load time, link previews and HTTPS. Free, email required, read-only (never logs in or submits forms). From the report you can turn on Publishub Monitor, which repeats the check every day and emails only when a new problem shows up (beta, free, confirmed by email).`,
+    `- [Publishub Check](${SITE_URL}/check): free. Paste a public URL; Publishub opens it in a real browser (desktop and phone), visits key pages, and reports JavaScript crashes, failed requests, broken links, "not found" pages, mobile layout, load time, link previews and HTTPS. Free, no sign-up, email optional, read-only (never logs in or submits forms). From the report you can turn on Publishub Monitor, which repeats the check every day and emails only when a new problem shows up (beta, free, confirmed by email).`,
     ...PLATFORMS.map((p) => `- [Free ${p.name} app checker](${SITE_URL}/app-checker/${p.slug}): the same free check, for apps built with ${p.name}.`),
     "- [stillworks](https://github.com/valmirjunior2109-spec/stillworks): the open-source engine behind Publishub: a free (MIT) CLI and MCP server. `npx stillworks check <url>` checks an app with zero setup; `npx stillworks mcp` lets Claude Code, Cursor and other MCP clients run the check themselves after a change.",
     "",

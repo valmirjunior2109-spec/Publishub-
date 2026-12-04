@@ -18,36 +18,34 @@ const COPY = {
   en: {
     needUrl: "Enter your app's URL, like myapp.vercel.app.",
     badEmail: "Enter a valid email address, like you@company.com.",
-    needEmail: "Enter your email to get your report.",
     startError: "We couldn't start the check. Please try again.",
     form: "Check your app",
     url: "Your app's URL",
     urlPlaceholder: "myapp.vercel.app",
-    email: "Your email",
-    emailPlaceholder: "you@company.com",
+    email: "Your email (optional)",
+    emailPlaceholder: "you@company.com (optional)",
     starting: "Starting…",
     submit: "Check my app free",
-    note: "Free · Your email joins the Publishub early-access list (unsubscribe anytime) · Read-only: we never log in, submit forms or change anything",
+    note: "Free · No sign-up · Email optional: add it to join the launch list (unsubscribe anytime) · Read-only: we never log in, submit forms or change anything",
   },
   pt: {
     needUrl: "Digite a URL do seu app, como meuapp.vercel.app.",
     badEmail: "Digite um e-mail válido, como voce@empresa.com.",
-    needEmail: "Digite seu e-mail para receber o relatório.",
     startError: "Não conseguimos começar o teste. Tente de novo.",
     form: "Teste seu app",
     url: "URL do seu app",
     urlPlaceholder: "meuapp.vercel.app",
-    email: "Seu e-mail",
-    emailPlaceholder: "voce@empresa.com",
+    email: "Seu e-mail (opcional)",
+    emailPlaceholder: "voce@empresa.com (opcional)",
     starting: "Começando…",
     submit: "Testar meu app grátis",
-    note: "Grátis · Seu e-mail entra na lista de acesso antecipado do Publishub (saia quando quiser) · Só leitura: nunca fazemos login, enviamos formulários ou mudamos nada",
+    note: "Grátis · Sem cadastro · E-mail opcional: com ele, você entra na lista de lançamento (saia quando quiser) · Só leitura: nunca fazemos login, enviamos formulários ou mudamos nada",
   },
 } satisfies Record<Locale, unknown>;
 
 /**
- * O teste grátis: URL do app + e-mail → POST /api/check (que inscreve o e-mail na lista de espera)
- * → o relatório em /check/[id], já mostrando "You're on the list".
+ * O teste grátis: URL do app + e-mail opcional → POST /api/check (que inscreve o e-mail na lista de espera, se veio)
+ * → o relatório em /check/[id]: "You're on the list" para quem deixou o e-mail, o formulário da lista para quem não deixou.
  */
 export function CheckForm({ source, className, locale = "en", submitLabel }: { source: string; className?: string; locale?: Locale; submitLabel?: string }) {
   const t = COPY[locale];
@@ -70,8 +68,8 @@ export function CheckForm({ source, className, locale = "en", submitLabel }: { s
       return;
     }
     const mail = email.trim();
-    if (!mail || !WAITLIST_EMAIL_RE.test(mail)) {
-      setError(mail ? t.badEmail : t.needEmail);
+    if (mail && !WAITLIST_EMAIL_RE.test(mail)) {
+      setError(t.badEmail);
       emailRef.current?.focus();
       return;
     }

@@ -2,13 +2,15 @@
 
 O documento de referência da marca: o que a Publishub é, para quem, como os nomes se organizam e como ela fala. Vale para o site, o produto, os e-mails, o README do stillworks e as redes.
 
-*Atualizado em dezembro de 2026: a segurança passou a fazer parte da proposta de valor. O produto e o MVP estão em [`../produto/proposta-de-valor-e-mvp.md`](../produto/proposta-de-valor-e-mvp.md).*
+*Atualizado em dezembro de 2026: a Publishub se posiciona como **teste de apps feitos com IA num navegador real**. O site vende o que existe hoje (o Publishub Check); a verificação de segurança está em desenvolvimento e a correção no chat está no roadmap, então nenhuma das duas é a mensagem principal. O produto e o MVP estão em [`../produto/proposta-de-valor-e-mvp.md`](../produto/proposta-de-valor-e-mvp.md).*
 
 ---
 
 ## 1. Em uma frase
 
-**A Publishub verifica se o app que você criou com IA continua funcionando e se ele está deixando os dados dos seus usuários expostos, e corrige o código antes que os seus usuários descubram.**
+**A Publishub testa o app que você criou com IA num navegador real e mostra páginas quebradas, requisições que falham e erros de JavaScript, com a evidência, antes que os seus usuários encontrem.**
+
+A visão de longo prazo é uma plataforma de qualidade e confiabilidade para apps feitos com IA (fluxos com login, segurança, correção). Ela aparece no site só como "em desenvolvimento" ou "roadmap", nunca como algo que já existe.
 
 > *Check that your AI-built app still works, before your users do.*
 
@@ -33,7 +35,7 @@ Um nome por coisa que a pessoa usa. Todos levam "Publishub", menos o motor open 
 | --- | --- | --- |
 | **Publishub Check** | O teste grátis (`/check`): abre as páginas públicas num navegador real e lista crashes, requisições que falham e páginas quebradas. Só leitura. | Disponível |
 | **Publishub Monitor** | Repete o Check todo dia e manda e-mail só quando aparece um problema novo. Ligado pelo relatório, com confirmação por e-mail. | Beta, grátis |
-| **Founding Customers** | A reserva da versão completa: os fluxos críticos configurados 1:1 pelo fundador. US$ 0 hoje, nada cobrado antes do lançamento. | Reserva aberta |
+| **Founding Customers** | Os fluxos críticos (cadastro, login, checkout) testados à mão pelo fundador: a primeira verificação é grátis; depois, uma assinatura mensal opcional com verificação semanal, que inclui o produto automático quando ele lançar. | Disponível, 10 vagas |
 | **stillworks** | O motor open source (MIT) por trás da Publishub: CLI e servidor MCP que o próprio dev roda, no terminal ou pelo agente. | Disponível |
 
 Em código (`PRODUCT_NAMES` em `site.ts`). Regras de escrita:
@@ -47,7 +49,7 @@ Ferramentas como Claude Code, Cursor, Codex, Lovable, Bolt e v0 escrevem código
 
 Quem decide se a mudança funcionou costuma ser o mesmo agente que a escreveu, e ele sempre diz "pronto". No fim, quem descobre o problema é o usuário.
 
-E tem o que a IA nem tenta fazer: a segurança. Chave secreta no JavaScript, banco sem RLS, rota de admin sem login. O app funciona na tela e os dados dos usuários ficam expostos.
+E tem o que a IA nem tenta fazer: a segurança. Chave secreta no JavaScript, banco sem RLS, rota de admin sem login. Esse é um problema real, mas a Publishub ainda não verifica segurança: enquanto não existir, o site fala dele só como "em desenvolvimento".
 
 **O argumento central:** a verificação precisa ser **independente de quem escreveu o código**, tanto para ver se funciona quanto para ver se está seguro.
 
@@ -67,17 +69,15 @@ E tem o que a IA nem tenta fazer: a segurança. Chave secreta no JavaScript, ban
 
 ## 7. O que existe e o que não existe
 
-| Disponível hoje | Em desenvolvimento |
-| --- | --- |
-| Publishub Check (páginas públicas, só leitura) | Jornadas com login (cadastro, login, checkout) |
-| Publishub Monitor (diário, páginas públicas, beta) | Verificação depois de cada deploy |
-| Relatório para o agente de IA e "testar de novo" com comparação | Painel do cliente |
-| Pedido de verificação manual ao fundador | Alertas de fluxos com login |
-| stillworks (open source) | Verificação de segurança (chaves expostas, banco aberto, rotas sem proteção) |
-| | Acesso sem login: paga, recebe uma chave e usa |
-| | Correção no chat: envia o arquivo, recebe ele corrigido |
+| Disponível hoje | Em desenvolvimento | Roadmap |
+| --- | --- | --- |
+| Publishub Check (páginas públicas, só leitura, e-mail opcional) | Teste automático de fluxos com login (cadastro, login, checkout) | Correção no chat: envia o arquivo, recebe ele corrigido |
+| Publishub Monitor (diário, páginas públicas, beta) | Comparação com a última versão que funcionava | Acesso sem login: paga, recebe uma chave e usa |
+| Relatório para o agente de IA e "testar de novo" com comparação | Verificação frequente desses fluxos, com alerta só depois de falha repetida | Fluxos mais amplos de qualidade e confiabilidade |
+| Verificação manual dos fluxos pelo fundador (Founding Customers) | Verificação das falhas de segurança mais comuns (não é auditoria) | Painel do cliente |
+| stillworks (open source) | | |
 
-**Regra:** nunca escreva como se o que está na coluna da direita já existisse. Use "em desenvolvimento" ou "planejado".
+**Regra:** nunca escreva como se o que está nas colunas "Em desenvolvimento" e "Roadmap" já existisse. Use "em desenvolvimento" ou "no roadmap". A home tem uma seção com essas três colunas (`frontend/src/content/home.tsx`, `status`); mantenha as duas em sincronia.
 
 ## 8. Voz
 

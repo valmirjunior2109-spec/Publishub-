@@ -95,7 +95,7 @@ const en = {
         </>
       ),
     },
-    { q: "Does Publishub fix code?", a: "Not yet. Today it shows what broke, with steps to reproduce, and you or your agent fix it. Fixes in a chat (upload the file, get it back with only the broken part changed) are in development." },
+    { q: "Does Publishub fix code?", a: "Not yet. Today it shows what broke, with steps to reproduce, and you or your agent fix it. Fixes in a chat (upload the file, get it back with only the broken part changed) are on the roadmap." },
     { q: "Does Publishub check security?", a: "Not yet. Security checks for the most common problems in AI-built apps (exposed keys, databases anyone can read, unprotected routes) are in development, only for apps whose owner verifies them. It won't be a full security audit." },
   ] as FaqItem[],
   final: {
@@ -186,7 +186,7 @@ const pt: FoundingCopy = {
         </>
       ),
     },
-    { q: "A Publishub corrige código?", a: "Ainda não. Hoje ela mostra o que quebrou, com os passos para reproduzir, e quem corrige é você ou seu agente. A correção no chat (você envia o arquivo e recebe ele de volta só com a parte quebrada alterada) está em desenvolvimento." },
+    { q: "A Publishub corrige código?", a: "Ainda não. Hoje ela mostra o que quebrou, com os passos para reproduzir, e quem corrige é você ou seu agente. A correção no chat (você envia o arquivo e recebe ele de volta só com a parte quebrada alterada) está no roadmap." },
     { q: "A Publishub verifica segurança?", a: "Ainda não. A verificação dos problemas de segurança mais comuns em apps feitos com IA (chaves expostas, banco que qualquer pessoa lê, rotas sem proteção) está em desenvolvimento, só para apps verificados pelo dono. Não vai ser uma auditoria completa de segurança." },
   ],
   final: {

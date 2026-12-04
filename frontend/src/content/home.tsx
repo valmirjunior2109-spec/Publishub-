@@ -30,7 +30,7 @@ const en = {
       "Publishub tests apps built with Lovable, Bolt, Cursor, Claude Code, Replit and v0 in a real browser. Find JavaScript crashes, failed requests and broken pages, with a report you can hand to your coding agent. Free check, results in about a minute.",
   },
   hero: {
-    tags: ["Free · no card", "Results in about a minute"],
+    tags: ["Free · no sign-up", "Results in about a minute"],
     h1: "Don't let your next bug be found by a user.",
     // o trecho do h1 que ganha o marca-texto amarelo
     h1Mark: "found by a user.",
@@ -174,7 +174,7 @@ const en = {
         "Daily Monitor with an email only when something new breaks (beta)",
         `Up to ${CHECK_LIMIT_PER_HOUR} checks per hour`,
       ],
-      note: "Your email gets you the report and adds you to the launch list. Unsubscribe anytime.",
+      note: "No sign-up. Email is optional: leave it to join the launch list. Unsubscribe anytime.",
       cta: "Check my app free",
     },
     founding: {
@@ -275,7 +275,7 @@ const pt: HomeCopy = {
       "A Publishub testa apps feitos com Lovable, Bolt, Cursor, Claude Code, Replit e v0 num navegador real. Encontre erros de JavaScript, requisições com falha e páginas quebradas, com um relatório para entregar ao seu agente de IA. Teste grátis, resultado em cerca de um minuto.",
   },
   hero: {
-    tags: ["Grátis · sem cartão", "Resultado em cerca de 1 minuto"],
+    tags: ["Grátis · sem cadastro", "Resultado em cerca de 1 minuto"],
     h1: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
     h1Mark: "descoberto pelo seu usuário.",
     sub: "Teste seu app feito com IA num navegador real. A Publishub encontra páginas quebradas, requisições que falham e erros de JavaScript, e mostra a evidência antes que seus usuários topem com eles.",
@@ -418,7 +418,7 @@ const pt: HomeCopy = {
         "Monitor diário com e-mail só quando algo novo quebrar (beta)",
         `Até ${CHECK_LIMIT_PER_HOUR} testes por hora`,
       ],
-      note: "Seu e-mail recebe o relatório e entra na lista de lançamento. Saia quando quiser.",
+      note: "Sem cadastro. O e-mail é opcional: deixe para entrar na lista de lançamento. Saia quando quiser.",
       cta: "Testar meu app grátis",
     },
     founding: {
