@@ -53,7 +53,7 @@ const COPY = {
   },
 } satisfies Record<Locale, unknown>;
 
-const NAV_LINK = "inline-flex min-h-11 items-center rounded-md px-3 text-[15px] font-medium text-ink no-underline hover:bg-surface hover:text-ink";
+const NAV_LINK = "inline-flex min-h-11 items-center rounded-full px-3 text-[15px] font-semibold text-ink no-underline hover:bg-surface hover:text-ink";
 
 function useLocale(): { locale: Locale; pathname: string } {
   const pathname = usePathname() || "/";
@@ -114,7 +114,7 @@ export function WaitlistHeader() {
   }, [locale]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-[var(--header-bg)] backdrop-blur-xl backdrop-saturate-150">
+    <header className="zone-yellow sticky top-0 z-40">
       <div className="container-page flex min-h-16 items-center justify-between gap-3">
         <Logo href={localePath(locale, "/")} label={t.logo} />
         <nav aria-label={t.main} className="hidden md:block">
@@ -134,7 +134,7 @@ export function WaitlistHeader() {
             hrefLang={locale === "en" ? "pt-BR" : "en-US"}
             data-cta={locale === "en" ? "lang_pt" : "lang_en"}
             aria-label={t.switchLabel}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-line-strong px-2 text-sm font-semibold tracking-wide text-ink no-underline hover:border-accent hover:text-ink"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line-strong px-2 text-sm font-bold tracking-wide text-ink no-underline hover:bg-surface hover:text-ink"
           >
             {t.switchShort}
           </Link>

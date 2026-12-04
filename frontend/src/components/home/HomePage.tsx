@@ -8,6 +8,7 @@ import { FeedbackForm } from "@/components/FeedbackForm";
 import { Reveal } from "@/components/Reveal";
 import { buttonClasses } from "@/components/ui/Button";
 import { PixelIcon } from "@/components/ui/Pixel";
+import { Swoosh } from "@/components/ui/Swoosh";
 import { FoundingPriceAmount, FoundingPriceText } from "@/components/waitlist/FoundingPrice";
 import { FoundingSpots } from "@/components/waitlist/FoundingSpots";
 import { StillworksBanner } from "@/components/waitlist/StillworksBanner";
@@ -55,15 +56,15 @@ export function HomePage({ locale }: { locale: Locale }) {
       <StillworksBanner locale={locale} />
 
       {/* ---------- 1. hero: a promessa e os três caminhos ---------- */}
-      <section aria-labelledby="hero-heading" className="zone-blast relative overflow-hidden border-b border-line">
-        <div className="landing-grid" aria-hidden="true" />
-        <div className="landing-beam" aria-hidden="true" />
-        <div className="container-page relative pb-16 pt-14 text-center sm:pb-24 sm:pt-20">
-          <p className="enter pill min-h-8 font-pixel text-[15px]" style={enter(0)}>
-            <span aria-hidden="true" className="h-2 w-2 bg-action" />
-            {t.hero.context}
+      <section aria-labelledby="hero-heading" className="zone-blast relative overflow-hidden">
+        <Swoosh edge="top" />
+        <Swoosh edge="bottom" />
+        <div className="container-page relative pb-28 pt-28 text-center sm:pb-36 sm:pt-32">
+          <p className="enter flex flex-wrap justify-center gap-2" style={enter(0)}>
+            <span className="tag tag-purple">{t.hero.tags[0]}</span>
+            <span className="tag tag-yellow">{t.hero.tags[1]}</span>
           </p>
-          <h1 id="hero-heading" className="enter mx-auto mt-6 max-w-4xl text-[2.4rem] font-bold leading-[1.05] tracking-[-0.04em] sm:text-[3.5rem] lg:text-[4rem]" style={enter(80)}>
+          <h1 id="hero-heading" className="enter mx-auto mt-6 max-w-4xl text-[2.4rem] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[4rem]" style={enter(80)}>
             {markPhrase(t.hero.h1, t.hero.h1Mark)}
           </h1>
           <p className="enter mx-auto mt-6 max-w-[60ch] text-lg text-muted sm:text-xl" style={enter(160)}>
@@ -80,10 +81,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
           {/* quem não tem um app para testar agora, ou só quer acompanhar: a waitlist no próprio topo */}
           <div className="enter signup-panel mx-auto mt-10 max-w-xl" style={enter(280)}>
-            <p className="mb-1 flex items-center justify-center gap-2 font-pixel text-base text-accent">
-              <span aria-hidden="true" className="h-2 w-2 bg-action shadow-[2px_2px_0_0_var(--brand-purple)]" />
-              {t.hero.waitlistLead}
-            </p>
+            <p className="mb-1 text-[15px] font-semibold text-ink">{t.hero.waitlistLead}</p>
             <WaitlistForm form="hero" submitLabel={t.hero.waitlistSubmit} layout="inline" locale={locale} />
           </div>
           <a href={stillworksLink("home_hero")} data-cta="hero_stillworks" className="enter mt-4 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent no-underline hover:text-ink" style={enter(280)}>
@@ -101,9 +99,15 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.hero.builtByAfter} <WaitlistCount as="span" locale={locale} />
             </p>
           </div>
-          <p className="enter mt-3 text-[15px] text-muted" style={enter(360)}>
-            {t.hero.builtFor} <span className="font-mono text-[14px] text-ink">Lovable · Bolt · v0 · Cursor · Claude Code · Codex</span>
-          </p>
+          <div className="enter mt-8" style={enter(360)}>
+            <p className="text-[15px] text-muted">{t.hero.builtFor}</p>
+            {/* a faixa de "logos": os nomes das ferramentas em roxo, como uma fileira de marcas */}
+            <ul className="mx-auto mt-3 flex max-w-3xl flex-wrap items-center justify-center gap-x-7 gap-y-2 font-display text-[17px] font-extrabold tracking-[-0.01em] text-purple-text">
+              {["Lovable", "Bolt", "v0", "Cursor", "Claude Code", "Codex"].map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

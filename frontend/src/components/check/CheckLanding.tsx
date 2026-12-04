@@ -11,6 +11,7 @@ import { FOUNDING_PATH } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { PLATFORMS } from "@/lib/platforms";
 import { SITE_NAME } from "@/lib/site";
+import { Swoosh } from "@/components/ui/Swoosh";
 
 /** A página do teste grátis (/check e /pt/check): a estrutura é a mesma, os textos mudam com o idioma. */
 
@@ -177,9 +178,9 @@ export function CheckLanding({ locale }: { locale: Locale }) {
     <div lang={HTML_LANG[locale]}>
       <WaitlistTracker />
       <section aria-labelledby="check-heading" className="zone-blast relative overflow-hidden">
-        <div aria-hidden="true" className="landing-grid" />
-        <div aria-hidden="true" className="landing-beam" />
-        <div className="container-page relative pb-16 pt-16 text-center sm:pb-20 sm:pt-24">
+        <Swoosh edge="top" />
+        <Swoosh edge="bottom" />
+        <div className="container-page relative pb-28 pt-28 text-center sm:pb-36 sm:pt-32">
           <p className="eyebrow justify-center">{t.eyebrow}</p>
           <h1 id="check-heading" className="mx-auto mt-4 max-w-3xl text-4xl font-bold leading-[1.08] sm:text-6xl">
             {t.title}

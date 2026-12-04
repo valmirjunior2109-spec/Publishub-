@@ -6,16 +6,15 @@
    Publishub: identidade 8-bit, paleta AMARELO · PRETO · ROXO
    --------------------------------------------------------------------------
    Duas cores que brigam no olho de propósito, sobre o preto:
-   - Amarelo #FAEA08: o que se clica. Botões, CTAs, destaques, links
-     no escuro. O texto em cima dele é sempre o preto (16.8:1).
-   - Roxo #965DF9: só em detalhe (texto branco sobre ele não passa no AA: 4.0:1). A sombra "dura" de
-     pixel, a sombra da logo, a grade e a linha das seções de destaque
-     (.zone-blast). No claro, os links usam um roxo mais fundo (#6A2FE0, 6.2:1). Nunca como fundo de área grande: cansa a vista.
+   - Amarelo #FAEA08: o cabeçalho inteiro, as curvas que abrem e fecham o hero,
+     o botão secundário, as etiquetas amarelas e os links no escuro. Texto em
+     cima dele: sempre preto (16.8:1).
+   - Roxo: o botão principal em pílula (#7C43EE, texto branco 5.4:1; o #965DF9
+     da marca com branco dá 4.0:1 e não passa), as etiquetas roxas, a faixa de
+     ferramentas e a logo (#965DF9 como texto no preto: 5.2:1). No claro, links
+     em #6A2FE0 (6.2:1).
    - Preto #000000: o fundo. Branco #FFFFFF: o texto.
-   Amarelo com sombra roxa é a assinatura: aparece em todo botão principal.
-
-   Disciplina: nem amarelo nem roxo como fundo de área grande; o fundo é
-   sempre o preto (ou o papel, no claro). Verde #57D98C só para verificação que
+   O hero é sempre preto (.zone-blast), entre a curva amarela de cima e a de baixo. Verde #57D98C só para verificação que
    passou; vermelho #FF5C6C só para falha.
 
    WCAG 2.2 AA nos dois temas:
@@ -48,9 +47,10 @@
   --accent-hover: #ffffff;
   --accent-soft: #1d1a02;
   --on-accent: #000000;
-  --action: #faea08; /* fundo dos botões principais */
-  --action-hover: #fff35c;
-  --on-action: #000000;
+  --action: #7c43ee; /* fundo dos botões principais: roxo em pílula, texto branco (5.4:1) */
+  --action-hover: #6a2fe0;
+  --on-action: #ffffff;
+  --purple-text: #965df9; /* roxo como texto (a faixa de ferramentas): 5.2:1 no preto */
   --pixel-shadow: #965df9; /* a sombra "dura" dos botões, roxa como a da logo */
   --pixel-shadow-alt: #faea08; /* a sombra do botão roxo (secundário): amarela */
   --pop: #ffffff;
@@ -118,40 +118,97 @@
   --warning-soft: #fdf3e1;
   color-scheme: light;
   --pixel-shadow-alt: #000000;
+  --action: #7c43ee;
+  --action-hover: #6a2fe0;
+  --on-action: #ffffff;
+  --purple-text: #6a2fe0;
 }
 
 /* ---------------------------------------------------------------------------
-   Seções de destaque (hero e preços): o fundo continua o do tema (o azul em área
-   grande cansa a vista). O roxo entra só em detalhe: a grade, um brilho
-   leve no topo e uma linha de 3px na base.
+   Seções de destaque (hero e preços): sempre pretas, nos dois temas. Redefinem os
+   papéis só lá dentro, então todo componente se adapta sozinho.
    --------------------------------------------------------------------------- */
 .zone-blast {
-  --grid-line: rgba(150, 93, 249, 0.28);
-  --grid-dot: rgba(150, 93, 249, 0.4);
-  border-bottom: 3px solid var(--brand-purple) !important;
+  --bg: #000000;
+  --surface: #000000;
+  --card: #121212;
+  --surface-strong: #1c1c1c;
+  --ink: #ffffff;
+  --muted: #a6a6b8;
+  --line: #262626;
+  --line-strong: #74748c;
+  --accent: #faea08;
+  --accent-hover: #ffffff;
+  --accent-soft: #1d1a02;
+  --focus: #faea08;
+  --logo-pen: #faea08;
+  --purple-text: #965df9;
+  --success: #57d98c;
+  --critical: #ff5c6c;
+  --warning: #ff9f43;
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+}
+.zone-blast .landing-grid,
+.zone-blast .landing-beam {
+  display: none;
 }
 
-/* o marca-texto amarelo do h1: preto sobre amarelo (16.8:1), sombra dura roxa */
-.hero-mark {
+/* o cabeçalho amarelo: texto e bordas pretos, botão roxo, logo preta com detalhes roxos */
+.zone-yellow {
+  --bg: #faea08;
+  --header-bg: #faea08;
+  --surface: rgba(0, 0, 0, 0.08);
+  --card: #faea08;
+  --ink: #000000;
+  --muted: #333333;
+  --line: rgba(0, 0, 0, 0.15);
+  --line-strong: #000000;
+  --accent: #000000;
+  --accent-hover: #000000;
+  --accent-soft: rgba(0, 0, 0, 0.08);
+  --focus: #000000;
+  --logo-pen: #7c43ee;
+  --logo-shadow: #7c43ee;
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+/* as etiquetas em pílula (acima do h1): roxa com texto branco (5.4:1) e amarela com texto preto (16.8:1) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.tag-purple {
+  background: #7c43ee;
+  color: #ffffff;
+}
+.tag-yellow {
   background: var(--brand-yellow);
-  color: var(--brand-black);
-  padding: 0 0.14em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  box-shadow: 5px 5px 0 0 var(--brand-purple);
+  color: #000000;
 }
 
-/* a caixa de inscrição do hero: o ponto que mais chama na tela. Borda amarela e sombra dura roxa. */
+/* o trecho do h1 em amarelo (o hero é sempre preto: 16.8:1) */
+.hero-mark {
+  background: none;
+  color: var(--brand-yellow);
+}
+
+/* a caixa de inscrição do hero: cartão arredondado, discreto, com o campo em pílula */
 .signup-panel {
   position: relative;
   padding: 1.1rem 1.1rem 0.6rem;
   background: var(--card);
-  border: 2px solid var(--action);
-  box-shadow: 8px 8px 0 0 var(--brand-purple);
-}
-/* no papel, a borda amarela some: no claro ela vira preta */
-:root[data-theme="light"] .signup-panel {
-  border-color: #000000;
+  border: 1px solid var(--line);
+  border-radius: 28px;
 }
 
 @layer base {
@@ -172,6 +229,8 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    font-weight: 800;
     text-wrap: balance;
     letter-spacing: -0.025em;
   }
@@ -221,23 +280,17 @@
     color: #ffffff;
   }
 
-  /* rótulo de seção: fonte de pixel com um "pixel" amarelo (sombra roxa) na frente */
+  /* rótulo de seção: etiqueta roxa em pílula, como as da referência */
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-pixel text-[15px] font-medium uppercase tracking-[0.06em] text-accent;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    background: var(--action);
-    box-shadow: 2px 2px 0 0 var(--pixel-shadow);
+    @apply inline-flex min-h-8 items-center rounded-full px-3.5 py-1 font-sans text-sm font-bold;
+    background: #7c43ee;
+    color: #ffffff;
   }
 
   /* selo em pílula, como os "badges" de lançamento */
   /* selo: canto reto e borda de 1px, como um rótulo de terminal */
   .pill {
-    @apply inline-flex items-center gap-2 rounded-sm border border-line bg-card px-3 py-1 text-sm font-medium text-ink;
-    box-shadow: 2px 2px 0 0 var(--line);
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1 text-sm font-medium text-ink;
   }
 
   /* texto em gradiente amarelo → branco (roxo → preto no claro); as duas pontas passam de 4.5:1 no fundo do tema */

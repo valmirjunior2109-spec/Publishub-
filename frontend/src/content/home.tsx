@@ -25,6 +25,8 @@ const en = {
   },
   hero: {
     context: "Pre-launch. The free check is available now.",
+    // as duas etiquetas acima do h1 (roxa e amarela)
+    tags: ["Pre-launch", "Free check available now"],
     h1: "Don't let your next bug be found by a user.",
     // o trecho do h1 que ganha o marca-texto amarelo
     h1Mark: "found by a user.",
@@ -232,6 +234,7 @@ const pt: HomeCopy = {
   },
   hero: {
     context: "Pré-lançamento. O teste gratuito já está disponível.",
+    tags: ["Pré-lançamento", "Teste grátis disponível"],
     h1: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
     h1Mark: "descoberto pelo seu usuário.",
     sub: "A Publishub está sendo construída para verificar duas coisas no seu app feito com IA: se cadastro, login e checkout continuam funcionando, e se ele está expondo os dados dos seus usuários. Depois, ela ajuda a corrigir só a parte que quebrou.",

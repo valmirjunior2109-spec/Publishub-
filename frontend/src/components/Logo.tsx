@@ -58,7 +58,7 @@ const MARK_EM = (P_EM * VIEW) / P_HEIGHT;
 export function Logo({ href = "/", label = `${SITE_NAME} home` }: { href?: string; label?: string }) {
   return (
     <Link href={href} className="inline-flex min-h-11 items-center text-ink no-underline hover:text-ink" aria-label={label}>
-      <span aria-hidden="true" className="whitespace-nowrap font-pixel text-[1.4rem] font-semibold leading-none tracking-[0.01em] sm:text-[1.75rem]">
+      <span aria-hidden="true" className="whitespace-nowrap font-brand text-[1.4rem] font-semibold leading-none tracking-[0.01em] sm:text-[1.75rem]">
         <LogoMark size={`${MARK_EM}em`} className="inline-block" style={{ verticalAlign: `-${(P_EM * BELOW_P) / P_HEIGHT}em` }} />
         ublishub
       </span>
