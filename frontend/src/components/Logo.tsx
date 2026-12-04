@@ -1,20 +1,22 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { LOGO_PARTS, LOGO_RECTS, LOGO_VIEWBOX } from "@/lib/brand/logo-art";
+import { LOGO_COLORS, LOGO_PARTS, LOGO_RECTS, LOGO_VIEWBOX } from "@/lib/brand/logo-art";
 import { cn } from "@/lib/cn";
 import { SITE_NAME } from "@/lib/site";
 
 const inPart = (i: number, [start, end]: readonly [number, number]) => i >= start && i < end;
 
-/** A cor de um retângulo que segue o tema, ou undefined para a cor fixa da arte (sombra, estrela, cursor). */
-function themed(i: number): string | undefined {
+/** A cor de um retângulo que segue o tema: o P e o </> na cor do texto, a tela na cor do fundo, a sombra e a estrela/cursor nas cores da marca do contexto. */
+function themed(i: number, fill: string): string | undefined {
   if (inPart(i, LOGO_PARTS.body) || inPart(i, LOGO_PARTS.glyph)) return "currentColor";
   if (inPart(i, LOGO_PARTS.screen)) return "var(--bg)";
+  if (fill === LOGO_COLORS.shadow) return "var(--logo-shadow)";
+  if (fill === LOGO_COLORS.volt) return "var(--logo-pen)";
   return undefined;
 }
 
 /**
- * A marca: o "P" pixel-art (com a tela </>, a sombra índigo, a estrela e o cursor), fundo
+ * A marca: o "P" pixel-art (com a tela </>, a sombra ultramarina, a estrela e o cursor volt), fundo
  * transparente. O corpo do P e o </> usam a cor do texto (currentColor) e a tela usa a cor do
  * fundo: P branco com tela preta no tema escuro, P preto com tela branca no claro.
  * Decorativa: quem dá o nome é o texto ou o aria-label de quem usa.
@@ -33,7 +35,7 @@ export function LogoMark({ size = 32, className, style }: { size?: number | stri
     >
       {LOGO_RECTS.map(([x, y, w, h, fill], i) => {
         // pelo style: var() num atributo fill não funciona em todo navegador
-        const color = themed(i);
+        const color = themed(i, fill);
         return <rect key={i} x={x} y={y} width={w} height={h} fill={fill} style={color ? { fill: color } : undefined} />;
       })}
     </svg>

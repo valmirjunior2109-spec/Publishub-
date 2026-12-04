@@ -28,7 +28,7 @@ export function FoundingPage({ locale }: { locale: Locale }) {
       <WaitlistTracker />
 
       {/* ---------- 1. hero: o pedido principal é a verificação grátis ---------- */}
-      <section aria-labelledby="founding-heading" className="relative overflow-hidden border-b border-line">
+      <section aria-labelledby="founding-heading" className="zone-blast relative overflow-hidden border-b border-line">
         <div aria-hidden="true" className="landing-grid" />
         <div aria-hidden="true" className="landing-beam" />
         <div className="container-page relative pb-16 pt-14 text-center sm:pb-20 sm:pt-20">

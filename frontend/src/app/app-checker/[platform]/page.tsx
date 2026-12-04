@@ -47,7 +47,7 @@ export default async function PlatformCheckerPage({ params }: { params: Promise<
   return (
     <>
       <WaitlistTracker />
-      <section aria-labelledby="checker-heading" className="relative overflow-hidden">
+      <section aria-labelledby="checker-heading" className="zone-blast relative overflow-hidden">
         <div aria-hidden="true" className="landing-grid" />
         <div aria-hidden="true" className="landing-beam" />
         <div className="container-page relative pb-14 pt-16 text-center sm:pb-20 sm:pt-24">

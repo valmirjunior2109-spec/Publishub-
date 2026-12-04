@@ -32,12 +32,12 @@ export function GET(request: Request) {
     (
       <OgFrame badge="Publishub Check" footer="What do your visitors see? Check your app's public pages free at getpublishub.com/check">
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <div style={{ display: "flex", fontSize: 30, color: "#A9AAC2" }}>{fixed ? "Found in a real-browser check, fixed before users saw them:" : "An app's public pages, checked in a real browser:"}</div>
+          <div style={{ display: "flex", fontSize: 30, color: "#A6A6B8" }}>{fixed ? "Found in a real-browser check, fixed before users saw them:" : "An app's public pages, checked in a real browser:"}</div>
           <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.05, color }}>{headline}</div>
           <div style={{ display: "flex", gap: 20 }}>
             {tiles.map(([label, value, tone]) => (
-              <div key={label} style={{ display: "flex", flexDirection: "column", border: "2px solid #34364A", padding: "14px 26px", minWidth: 220 }}>
-                <div style={{ display: "flex", fontSize: 24, color: "#A9AAC2" }}>{label}</div>
+              <div key={label} style={{ display: "flex", flexDirection: "column", border: "2px solid #2F1BFF", padding: "14px 26px", minWidth: 220 }}>
+                <div style={{ display: "flex", fontSize: 24, color: "#A6A6B8" }}>{label}</div>
                 <div style={{ display: "flex", fontSize: 56, fontWeight: 700, color: tone }}>{value}</div>
               </div>
             ))}

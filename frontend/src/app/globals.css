@@ -3,112 +3,112 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Publishub: identidade 8-bit, paleta preto · branco · índigo
+   Publishub: identidade 8-bit, paleta VOLT · ULTRAMARINO · PRETO
    --------------------------------------------------------------------------
-   Três cores fazem a marca: o preto #020002 (o fundo), o branco #FFFFFF (o
-   texto e o "P" da logo) e o índigo #6E74F7 (o que chama atenção: botões, links,
-   destaques). O escuro é o padrão; o tema claro existe pelo botão do cabeçalho e
-   inverte preto e branco, com o mesmo índigo nos botões.
+   Duas cores que brigam no olho de propósito, sobre um preto quase puro:
+   - Volt #E4FF1A (amarelo-ácido): o que se clica. Botões, CTAs, destaques, links
+     no escuro. O texto em cima dele é sempre o preto (17.7:1).
+   - Ultramarino #2F1BFF (azul elétrico): a marca. Faixas inteiras de fundo
+     (.zone-blast), a sombra "dura" de pixel, a sombra da logo, links no claro.
+   - Preto #08080C: o fundo. Branco #FFFFFF: o texto.
+   Volt com sombra ultramarina é a assinatura: aparece em todo botão principal.
 
-   Papéis das cores (disciplina: nem toda cor em todo lugar):
-   - Preto #020002: o fundo. Branco #FFFFFF: o texto principal.
-   - Índigo #6E74F7: fundo de botões e CTAs (--action). O texto em cima dele é o
-     preto (5.5:1): branco sobre o índigo dá 3.8:1 e não passa no AA. Como texto
-     (links, ícones, rótulos) o próprio índigo passa no fundo escuro (5.5:1); no
-     claro, links usam um índigo mais fundo (--accent #4A50D9, 6.1:1).
-   - Índigo claro #A5A9FB: hover de links e o anel de foco no escuro.
-   - Verde #57D98C só para verificação que passou; vermelho #FF6B75 só para falha.
+   Disciplina: volt nunca como fundo de área grande (só botões, selos e marcas);
+   ultramarino sim, em faixas inteiras. Verde #57D98C só para verificação que
+   passou; vermelho #FF5C6C só para falha. Nunca vermelho sobre o ultramarino.
 
-   WCAG 2.2 AA nos dois temas:
+   WCAG 2.2 AA nos três contextos:
    - texto ≥ 4.5:1 sobre --bg, --surface, --card e --surface-strong;
    - bordas de campos e controles ≥ 3:1 (--line-strong); --line é só decorativa;
    - foco: anel de 3px em --focus, nunca removido;
-   - movimento: nada se move sozinho por mais de 5 s (entradas e cursor rodam
-     poucas vezes e param) e "reduzir movimento" desliga tudo.
-   Escuro (sobre #020002): ink 20.9 · muted 9.2 · accent 5.5 · success 11.7 · critical 7.6
-   Claro (sobre #FFFFFF): ink 20.9 · muted 8.4 · accent 6.1 · success 6.6 · critical 6.6
+   - movimento: nada se move sozinho por mais de 5 s e "reduzir movimento" desliga tudo.
+   Escuro (sobre #08080C): ink 19.9 · muted 8.4 · accent 17.7 · success 11.2 · critical 6.7
+   Claro (sobre #F6F4EC): ink 18.2 · muted 6.9 · accent 7.0 · success 6.0 · critical 6.0
+   Faixa ultramarina (sobre #2F1BFF): ink 7.7 · muted 5.4 · accent 6.8 · success 6.3
    ========================================================================== */
 
 :root {
   /* ---- paleta oficial ---- */
-  --brand-black: #020002;
+  --brand-black: #08080c;
   --brand-white: #ffffff;
-  --brand-indigo: #6e74f7;
-  --brand-indigo-light: #a5a9fb;
+  --brand-volt: #e4ff1a;
+  --brand-ultra: #2f1bff;
   --success-green: #57d98c;
 
   /* ---- papéis (tema escuro, o padrão) ---- */
-  --bg: #020002;
-  --surface: #07060d; /* faixas alternadas */
-  --card: #0c0b16; /* Surface Dark */
-  --surface-strong: #16152a; /* Elevated Surface */
+  --bg: #08080c;
+  --surface: #0e0e16; /* faixas alternadas */
+  --card: #12121c;
+  --surface-strong: #1c1c2a;
   --ink: #ffffff;
-  --muted: #a9aac2;
-  --line: #1e1d33; /* divisórias decorativas */
-  --line-strong: #6e6f8c; /* bordas de campos e controles: ≥ 3.6:1 */
-  --accent: #6e74f7; /* índigo para texto, links e ícones */
-  --accent-hover: #a5a9fb;
-  --accent-soft: #12133a;
-  --on-accent: #020002;
-  --action: #6e74f7; /* fundo dos botões principais */
-  --action-hover: #8a8ff9;
-  --on-action: #020002;
-  --pixel-shadow: #2e3192; /* a sombra "dura" dos botões, como a da logo */
+  --muted: #a6a6b8;
+  --line: #22222f; /* divisórias decorativas */
+  --line-strong: #74748c; /* bordas de campos e controles: ≥ 4:1 */
+  --accent: #e4ff1a; /* volt para texto, links e ícones */
+  --accent-hover: #ffffff;
+  --accent-soft: #1a1d06;
+  --on-accent: #08080c;
+  --action: #e4ff1a; /* fundo dos botões principais */
+  --action-hover: #f0ff6b;
+  --on-action: #08080c;
+  --pixel-shadow: #2f1bff; /* a sombra "dura" dos botões, ultramarina como a da logo */
   --pop: #ffffff;
   --mint: #57d98c;
-  --focus: #a5a9fb;
-  --logo-pen: #6e74f7;
+  --focus: #e4ff1a;
+  --logo-pen: #e4ff1a; /* a estrela e o cursor da logo */
+  --logo-shadow: #2f1bff;
   /* decorativas (brilhos, grade, gradientes): nunca texto */
-  --glow-blue: #6e74f7;
-  --glow-orange: #ffffff;
-  --glow-mint: #a5a9fb;
-  --hero-glow: 0.22;
+  --glow-blue: #2f1bff;
+  --glow-orange: #e4ff1a;
+  --glow-mint: #2f1bff;
+  --hero-glow: 0.35;
   --grid-dot: rgba(255, 255, 255, 0.09);
-  --grid-line: rgba(255, 255, 255, 0.05);
-  --header-bg: rgba(2, 0, 2, 0.8);
-  --shadow-color: 240 60% 1%;
-  --icon-blue: #6e74f7;
+  --grid-line: rgba(255, 255, 255, 0.06);
+  --header-bg: rgba(8, 8, 12, 0.82);
+  --shadow-color: 240 60% 2%;
+  --icon-blue: #e4ff1a;
   --icon-orange: #ffffff;
   --icon-mint: #57d98c;
-  --spot: #0c0b16; /* faixas escuras (CTA do relatório, "skip link") */
-  --critical: #ff6b75;
-  --critical-soft: #2a1218;
+  --spot: #2f1bff; /* faixas de destaque (CTA do relatório, "skip link"): ultramarino com texto branco */
+  --critical: #ff5c6c;
+  --critical-soft: #2a1016;
   --success: #57d98c;
-  --success-soft: #10241a;
+  --success-soft: #0f2419;
   /* alerta do teste grátis (/check): nem falha nem sucesso */
-  --warning: #ffbf69;
-  --warning-soft: #2a2112;
+  --warning: #ff9f43;
+  --warning-soft: #2a1c0d;
   color-scheme: dark;
 }
 
-/* tema claro: só pela escolha no botão do cabeçalho */
+/* tema claro: só pela escolha no botão do cabeçalho. Papel quente, ultramarino nos links, volt nos botões. */
 :root[data-theme="light"] {
-  --bg: #ffffff;
-  --surface: #f4f4fe;
+  --bg: #f6f4ec;
+  --surface: #edeadf;
   --card: #ffffff;
-  --surface-strong: #e7e8fd;
-  --ink: #020002;
-  --muted: #4b4c63;
-  --line: #e1e2f5;
-  --line-strong: #6f7090;
-  --accent: #4a50d9;
-  --accent-hover: #3a3fbf;
-  --accent-soft: #eeeffe;
+  --surface-strong: #e3dfd0;
+  --ink: #08080c;
+  --muted: #52526a;
+  --line: #dcd8c8;
+  --line-strong: #6f6f86;
+  --accent: #2f1bff;
+  --accent-hover: #1e10d8;
+  --accent-soft: #e9e6ff;
   --on-accent: #ffffff;
-  --pixel-shadow: #020002;
-  --pop: #020002;
+  --pixel-shadow: #08080c;
+  --pop: #08080c;
   --mint: #0f6b3b;
-  --focus: #4a50d9;
-  --logo-pen: #4a50d9;
-  --hero-glow: 0.22;
-  --grid-dot: rgba(2, 0, 2, 0.1);
-  --grid-line: rgba(2, 0, 2, 0.06);
-  --header-bg: rgba(255, 255, 255, 0.82);
+  --focus: #2f1bff;
+  --logo-pen: #2f1bff;
+  --logo-shadow: #2f1bff;
+  --hero-glow: 0.18;
+  --grid-dot: rgba(8, 8, 12, 0.1);
+  --grid-line: rgba(8, 8, 12, 0.06);
+  --header-bg: rgba(246, 244, 236, 0.85);
   --shadow-color: 240 30% 20%;
-  --icon-blue: #4a50d9;
-  --icon-orange: #020002;
+  --icon-blue: #2f1bff;
+  --icon-orange: #08080c;
   --icon-mint: #0f6b3b;
-  --spot: #020002;
+  --spot: #2f1bff;
   --critical: #b42318;
   --critical-soft: #fde8e6;
   --success: #0f6b3b;
@@ -116,6 +116,45 @@
   --warning: #8a5300;
   --warning-soft: #fdf3e1;
   color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   A faixa ultramarina: uma seção inteira em azul elétrico, igual nos dois temas.
+   Redefine os papéis só lá dentro, então todo componente se adapta sozinho.
+   Botão volt com sombra preta, texto branco, links volt.
+   --------------------------------------------------------------------------- */
+.zone-blast {
+  --bg: #2f1bff;
+  --surface: #2f1bff;
+  --card: #2614e8;
+  --surface-strong: #1e10d8;
+  --ink: #ffffff;
+  --muted: #d9d4ff;
+  --line: rgba(255, 255, 255, 0.22);
+  --line-strong: #d9d4ff;
+  --accent: #e4ff1a;
+  --accent-hover: #ffffff;
+  --accent-soft: #2614e8;
+  --on-accent: #08080c;
+  --action: #e4ff1a;
+  --action-hover: #f0ff6b;
+  --on-action: #08080c;
+  --pixel-shadow: #08080c;
+  --focus: #e4ff1a;
+  --logo-pen: #e4ff1a;
+  --logo-shadow: #08080c;
+  --success: #8cffb8;
+  --success-soft: #1e10d8;
+  --critical: #ffb3ba;
+  --warning: #ffd29a;
+  --grid-line: rgba(255, 255, 255, 0.12);
+  --grid-dot: rgba(255, 255, 255, 0.16);
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+}
+.zone-blast .landing-beam {
+  display: none;
 }
 
 @layer base {
@@ -157,7 +196,8 @@
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--glow-blue) 30%, transparent);
+    background: var(--action);
+    color: var(--on-action);
   }
 }
 
@@ -184,7 +224,7 @@
     color: #ffffff;
   }
 
-  /* rótulo de seção: fonte de pixel com um "pixel" roxo na frente */
+  /* rótulo de seção: fonte de pixel com um "pixel" volt (sombra ultramarina) na frente */
   .eyebrow {
     @apply inline-flex items-center gap-2 font-pixel text-[15px] font-medium uppercase tracking-[0.06em] text-accent;
   }
@@ -203,7 +243,7 @@
     box-shadow: 2px 2px 0 0 var(--line);
   }
 
-  /* texto em gradiente índigo → branco (preto no claro); as duas pontas passam de 4.5:1 no fundo do tema */
+  /* texto em gradiente volt → branco (ultramarino → preto no claro); as duas pontas passam de 4.5:1 no fundo do tema */
   .text-gradient {
     background: linear-gradient(100deg, var(--accent) 10%, var(--pop) 90%);
     -webkit-background-clip: text;
@@ -331,7 +371,7 @@
   height: 720px;
   transform: translateX(-50%);
   pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 24%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-blue) 45%, transparent), transparent);
 }
 .preview-stage {
   position: relative;
@@ -343,7 +383,7 @@
   position: absolute;
   inset: 8% 6% -4%;
   border-radius: 40px;
-  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--glow-blue) 45%, transparent);
   filter: blur(80px);
   opacity: 0.55;
   pointer-events: none;
@@ -365,25 +405,25 @@
    O terminal é sempre escuro (nos dois temas), como um terminal de verdade.
    --------------------------------------------------------------------------- */
 .terminal {
-  --t-bg: #020002;
-  --t-panel: #07060d;
-  --t-line: #1e1d33;
+  --t-bg: #08080c;
+  --t-panel: #0e0e16;
+  --t-line: #22222f;
   --t-ink: #ffffff;
-  --t-muted: #a9aac2;
-  --t-accent: #6e74f7;
+  --t-muted: #a6a6b8;
+  --t-accent: #e4ff1a;
   --t-pass: #57d98c;
-  --t-fail: #ff6b75;
-  --t-warn: #ffbf69;
+  --t-fail: #ff5c6c;
+  --t-warn: #ff9f43;
   background: var(--t-bg);
   color: var(--t-ink);
   border: 1px solid var(--t-line);
-  box-shadow: 6px 6px 0 0 var(--pixel-shadow), 0 40px 90px -40px rgba(110, 116, 247, 0.5);
+  box-shadow: 6px 6px 0 0 var(--pixel-shadow), 0 40px 90px -40px rgba(47, 27, 255, 0.6);
 }
 :root[data-theme="light"] .terminal {
-  box-shadow: 6px 6px 0 0 #020002, 0 40px 90px -50px rgba(2, 0, 2, 0.45);
+  box-shadow: 6px 6px 0 0 #2f1bff, 0 40px 90px -50px rgba(8, 8, 12, 0.45);
 }
 .terminal ::selection {
-  background: rgba(110, 116, 247, 0.45);
+  background: rgba(228, 255, 26, 0.35);
 }
 
 /* as linhas do terminal aparecem em sequência, uma vez. Sem steps(1): no fim da animação o
