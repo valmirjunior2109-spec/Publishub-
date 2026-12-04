@@ -12,10 +12,10 @@ export default function OpengraphImage() {
     (
       <OgFrame badge="Free check · Daily monitor" footer={SITE_TAGLINE.en}>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 70, fontWeight: 700, lineHeight: 1.1 }}>
-          <div style={{ display: "flex", color: "#A9AAC2" }}>Don&apos;t let your next bug</div>
+          <div style={{ display: "flex", color: "#A6A6B8" }}>Don&apos;t let your next bug</div>
           <div style={{ display: "flex", alignItems: "flex-end" }}>
             be found by a user.
-            <div style={{ display: "flex", width: 34, height: 62, marginLeft: 10, marginBottom: 6, backgroundColor: "#6E74F7" }} />
+            <div style={{ display: "flex", width: 34, height: 62, marginLeft: 10, marginBottom: 6, backgroundColor: "#E4FF1A" }} />
           </div>
         </div>
       </OgFrame>

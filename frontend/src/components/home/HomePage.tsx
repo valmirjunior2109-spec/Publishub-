@@ -42,7 +42,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <StillworksBanner locale={locale} />
 
       {/* ---------- 1. hero: a promessa e os três caminhos ---------- */}
-      <section aria-labelledby="hero-heading" className="relative overflow-hidden border-b border-line">
+      <section aria-labelledby="hero-heading" className="zone-blast relative overflow-hidden border-b border-line">
         <div className="landing-grid" aria-hidden="true" />
         <div className="landing-beam" aria-hidden="true" />
         <div className="container-page relative pb-16 pt-14 text-center sm:pb-24 sm:pt-20">
@@ -274,7 +274,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------- 5. Founding Customers (pré-lançamento, nada cobrado hoje) ---------- */}
-      <section id={PRICING_ANCHOR} aria-labelledby="pricing-heading" className="border-y border-line bg-surface">
+      <section id={PRICING_ANCHOR} aria-labelledby="pricing-heading" className="zone-blast border-y border-line">
         <div className="container-page py-20 sm:py-28">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="eyebrow justify-center">{t.founding.eyebrow}</p>
