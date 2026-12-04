@@ -70,6 +70,18 @@ export const FOUNDING_PERKS_LAUNCH_PT = [
   "Sem terminal nem CI: funciona também para apps feitos no Lovable, Bolt e v0",
 ] as const;
 
+/**
+ * O prazo do plano de fundador (sugestão do Protocol100M no Indie Hackers: limite sem data deixa todo mundo esperar).
+ * Depois dele, o checkout recusa novas assinaturas; a verificação grátis continua. 13/12/2026, 23h59 em Brasília.
+ * O prazo é real: não estender sem trocar o texto da página e dos termos.
+ */
+export const FOUNDING_CLOSES_AT = "2026-12-14T02:59:59Z";
+export const FOUNDING_CLOSES_LABEL = { en: "December 13", pt: "13 de dezembro" } as const;
+
+export function foundingClosed(now: Date = new Date()): boolean {
+  return now.getTime() > Date.parse(FOUNDING_CLOSES_AT);
+}
+
 /** A âncora do formulário da primeira verificação grátis na página /founding. */
 export const FREE_CHECK_ANCHOR = "free-check";
 

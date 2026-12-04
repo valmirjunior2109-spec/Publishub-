@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
-import { FOUNDING_TERMS, FOUNDING_TERMS_ANCHOR } from "@/lib/founding";
+import { FOUNDING_CLOSES_LABEL, FOUNDING_TERMS, FOUNDING_TERMS_ANCHOR } from "@/lib/founding";
 import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Terms of service", alternates: { canonical: "/terms" } };
@@ -57,6 +57,10 @@ export default function TermsPage() {
         <li>
           <strong>Cancel anytime.</strong> Cancel by emailing <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>; cancellation takes effect at the end of the current billing period. Your first payment is refundable on request
           within {FOUNDING_TERMS.refundDays} days of the charge. If we ever stop doing the manual checks before the automated product launches, we will tell you and cancel your subscription.
+        </li>
+        <li>
+          <strong>Deadline.</strong> The founding plan is open to new subscribers until {FOUNDING_CLOSES_LABEL.en}, 2026, 11:59 PM Brasília time (UTC−3). After that, the free first check stays available, but
+          no new founding subscriptions are accepted. Existing founding subscriptions are not affected.
         </li>
         <li>
           <strong>Founding price.</strong> The founding price stays the same for as long as your Founding Customers subscription stays active. If you cancel and come back later, current prices apply.

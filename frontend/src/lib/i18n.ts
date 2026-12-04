@@ -46,6 +46,7 @@ export function counterpart(pathname: string): string {
  * Sem tradução para o código, mostra a mensagem original.
  */
 const API_ERRORS_PT: Record<string, string> = {
+  CLOSED: "O plano de fundador está fechado para novas assinaturas. Você ainda pode pedir uma verificação grátis.",
   SOLD_OUT: "As vagas de Founding Customer acabaram. Entre na waitlist para ser avisado quando abrirem mais.",
   INVALID_EMAIL: "Digite um e-mail válido, como voce@empresa.com.",
   TOO_FAST: "Foi rápido demais. Espere um segundo e tente de novo.",
