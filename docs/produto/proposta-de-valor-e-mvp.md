@@ -4,6 +4,8 @@ O documento de referência do produto: o que a Publishub resolve, como a pessoa 
 
 *Criado em dezembro de 2026. Complementa [`../marca/posicionamento.md`](../marca/posicionamento.md), que cuida do nome e da voz.*
 
+> **Estado (dezembro de 2026):** este documento descreve a visão do produto completo. Hoje só existe o pilar "Funciona?" para páginas públicas (Publishub Check e Monitor) e a verificação manual pelo fundador. O pilar "Está seguro?" está **em desenvolvimento**; a correção no chat e o acesso sem login estão **no roadmap**. O site vende o que existe e mostra o resto marcado (ver a seção 7 de [`../marca/posicionamento.md`](../marca/posicionamento.md)).
+
 ---
 
 ## 1. Em uma frase
@@ -118,7 +120,7 @@ Só verificações **passivas e de leitura**, feitas de fora, depois da verifica
 | Entrega do relatório recorrente | Só no painel (com a chave) ou também por e-mail | Sem nenhum canal, a pessoa esquece que paga e cancela. |
 | Preço | A definir | Validar com os 10 Founding Customers antes de fixar. |
 | Limite de uso do chat | Por número de correções, de arquivos ou de mensagens por mês | Cada correção custa chamada de modelo de IA; o limite precisa caber no preço do plano. |
-| Qual pilar vende mais | "Funciona?" ou "Está seguro?" | Testar as duas mensagens na oferta de fundador e deixar os números decidirem a mensagem principal do site. |
+| Qual pilar vende mais | "Funciona?" ou "Está seguro?" | Decidido por enquanto: o site vende "Funciona?" (o que existe). Quando a verificação de segurança existir, testar as duas mensagens e deixar os números decidirem. |
 
 ## 7. Construção em público
 

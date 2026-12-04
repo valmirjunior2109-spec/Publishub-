@@ -7,7 +7,7 @@ import { FaqList, type FaqItem } from "@/components/FaqList";
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { buttonClasses } from "@/components/ui/Button";
 import { CHECK_LIMIT_PER_HOUR } from "@/lib/check/types";
-import { FOUNDING_PATH } from "@/lib/founding";
+import { FOUNDING_PATH, FREE_CHECK_ANCHOR } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { PLATFORMS } from "@/lib/platforms";
 import { SITE_NAME } from "@/lib/site";
@@ -53,9 +53,9 @@ const en = {
     { title: "Private by link", text: "Your report has a long random address. It isn't listed anywhere, and search engines don't index it." },
     { title: "Delete it anytime", text: "From the browser you used, delete the report and its screenshots with one click." },
   ],
-  fullTitle: "Don't let your next bug be found by a user.",
-  fullText: `The free check looks at your public pages once. ${SITE_NAME} is building continuous checks of the flows that can't break, like sign-up, login and checkout. Join the waitlist to follow the launch, or ask for a free manual check of those flows.`,
-  join: "Join the waitlist",
+  fullTitle: "Need sign-up, login or checkout tested too?",
+  fullText: `The free check covers your public pages. Automated tests of flows behind a login are in development. Until they launch, Founding Customers get those flows tested by hand by the founder of ${SITE_NAME}, starting with a free first check.`,
+  join: "Join the launch list",
   founding: "Get a free manual check",
   faqTitle: "Questions",
   faq: [
@@ -80,8 +80,12 @@ const en = {
       a: "Yes. stillworks, our free and open-source CLI, runs the same kind of check from your terminal (npx stillworks check http://localhost:3000) and can run your signup, login and checkout journeys after every change made by Claude Code or Cursor: github.com/valmirjunior2109-spec/stillworks.",
     },
     {
-      q: "How is this different from Publishub?",
-      a: "The free check looks at your public pages once. Publishub, which we're building now, will run your real user journeys, including login and checkout, after every deploy, and compare each run with the last version that worked. Join the waitlist for early access.",
+      q: "Does it test flows behind a login?",
+      a: "Not yet. Automated tests of sign-up, login and checkout, compared with the last version that worked, are in development. Until they launch, Founding Customers get those flows tested by hand by the founder, starting with a free first check. Join the launch list to hear when it ships.",
+    },
+    {
+      q: "Do I need an account or an email?",
+      a: "No. Paste a URL and run the check. The email is optional: leave it if you want to join the launch list. To get the daily Monitor alerts, you add an email from the report.",
     },
   ] as FaqItem[],
 };
@@ -123,9 +127,9 @@ const pt: CheckCopy = {
     { title: "Privado pelo link", text: "Seu relatório tem um endereço longo e aleatório. Ele não aparece em lugar nenhum e não é indexado por buscadores." },
     { title: "Apague quando quiser", text: "No navegador que você usou, apague o relatório e as capturas de tela com um clique." },
   ],
-  fullTitle: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
-  fullText: `O teste grátis olha suas páginas públicas uma vez. A ${SITE_NAME} está desenvolvendo a verificação contínua dos fluxos que não podem quebrar, como cadastro, login e checkout. Entre na waitlist para acompanhar o lançamento, ou peça uma verificação manual grátis desses fluxos.`,
-  join: "Entrar na waitlist",
+  fullTitle: "Precisa testar cadastro, login ou checkout também?",
+  fullText: `O teste grátis cobre as páginas públicas. O teste automático de fluxos com login está em desenvolvimento. Até ele lançar, Founding Customers têm esses fluxos testados à mão pelo fundador da ${SITE_NAME}, começando por uma primeira verificação grátis.`,
+  join: "Entrar na lista de lançamento",
   founding: "Pedir verificação manual grátis",
   faqTitle: "Dúvidas",
   faq: [
@@ -150,8 +154,12 @@ const pt: CheckCopy = {
       a: "Pode. O stillworks, nosso CLI grátis e open source, faz o mesmo tipo de teste no terminal (npx stillworks check http://localhost:3000) e pode rodar suas jornadas de cadastro, login e checkout depois de cada mudança feita pelo Claude Code ou Cursor: github.com/valmirjunior2109-spec/stillworks.",
     },
     {
-      q: "Qual a diferença para o Publishub?",
-      a: "O teste grátis olha suas páginas públicas uma vez. O Publishub, que estamos construindo agora, vai rodar suas jornadas reais, incluindo login e checkout, depois de cada deploy, e comparar cada execução com a última versão que funcionava. Entre na lista de espera para ter acesso antecipado.",
+      q: "Ele testa fluxos com login?",
+      a: "Ainda não. O teste automático de cadastro, login e checkout, comparado com a última versão que funcionava, está em desenvolvimento. Até lançar, Founding Customers têm esses fluxos testados à mão pelo fundador, começando por uma primeira verificação grátis. Entre na lista de lançamento para saber quando sair.",
+    },
+    {
+      q: "Preciso de conta ou de e-mail?",
+      a: "Não. Cole uma URL e rode o teste. O e-mail é opcional: deixe se quiser entrar na lista de lançamento. Para receber os alertas diários do Monitor, você coloca um e-mail no relatório.",
     },
   ],
 };
@@ -247,11 +255,11 @@ export function CheckLanding({ locale }: { locale: Locale }) {
           </h2>
           <p className="mt-3 max-w-2xl text-muted">{t.fullText}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href={localePath(locale, "/#early-access")} data-cta="check_join" className={buttonClasses("primary", "lg", "h-auto !whitespace-normal py-3")}>
-              {t.join}
-            </Link>
-            <Link href={localePath(locale, FOUNDING_PATH)} data-cta="check_founding" className={buttonClasses("secondary", "lg", "h-auto !whitespace-normal py-3")}>
+            <Link href={`${localePath(locale, FOUNDING_PATH)}#${FREE_CHECK_ANCHOR}`} data-cta="check_founding" className={buttonClasses("primary", "lg", "h-auto !whitespace-normal py-3")}>
               {t.founding}
+            </Link>
+            <Link href={localePath(locale, "/#early-access")} data-cta="check_join" className={buttonClasses("secondary", "lg", "h-auto !whitespace-normal py-3")}>
+              {t.join}
             </Link>
           </div>
         </div>

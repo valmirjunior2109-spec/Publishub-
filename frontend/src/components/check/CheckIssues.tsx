@@ -32,7 +32,7 @@ const COPY = {
 
 const KINDS: IssueKind[] = ["crash", "request", "page", "other"];
 
-function IssueCard({ issue, locale }: { issue: CheckIssue; locale: Locale }) {
+function IssueCard({ issue, locale, copyable }: { issue: CheckIssue; locale: Locale; copyable: boolean }) {
   const t = COPY[locale];
   const fail = issue.severity === "fail";
   return (
@@ -74,6 +74,7 @@ function IssueCard({ issue, locale }: { issue: CheckIssue; locale: Locale }) {
               <dd>{issue.step}</dd>
             </div>
           </dl>
+          {copyable && (
           <CopyButton
             className="mt-3"
             text={() => issueText(issue, locale)}
@@ -83,14 +84,19 @@ function IssueCard({ issue, locale }: { issue: CheckIssue; locale: Locale }) {
             variant="ghost"
             onCopy={(ok) => track("app_check_issue_copied", { kind: issue.kind, source: issue.source, ok })}
           />
+          )}
         </div>
       </div>
     </li>
   );
 }
 
-/** Os problemas do relatório, agrupados por tipo: crashes, requisições, páginas e os demais avisos. */
-export function CheckIssues({ issues, locale }: { issues: CheckIssue[]; locale: Locale }) {
+/**
+ * Os problemas do relatório, agrupados por tipo: crashes, requisições, páginas e os demais avisos.
+ * copyable={false}: o relatório de exemplo da home, sem o botão de copiar (não conta como uso do relatório).
+ */
+export function CheckIssues({ issues, locale, copyable = true, headingLevel = 3 }: { issues: CheckIssue[]; locale: Locale; copyable?: boolean; headingLevel?: 3 | 4 }) {
+  const Heading = headingLevel === 4 ? "h4" : "h3";
   const kinds = ISSUE_TEXT[locale].kinds;
   return (
     <div className="space-y-8">
@@ -98,13 +104,13 @@ export function CheckIssues({ issues, locale }: { issues: CheckIssue[]; locale: 
         const group = issues.filter((issue) => issue.kind === kind);
         if (!group.length) return null;
         return (
-          <section key={kind} aria-labelledby={`issues-${kind}`}>
-            <h3 id={`issues-${kind}`} className="flex items-baseline gap-2 text-xl font-bold">
+          <section key={kind} aria-labelledby={`issues-${kind}${copyable ? "" : "-sample"}`}>
+            <Heading id={`issues-${kind}${copyable ? "" : "-sample"}`} className="flex items-baseline gap-2 text-xl font-bold">
               {kinds[kind]} <span className="font-pixel text-base text-muted">({group.length})</span>
-            </h3>
+            </Heading>
             <ul className="mt-3 space-y-3">
               {group.map((issue) => (
-                <IssueCard key={issue.key} issue={issue} locale={locale} />
+                <IssueCard key={issue.key} issue={issue} locale={locale} copyable={copyable} />
               ))}
             </ul>
           </section>

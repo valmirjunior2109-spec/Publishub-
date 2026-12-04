@@ -13,9 +13,10 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 /**
- * POST { url, email, utm?, referrer?, ref?, firstTouch?, conversionPath? } → { id, url, deleteToken, waitlist }.
- * O e-mail é obrigatório: a pessoa entra na lista de espera (form "check", com a URL testada)
- * antes do teste começar. Valida a URL (só endereços públicos), aplica os limites e começa o teste.
+ * POST { url, email?, utm?, referrer?, ref?, firstTouch?, conversionPath? } → { id, url, deleteToken, waitlist }.
+ * O e-mail é opcional (desde dezembro de 2026, para tirar atrito do teste grátis): com e-mail, a pessoa entra na
+ * lista de espera (form "check", com a URL testada) antes do teste começar; sem e-mail, waitlist volta null e o
+ * relatório oferece a lista depois. Valida a URL (só endereços públicos), aplica os limites e começa o teste.
  */
 export async function POST(request: Request) {
   if (crossSite(request)) return errorJson("Not allowed.", 403, "FORBIDDEN");
@@ -23,8 +24,7 @@ export async function POST(request: Request) {
   if (!body) return errorJson("Send a JSON body with your app's URL.", 400, "BAD_REQUEST");
 
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  if (!email) return errorJson("Enter your email to get your report.", 400, "INVALID_EMAIL");
-  if (email.length > 254 || !EMAIL_RE.test(email)) return errorJson("Enter a valid email address, like you@company.com.", 400, "INVALID_EMAIL");
+  if (email && (email.length > 254 || !EMAIL_RE.test(email))) return errorJson("Enter a valid email address, like you@company.com.", 400, "INVALID_EMAIL");
 
   try {
     const url = normalizeAppUrl(body.url);
@@ -36,9 +36,11 @@ export async function POST(request: Request) {
     }
     if (await overGlobalLimit()) return errorJson("Lots of people are checking their apps right now. Please try again in a few minutes.", 429, "BUSY");
 
-    // primeiro a lista de espera: sem o e-mail gravado, o teste não começa
+    // com e-mail, primeiro a lista de espera: se o e-mail não for gravado, o teste não começa
     const ownHost = request.headers.get("x-forwarded-host") || request.headers.get("host");
-    const waitlist: JoinResult = await joinWaitlist({
+    const waitlist: JoinResult | null = !email
+      ? null
+      : await joinWaitlist({
       email,
       appUrl: url.href.slice(0, 300),
       invitedBy: cleanRef(body.ref),
@@ -47,14 +49,14 @@ export async function POST(request: Request) {
       form: "check",
       ipHash,
     });
-    const refCode = waitlist.status === "rate_limited" ? null : waitlist.refCode;
+    const refCode = !waitlist || waitlist.status === "rate_limited" ? null : waitlist.refCode;
     // a primeira origem e a página do teste: opcionais, nunca impedem o teste de começar
     await addWaitlistContext(refCode, { firstTouch: cleanFirstTouch(request, body.firstTouch, ownHost), conversionPath: cleanConversionPath(body.conversionPath) });
 
     const { id, deleteToken } = await createCheck(url.href, ipHash);
     after(() => runQueuedCheck(id, body.locale === "pt" ? "pt" : "en"));
     // o token fica só no navegador de quem criou o teste: é o que permite apagar o relatório
-    return json({ id, url: url.href, deleteToken, waitlist: refCode ? { ...waitlist, contextToken: contextToken(refCode) } : waitlist }, 201);
+    return json({ id, url: url.href, deleteToken, waitlist: refCode && waitlist ? { ...waitlist, contextToken: contextToken(refCode) } : waitlist }, 201);
   } catch (error) {
     if (error instanceof InvalidUrlError) return errorJson(error.message, 400, "INVALID_URL");
     if (error instanceof ConfigError) return errorJson("Free checks aren't available right now. Please try again later.", 503, "NOT_CONFIGURED");

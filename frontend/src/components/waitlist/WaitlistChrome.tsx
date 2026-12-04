@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { buttonClasses } from "@/components/ui/Button";
-import { FOUNDING_PATH, STILLWORKS_URL } from "@/lib/founding";
+import { STILLWORKS_URL } from "@/lib/founding";
 import { counterpart, HTML_LANG, localeOf, localePath, type Locale } from "@/lib/i18n";
 import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
@@ -21,16 +21,16 @@ const COPY = {
     nav: [
       { href: "/check", label: "Free app check", cta: "nav_check" },
       { href: "/#how-it-works", label: "How it works", cta: "nav_how" },
-      { href: "/founding", label: "Founding Customers", cta: "nav_founding" },
+      { href: "/#pricing", label: "Pricing", cta: "nav_pricing" },
       { href: "/#faq", label: "FAQ", cta: "nav_faq" },
     ],
     main: "Main",
-    join: "Get a free check",
+    join: "Check my app free",
     joinShort: "Free check",
     logo: `${SITE_NAME} early access`,
     switchLabel: "Ver em português",
     switchShort: "PT",
-    about: "Check that your AI-built app still works, before your users do. Publishub Check and Publishub Monitor (public pages) are available; checks of login flows are in development. stillworks is the open-source engine behind it.",
+    about: "AI app testing in a real browser: catch broken pages, failed requests and crashes before your users do. Publishub Check and Publishub Monitor (public pages) are available; automated tests of login flows are in development. stillworks is the open-source engine behind it.",
     footer: "Footer",
     links: { check: "Publishub Check (free)", guides: "Guides", open: "stillworks (open source)", privacy: "Privacy", terms: "Terms", contact: "Contact" },
   },
@@ -38,16 +38,16 @@ const COPY = {
     nav: [
       { href: "/check", label: "Teste grátis", cta: "nav_check" },
       { href: "/#how-it-works", label: "Como funciona", cta: "nav_how" },
-      { href: "/founding", label: "Founding Customers", cta: "nav_founding" },
+      { href: "/#pricing", label: "Preços", cta: "nav_pricing" },
       { href: "/#faq", label: "Dúvidas", cta: "nav_faq" },
     ],
     main: "Principal",
-    join: "Verificação grátis",
-    joinShort: "Grátis",
+    join: "Testar meu app grátis",
+    joinShort: "Testar grátis",
     logo: `${SITE_NAME}, acesso antecipado`,
     switchLabel: "View in English",
     switchShort: "EN",
-    about: "Verifique se o seu app feito com IA continua funcionando, antes dos seus usuários. O Publishub Check e o Publishub Monitor (páginas públicas) já estão disponíveis; a verificação de fluxos com login está em desenvolvimento. O stillworks é o motor open source por trás.",
+    about: "Teste de apps feitos com IA num navegador real: ache páginas quebradas, requisições com falha e erros antes dos seus usuários. O Publishub Check e o Publishub Monitor (páginas públicas) já estão disponíveis; o teste automático de fluxos com login está em desenvolvimento. O stillworks é o motor open source por trás.",
     footer: "Rodapé",
     links: { check: "Publishub Check (grátis)", guides: "Guias (em inglês)", open: "stillworks (open source)", privacy: "Privacidade", terms: "Termos", contact: "Contato" },
   },
@@ -140,7 +140,7 @@ export function WaitlistHeader() {
           </Link>
           <ThemeToggle />
           {/* em telas bem estreitas (320 px) o texto longo não cabe ao lado da marca: vira a versão curta, com o mesmo nome acessível */}
-          <Link href={localePath(locale, FOUNDING_PATH)} data-cta="nav_founding_cta" aria-label={t.join} className={buttonClasses("primary", "md")}>
+          <Link href={localePath(locale, "/check")} data-cta="nav_check_cta" aria-label={t.join} className={buttonClasses("primary", "md")}>
             <span className="min-[420px]:hidden">{t.joinShort}</span>
             <span className="hidden min-[420px]:inline">{t.join}</span>
           </Link>
