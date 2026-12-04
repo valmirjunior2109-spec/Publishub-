@@ -3,73 +3,74 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Publishub: identidade 8-bit, paleta VOLT · ULTRAMARINO · PRETO
+   Publishub: identidade 8-bit, paleta AMARELO · PRETO · ROXO
    --------------------------------------------------------------------------
-   Duas cores que brigam no olho de propósito, sobre um preto quase puro:
-   - Volt #E4FF1A (amarelo-ácido): o que se clica. Botões, CTAs, destaques, links
-     no escuro. O texto em cima dele é sempre o preto (17.7:1).
-   - Ultramarino #2F1BFF (azul elétrico): só em detalhe. A sombra "dura" de
+   Duas cores que brigam no olho de propósito, sobre o preto:
+   - Amarelo #FAEA08: o que se clica. Botões, CTAs, destaques, links
+     no escuro. O texto em cima dele é sempre o preto (16.8:1).
+   - Roxo #965DF9: só em detalhe (texto branco sobre ele não passa no AA: 4.0:1). A sombra "dura" de
      pixel, a sombra da logo, a grade e a linha das seções de destaque
-     (.zone-blast), links no claro. Nunca como fundo de área grande: cansa a vista.
-   - Preto #08080C: o fundo. Branco #FFFFFF: o texto.
-   Volt com sombra ultramarina é a assinatura: aparece em todo botão principal.
+     (.zone-blast). No claro, os links usam um roxo mais fundo (#6A2FE0, 6.2:1). Nunca como fundo de área grande: cansa a vista.
+   - Preto #000000: o fundo. Branco #FFFFFF: o texto.
+   Amarelo com sombra roxa é a assinatura: aparece em todo botão principal.
 
-   Disciplina: nem volt nem ultramarino como fundo de área grande; o fundo é
+   Disciplina: nem amarelo nem roxo como fundo de área grande; o fundo é
    sempre o preto (ou o papel, no claro). Verde #57D98C só para verificação que
    passou; vermelho #FF5C6C só para falha.
 
-   WCAG 2.2 AA nos três contextos:
+   WCAG 2.2 AA nos dois temas:
    - texto ≥ 4.5:1 sobre --bg, --surface, --card e --surface-strong;
    - bordas de campos e controles ≥ 3:1 (--line-strong); --line é só decorativa;
    - foco: anel de 3px em --focus, nunca removido;
    - movimento: nada se move sozinho por mais de 5 s e "reduzir movimento" desliga tudo.
-   Escuro (sobre #08080C): ink 19.9 · muted 8.4 · accent 17.7 · success 11.2 · critical 6.7
-   Claro (sobre #F6F4EC): ink 18.2 · muted 6.9 · accent 7.0 · success 6.0 · critical 6.0
+   Escuro (sobre #000000): ink 21 · muted 8.8 · accent 16.8 · success 11.7 · critical 7.0
+   Claro (sobre #F6F4EC): ink 19.1 · muted 6.9 · accent 6.2 · success 6.0 · critical 6.0
    ========================================================================== */
 
 :root {
   /* ---- paleta oficial ---- */
-  --brand-black: #08080c;
+  --brand-black: #000000;
   --brand-white: #ffffff;
-  --brand-volt: #e4ff1a;
-  --brand-ultra: #2f1bff;
+  --brand-yellow: #faea08;
+  --brand-purple: #965df9;
   --success-green: #57d98c;
 
   /* ---- papéis (tema escuro, o padrão) ---- */
-  --bg: #08080c;
-  --surface: #0e0e16; /* faixas alternadas */
-  --card: #12121c;
-  --surface-strong: #1c1c2a;
+  --bg: #000000;
+  --surface: #0b0b0b; /* faixas alternadas */
+  --card: #121212;
+  --surface-strong: #1c1c1c;
   --ink: #ffffff;
   --muted: #a6a6b8;
-  --line: #22222f; /* divisórias decorativas */
+  --line: #262626; /* divisórias decorativas */
   --line-strong: #74748c; /* bordas de campos e controles: ≥ 4:1 */
-  --accent: #e4ff1a; /* volt para texto, links e ícones */
+  --accent: #faea08; /* amarelo para texto, links e ícones */
   --accent-hover: #ffffff;
-  --accent-soft: #1a1d06;
-  --on-accent: #08080c;
-  --action: #e4ff1a; /* fundo dos botões principais */
-  --action-hover: #f0ff6b;
-  --on-action: #08080c;
-  --pixel-shadow: #2f1bff; /* a sombra "dura" dos botões, ultramarina como a da logo */
+  --accent-soft: #1d1a02;
+  --on-accent: #000000;
+  --action: #faea08; /* fundo dos botões principais */
+  --action-hover: #fff35c;
+  --on-action: #000000;
+  --pixel-shadow: #965df9; /* a sombra "dura" dos botões, roxa como a da logo */
+  --pixel-shadow-alt: #faea08; /* a sombra do botão roxo (secundário): amarela */
   --pop: #ffffff;
   --mint: #57d98c;
-  --focus: #e4ff1a;
-  --logo-pen: #e4ff1a; /* a estrela e o cursor da logo */
-  --logo-shadow: #2f1bff;
+  --focus: #faea08;
+  --logo-pen: #faea08; /* a estrela e o cursor da logo */
+  --logo-shadow: #965df9;
   /* decorativas (brilhos, grade, gradientes): nunca texto */
-  --glow-blue: #2f1bff;
-  --glow-orange: #e4ff1a;
-  --glow-mint: #2f1bff;
+  --glow-blue: #965df9;
+  --glow-orange: #faea08;
+  --glow-mint: #965df9;
   --hero-glow: 0.35;
   --grid-dot: rgba(255, 255, 255, 0.09);
   --grid-line: rgba(255, 255, 255, 0.06);
-  --header-bg: rgba(8, 8, 12, 0.82);
+  --header-bg: rgba(0, 0, 0, 0.82);
   --shadow-color: 240 60% 2%;
-  --icon-blue: #e4ff1a;
+  --icon-blue: #faea08;
   --icon-orange: #ffffff;
   --icon-mint: #57d98c;
-  --spot: #2f1bff; /* faixas de destaque (CTA do relatório, "skip link"): ultramarino com texto branco */
+  --spot: #6a2fe0; /* faixas de destaque ("skip link"): roxo fundo com texto branco (6.8:1) */
   --critical: #ff5c6c;
   --critical-soft: #2a1016;
   --success: #57d98c;
@@ -80,35 +81,35 @@
   color-scheme: dark;
 }
 
-/* tema claro: só pela escolha no botão do cabeçalho. Papel quente, ultramarino nos links, volt nos botões. */
+/* tema claro: só pela escolha no botão do cabeçalho. Papel quente, roxo nos links, amarelo nos botões. */
 :root[data-theme="light"] {
   --bg: #f6f4ec;
   --surface: #edeadf;
   --card: #ffffff;
   --surface-strong: #e3dfd0;
-  --ink: #08080c;
+  --ink: #000000;
   --muted: #52526a;
   --line: #dcd8c8;
   --line-strong: #6f6f86;
-  --accent: #2f1bff;
-  --accent-hover: #1e10d8;
-  --accent-soft: #e9e6ff;
+  --accent: #6a2fe0;
+  --accent-hover: #5320c4;
+  --accent-soft: #efe7ff;
   --on-accent: #ffffff;
-  --pixel-shadow: #08080c;
-  --pop: #08080c;
+  --pixel-shadow: #000000;
+  --pop: #000000;
   --mint: #0f6b3b;
-  --focus: #2f1bff;
-  --logo-pen: #2f1bff;
-  --logo-shadow: #2f1bff;
+  --focus: #6a2fe0;
+  --logo-pen: #6a2fe0;
+  --logo-shadow: #965df9;
   --hero-glow: 0.18;
-  --grid-dot: rgba(8, 8, 12, 0.1);
-  --grid-line: rgba(8, 8, 12, 0.06);
+  --grid-dot: rgba(0, 0, 0, 0.1);
+  --grid-line: rgba(0, 0, 0, 0.06);
   --header-bg: rgba(246, 244, 236, 0.85);
   --shadow-color: 240 30% 20%;
-  --icon-blue: #2f1bff;
-  --icon-orange: #08080c;
+  --icon-blue: #6a2fe0;
+  --icon-orange: #000000;
   --icon-mint: #0f6b3b;
-  --spot: #2f1bff;
+  --spot: #6a2fe0;
   --critical: #b42318;
   --critical-soft: #fde8e6;
   --success: #0f6b3b;
@@ -116,36 +117,41 @@
   --warning: #8a5300;
   --warning-soft: #fdf3e1;
   color-scheme: light;
+  --pixel-shadow-alt: #000000;
 }
 
 /* ---------------------------------------------------------------------------
    Seções de destaque (hero e preços): o fundo continua o do tema (o azul em área
-   grande cansa a vista). O ultramarino entra só em detalhe: a grade, um brilho
+   grande cansa a vista). O roxo entra só em detalhe: a grade, um brilho
    leve no topo e uma linha de 3px na base.
    --------------------------------------------------------------------------- */
 .zone-blast {
-  --grid-line: rgba(47, 27, 255, 0.28);
-  --grid-dot: rgba(47, 27, 255, 0.4);
-  border-bottom: 3px solid var(--brand-ultra) !important;
+  --grid-line: rgba(150, 93, 249, 0.28);
+  --grid-dot: rgba(150, 93, 249, 0.4);
+  border-bottom: 3px solid var(--brand-purple) !important;
 }
 
-/* o marca-texto volt do h1: preto sobre volt (17.7:1), sombra dura ultramarina */
+/* o marca-texto amarelo do h1: preto sobre amarelo (16.8:1), sombra dura roxa */
 .hero-mark {
-  background: var(--brand-volt);
+  background: var(--brand-yellow);
   color: var(--brand-black);
   padding: 0 0.14em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  box-shadow: 5px 5px 0 0 var(--brand-ultra);
+  box-shadow: 5px 5px 0 0 var(--brand-purple);
 }
 
-/* a caixa de inscrição do hero: o ponto que mais chama na tela. Borda volt e sombra dura ultramarina. */
+/* a caixa de inscrição do hero: o ponto que mais chama na tela. Borda amarela e sombra dura roxa. */
 .signup-panel {
   position: relative;
   padding: 1.1rem 1.1rem 0.6rem;
   background: var(--card);
   border: 2px solid var(--action);
-  box-shadow: 8px 8px 0 0 var(--brand-ultra);
+  box-shadow: 8px 8px 0 0 var(--brand-purple);
+}
+/* no papel, a borda amarela some: no claro ela vira preta */
+:root[data-theme="light"] .signup-panel {
+  border-color: #000000;
 }
 
 @layer base {
@@ -215,7 +221,7 @@
     color: #ffffff;
   }
 
-  /* rótulo de seção: fonte de pixel com um "pixel" volt (sombra ultramarina) na frente */
+  /* rótulo de seção: fonte de pixel com um "pixel" amarelo (sombra roxa) na frente */
   .eyebrow {
     @apply inline-flex items-center gap-2 font-pixel text-[15px] font-medium uppercase tracking-[0.06em] text-accent;
   }
@@ -234,7 +240,7 @@
     box-shadow: 2px 2px 0 0 var(--line);
   }
 
-  /* texto em gradiente volt → branco (ultramarino → preto no claro); as duas pontas passam de 4.5:1 no fundo do tema */
+  /* texto em gradiente amarelo → branco (roxo → preto no claro); as duas pontas passam de 4.5:1 no fundo do tema */
   .text-gradient {
     background: linear-gradient(100deg, var(--accent) 10%, var(--pop) 90%);
     -webkit-background-clip: text;
@@ -396,25 +402,25 @@
    O terminal é sempre escuro (nos dois temas), como um terminal de verdade.
    --------------------------------------------------------------------------- */
 .terminal {
-  --t-bg: #08080c;
-  --t-panel: #0e0e16;
-  --t-line: #22222f;
+  --t-bg: #000000;
+  --t-panel: #0b0b0b;
+  --t-line: #262626;
   --t-ink: #ffffff;
   --t-muted: #a6a6b8;
-  --t-accent: #e4ff1a;
+  --t-accent: #faea08;
   --t-pass: #57d98c;
   --t-fail: #ff5c6c;
   --t-warn: #ff9f43;
   background: var(--t-bg);
   color: var(--t-ink);
   border: 1px solid var(--t-line);
-  box-shadow: 6px 6px 0 0 var(--pixel-shadow), 0 40px 90px -40px rgba(47, 27, 255, 0.6);
+  box-shadow: 6px 6px 0 0 var(--pixel-shadow), 0 40px 90px -40px rgba(150, 93, 249, 0.6);
 }
 :root[data-theme="light"] .terminal {
-  box-shadow: 6px 6px 0 0 #2f1bff, 0 40px 90px -50px rgba(8, 8, 12, 0.45);
+  box-shadow: 6px 6px 0 0 #965df9, 0 40px 90px -50px rgba(0, 0, 0, 0.45);
 }
 .terminal ::selection {
-  background: rgba(228, 255, 26, 0.35);
+  background: rgba(250, 234, 8, 0.35);
 }
 
 /* as linhas do terminal aparecem em sequência, uma vez. Sem steps(1): no fim da animação o

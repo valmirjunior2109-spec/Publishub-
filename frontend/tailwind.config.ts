@@ -23,14 +23,15 @@ const config: Config = {
       "accent-hover": "var(--accent-hover)",
       "accent-soft": "var(--accent-soft)",
       "on-accent": "var(--on-accent)",
-      // o volt dos botões principais (#E4FF1A), sempre com texto preto (17.7:1)
+      // o amarelo dos botões principais (#FAEA08), sempre com texto preto (16.8:1)
       action: "var(--action)",
       "action-hover": "var(--action-hover)",
       "on-action": "var(--on-action)",
       // a paleta oficial, fixa, para o que não muda com o tema (o terminal, a logo, as faixas escuras)
-      night: "#08080C",
-      volt: "#E4FF1A",
-      ultra: "#2F1BFF",
+      night: "#000000",
+      yellow: "#FAEA08",
+      purple: "#965DF9",
+      "purple-light": "#B48CFF",
       haze: "#A6A6B8",
       card: "var(--card)",
       pop: "var(--pop)",

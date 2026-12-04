@@ -10,11 +10,12 @@ const base =
   "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-md border font-semibold no-underline transition-[color,background-color,border-color,box-shadow,transform] duration-150 " +
   "disabled:cursor-not-allowed disabled:opacity-60";
 
-/* o principal é o volt da marca com a sombra "dura" ultramarina de pixel: sobe 1px no mouse e afunda no clique */
+/* o principal é o amarelo da marca com a sombra "dura" roxa de pixel: sobe 1px no mouse e afunda no clique */
 const variants: Record<ButtonVariant, string> = {
   primary:
     "border-transparent bg-action text-on-action shadow-pixel hover:bg-action-hover hover:text-on-action hover:-translate-x-px hover:-translate-y-px hover:shadow-pixel-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none motion-reduce:transform-none",
-  secondary: "border-line-strong bg-card text-ink hover:border-accent hover:bg-surface hover:text-ink",
+  // o secundário é o roxo da marca, com texto preto (5.2:1; branco sobre o roxo não passa no AA)
+  secondary: "border-transparent bg-purple text-black shadow-[3px_3px_0_0_var(--pixel-shadow-alt)] hover:bg-purple-light hover:text-black",
   ghost: "border-transparent bg-transparent text-accent hover:bg-accent-soft hover:text-accent-hover",
 };
 

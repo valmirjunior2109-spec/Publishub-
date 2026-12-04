@@ -36,7 +36,7 @@ export function GET(request: Request) {
           <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.05, color }}>{headline}</div>
           <div style={{ display: "flex", gap: 20 }}>
             {tiles.map(([label, value, tone]) => (
-              <div key={label} style={{ display: "flex", flexDirection: "column", border: "2px solid #2F1BFF", padding: "14px 26px", minWidth: 220 }}>
+              <div key={label} style={{ display: "flex", flexDirection: "column", border: "2px solid #965DF9", padding: "14px 26px", minWidth: 220 }}>
                 <div style={{ display: "flex", fontSize: 24, color: "#A6A6B8" }}>{label}</div>
                 <div style={{ display: "flex", fontSize: 56, fontWeight: 700, color: tone }}>{value}</div>
               </div>

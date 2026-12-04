@@ -30,7 +30,7 @@ const STEP_ICONS = [Globe, ScanEye, TriangleAlert, ClipboardList, Bot];
 const PILLAR_ICONS = [Activity, ShieldCheck];
 const FLOW_ICONS = [CreditCard, KeyRound, Link2, FileSearch, MessageSquare, RefreshCw];
 
-/** O h1 com um trecho no marca-texto volt (se o trecho não estiver no texto, o h1 sai sem marca). */
+/** O h1 com um trecho no marca-texto amarelo (se o trecho não estiver no texto, o h1 sai sem marca). */
 function markPhrase(text: string, mark: string) {
   const at = text.indexOf(mark);
   if (at < 0) return text;
@@ -81,7 +81,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           {/* quem não tem um app para testar agora, ou só quer acompanhar: a waitlist no próprio topo */}
           <div className="enter signup-panel mx-auto mt-10 max-w-xl" style={enter(280)}>
             <p className="mb-1 flex items-center justify-center gap-2 font-pixel text-base text-accent">
-              <span aria-hidden="true" className="h-2 w-2 bg-action shadow-[2px_2px_0_0_var(--brand-ultra)]" />
+              <span aria-hidden="true" className="h-2 w-2 bg-action shadow-[2px_2px_0_0_var(--brand-purple)]" />
               {t.hero.waitlistLead}
             </p>
             <WaitlistForm form="hero" submitLabel={t.hero.waitlistSubmit} layout="inline" locale={locale} />

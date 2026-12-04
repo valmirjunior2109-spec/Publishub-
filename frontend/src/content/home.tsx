@@ -26,7 +26,7 @@ const en = {
   hero: {
     context: "Pre-launch. The free check is available now.",
     h1: "Don't let your next bug be found by a user.",
-    // o trecho do h1 que ganha o marca-texto volt
+    // o trecho do h1 que ganha o marca-texto amarelo
     h1Mark: "found by a user.",
     sub: "Publishub is being built to check two things in your AI-built app: that sign-up, login and checkout still work, and that it isn't exposing your users' data. Then it helps you fix only the part that's broken.",
     check: "Check my app free",

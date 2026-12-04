@@ -15,7 +15,7 @@ export default function OpengraphImage() {
           <div style={{ display: "flex", color: "#A6A6B8" }}>Don&apos;t let your next bug</div>
           <div style={{ display: "flex", alignItems: "flex-end" }}>
             be found by a user.
-            <div style={{ display: "flex", width: 34, height: 62, marginLeft: 10, marginBottom: 6, backgroundColor: "#E4FF1A" }} />
+            <div style={{ display: "flex", width: 34, height: 62, marginLeft: 10, marginBottom: 6, backgroundColor: "#FAEA08" }} />
           </div>
         </div>
       </OgFrame>

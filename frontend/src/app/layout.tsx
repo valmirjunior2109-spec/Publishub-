@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   // o Midnight é o padrão da marca (o tema claro é opcional, no botão do cabeçalho)
-  themeColor: "#08080C",
+  themeColor: "#000000",
   colorScheme: "dark light",
 };
 
