@@ -7,83 +7,102 @@ import { cn } from "@/lib/cn";
  * A curva amarela da marca. "top" continua o cabeçalho amarelo e desce em curva para dentro do hero
  * (mais funda na esquerda); "bottom" sobe da esquerda para a direita e fecha o hero.
  *
- * Movimento: a curva ondula de leve (os pontos de controle sobem e descem poucos pixels).
- * - Ao abrir a página, ondula por ~4,5 s e desacelera até parar (nada se move sozinho por mais de 5 s).
- * - Depois, só se mexe junto com a rolagem: quem move é a pessoa, não a página.
+ * Movimento: ondulações correm devagar pela borda da curva, como água. Duas camadas: a de trás,
+ * roxa, mais larga e na direção contrária, dá profundidade; a da frente é o amarelo cheio.
+ * - É contínuo (decisão de marca; exceção à regra dos 5 s do globals.css).
+ * - Pausa quando a curva sai da tela e quando a aba fica em segundo plano.
  * - Com "reduzir movimento", fica parada.
  * Decorativa: aria-hidden, sem conteúdo.
  */
 
-// viewBox 1440 x 110: a curva parada ocupa 0..96 (topo) ou 14..110 (base); a folga é para a onda
-const VIEW_H = 110;
-const INTRO_MS = 4500;
-// quanto a fase anda por pixel rolado
-const SCROLL_RATE = 0.006;
+const W = 1440;
+const VIEW_H = 120;
+const STEPS = 48;
 
-function path(edge: "top" | "bottom", p: number): string {
-  const s = (k: number, amp: number) => amp * Math.sin(p + k);
-  if (edge === "top") {
-    // parada: M0 0H1440V18C1040 18 640 96 0 96Z
-    const y1 = 18 + s(0, 5);
-    const c1 = 18 + s(1.3, 9);
-    const c2 = 96 - s(2.4, 9);
-    const y4 = 96 + s(0.7, 6);
-    return `M0 0H1440V${y1.toFixed(2)}C1040 ${c1.toFixed(2)} 640 ${c2.toFixed(2)} 0 ${y4.toFixed(2)}Z`;
+type Pt = [number, number];
+type Curve = { p0: Pt; c1: Pt; c2: Pt; p3: Pt };
+
+// as curvas paradas (a mesma forma de antes), com folga em cima e embaixo para a onda
+const CURVES: Record<"top" | "bottom", Curve> = {
+  top: { p0: [W, 22], c1: [1040, 22], c2: [640, 100], p3: [0, 100] },
+  bottom: { p0: [0, 98], c1: [520, 98], c2: [1000, 78], p3: [W, 18] },
+};
+
+// cada camada: amplitude (unidades do viewBox), comprimento de onda, velocidade (rad/s), sentido
+const LAYERS = {
+  back: { amp: 11, wave: 620, speed: 0.55, dir: -1, lift: -7 },
+  front: { amp: 7, wave: 420, speed: 0.8, dir: 1, lift: 0 },
+} as const;
+
+function bez(c: Curve, t: number): Pt {
+  const u = 1 - t;
+  const a = u * u * u, b = 3 * u * u * t, d = 3 * u * t * t, e = t * t * t;
+  return [a * c.p0[0] + b * c.c1[0] + d * c.c2[0] + e * c.p3[0], a * c.p0[1] + b * c.c1[1] + d * c.c2[1] + e * c.p3[1]];
+}
+
+function path(edge: "top" | "bottom", layer: (typeof LAYERS)[keyof typeof LAYERS], time: number): string {
+  const c = CURVES[edge];
+  const phase = layer.dir * layer.speed * time;
+  // a onda some nas pontas (sen(πt)), então as bordas da curva continuam encostando nos cantos
+  const pts: string[] = [];
+  for (let i = 0; i <= STEPS; i++) {
+    const t = i / STEPS;
+    const [x, y] = bez(c, t);
+    const fade = 0.35 + 0.65 * Math.sin(Math.PI * t);
+    // a camada de trás aparece do lado de fora do amarelo: abaixo da curva de cima, acima da de baixo
+    const lift = edge === "top" ? -layer.lift : layer.lift;
+    const wy = y + lift + layer.amp * fade * Math.sin((2 * Math.PI * x) / layer.wave + phase);
+    pts.push(`${x.toFixed(1)} ${wy.toFixed(2)}`);
   }
-  // parada: M0 110V98C520 98 1000 78 1440 14V110Z
-  const y0 = 98 + s(0.4, 6);
-  const c1 = 98 - s(1.6, 9);
-  const c2 = 78 + s(2.7, 9);
-  const y3 = 14 + s(1.1, 5);
-  return `M0 ${VIEW_H}V${y0.toFixed(2)}C520 ${c1.toFixed(2)} 1000 ${c2.toFixed(2)} 1440 ${y3.toFixed(2)}V${VIEW_H}Z`;
+  const line = pts.join("L");
+  return edge === "top" ? `M0 0H${W}V${pts[0].split(" ")[1]}L${line}Z` : `M0 ${VIEW_H}V${pts[0].split(" ")[1]}L${line}V${VIEW_H}Z`;
 }
 
 export function Swoosh({ edge, className }: { edge: "top" | "bottom"; className?: string }) {
-  const ref = useRef<SVGPathElement>(null);
+  const svg = useRef<SVGSVGElement>(null);
+  const back = useRef<SVGPathElement>(null);
+  const front = useRef<SVGPathElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const root = svg.current;
+    if (!root || !back.current || !front.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const b = back.current;
+    const f = front.current;
 
     let raf = 0;
-    let introPhase = 0;
+    let visible = true;
     const start = performance.now();
-    const draw = () => el.setAttribute("d", path(edge, introPhase + window.scrollY * SCROLL_RATE));
-
-    // a entrada: a velocidade cai até zero em INTRO_MS (ease-out), então a onda assenta sozinha
-    const intro = (now: number) => {
-      const t = Math.min(1, (now - start) / INTRO_MS);
-      introPhase = 2.6 * (1 - (1 - t) * (1 - t));
-      draw();
-      if (t < 1) raf = requestAnimationFrame(intro);
+    const frame = (now: number) => {
+      const time = (now - start) / 1000;
+      b.setAttribute("d", path(edge, LAYERS.back, time));
+      f.setAttribute("d", path(edge, LAYERS.front, time));
+      raf = visible ? requestAnimationFrame(frame) : 0;
     };
-    raf = requestAnimationFrame(intro);
 
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        draw();
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    // só anima enquanto a curva está na tela (o requestAnimationFrame já para sozinho em aba escondida)
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(frame);
+    });
+    io.observe(root);
+    raf = requestAnimationFrame(frame);
     return () => {
+      io.disconnect();
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
     };
   }, [edge]);
 
   return (
     <svg
+      ref={svg}
       aria-hidden="true"
       focusable="false"
-      viewBox={`0 0 1440 ${VIEW_H}`}
+      viewBox={`0 0 ${W} ${VIEW_H}`}
       preserveAspectRatio="none"
-      className={cn("pointer-events-none absolute inset-x-0 block h-[clamp(40px,7.5vw,110px)] w-full", edge === "top" ? "top-0" : "bottom-0", className)}
+      className={cn("pointer-events-none absolute inset-x-0 block h-[clamp(44px,8vw,120px)] w-full", edge === "top" ? "top-0" : "bottom-0", className)}
     >
-      <path ref={ref} d={path(edge, 0)} fill="var(--brand-yellow)" />
+      <path ref={back} d={path(edge, LAYERS.back, 0)} fill="var(--brand-purple)" />
+      <path ref={front} d={path(edge, LAYERS.front, 0)} fill="var(--brand-yellow)" />
     </svg>
   );
 }

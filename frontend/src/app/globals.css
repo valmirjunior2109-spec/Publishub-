@@ -22,6 +22,8 @@
    - bordas de campos e controles ≥ 3:1 (--line-strong); --line é só decorativa;
    - foco: anel de 3px em --focus, nunca removido;
    - movimento: nada se move sozinho por mais de 5 s e "reduzir movimento" desliga tudo.
+     Exceção de marca: a onda das curvas amarelas (components/ui/Swoosh.tsx) é contínua e suave;
+     pausa fora da tela e para com "reduzir movimento".
    Escuro (sobre #000000): ink 21 · muted 8.8 · accent 16.8 · success 11.7 · critical 7.0
    Claro (sobre #F6F4EC): ink 19.1 · muted 6.9 · accent 6.2 · success 6.0 · critical 6.0
    ========================================================================== */
