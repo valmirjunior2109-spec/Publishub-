@@ -26,6 +26,8 @@ const en = {
   hero: {
     context: "Pre-launch. The free check is available now.",
     h1: "Don't let your next bug be found by a user.",
+    // o trecho do h1 que ganha o marca-texto volt
+    h1Mark: "found by a user.",
     sub: "Publishub is being built to check two things in your AI-built app: that sign-up, login and checkout still work, and that it isn't exposing your users' data. Then it helps you fix only the part that's broken.",
     check: "Check my app free",
     founding: "Get a free manual check",
@@ -231,6 +233,7 @@ const pt: HomeCopy = {
   hero: {
     context: "Pré-lançamento. O teste gratuito já está disponível.",
     h1: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
+    h1Mark: "descoberto pelo seu usuário.",
     sub: "A Publishub está sendo construída para verificar duas coisas no seu app feito com IA: se cadastro, login e checkout continuam funcionando, e se ele está expondo os dados dos seus usuários. Depois, ela ajuda a corrigir só a parte que quebrou.",
     check: "Testar meu app grátis",
     founding: "Pedir verificação manual grátis",
