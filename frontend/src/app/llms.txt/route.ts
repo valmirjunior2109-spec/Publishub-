@@ -13,7 +13,7 @@ export function GET() {
   const lines = [
     `# ${SITE_NAME}`,
     "",
-    "> Publishub checks that apps built with AI coding tools (Claude Code, Cursor, Codex, Lovable, Bolt, v0) still work, before their users find out they don't. Today: Publishub Check (a free, read-only check of an app's public pages in a real browser) and Publishub Monitor (a daily check of those pages that emails only when something new breaks, beta). In development: checks of real user journeys with login (signup, login, checkout); security checks for the most common problems in AI-built apps (exposed keys, databases readable without login, unprotected routes), only on owner-verified apps; fixes in a chat, where the user uploads the file with the problem and gets it back with only the broken part changed; and access without an account (pay, get an access key). stillworks is the open-source engine behind it.",
+    "> Publishub is an AI application testing tool: it tests apps built with AI coding tools (Lovable, Bolt, v0, Replit, Cursor, Claude Code, Codex) in a real browser and finds broken pages, failed requests and JavaScript crashes before their users do. Available today: Publishub Check (a free, read-only check of an app's public pages in a real browser, with a report for the coding agent) and Publishub Monitor (a daily check of those pages that emails only when something new breaks, beta). In development: automated tests of user journeys behind a login (sign-up, login, checkout), compared with the last working version, and checks for the most common security mistakes in AI-built apps (not a full security audit). On the roadmap: fixes in a chat and broader quality and reliability workflows. stillworks is the open-source engine behind it.",
     "",
     "## Free tools",
     "",
@@ -27,7 +27,7 @@ export function GET() {
     "",
     "## Product",
     "",
-    `- [Publishub](${SITE_URL}/): checks that an AI-built app still works. Available: Publishub Check and Publishub Monitor (public pages). In development: an app's real user journeys (signup, login, checkout) in a real browser, compared with the last working version, with a bug report for the coding agent; security checks on owner-verified apps; and fixes in a chat.`,
+    `- [Publishub](${SITE_URL}/): AI app testing in a real browser. Available: Publishub Check and Publishub Monitor (public pages). In development: an app's real user journeys (sign-up, login, checkout) in a real browser, compared with the last working version, and checks for common security mistakes. Roadmap: fixes in a chat.`,
     `- [Founding Customers](${SITE_URL}/founding) and the [waitlist](${SITE_URL}/#early-access): free waitlist; Founding Customers start with a free manual check of their app's critical flows, then an optional paid plan with weekly manual checks until the automated product launches.`,
     "",
     "## Legal",
