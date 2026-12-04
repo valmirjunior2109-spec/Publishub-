@@ -7,20 +7,21 @@ export type ButtonSize = "md" | "lg";
 /* Botões com 44 px de altura (alvo de toque confortável), texto de alto contraste
    e o anel de foco global (globals.css). O estado de carregamento não depende só da cor. */
 const base =
-  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-md border font-semibold no-underline transition-[color,background-color,border-color,box-shadow,transform] duration-150 " +
+  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border font-bold no-underline transition-[color,background-color,border-color,box-shadow,transform] duration-150 " +
   "disabled:cursor-not-allowed disabled:opacity-60";
 
-/* o principal é o volt da marca com a sombra "dura" ultramarina de pixel: sobe 1px no mouse e afunda no clique */
+/* o principal é a pílula roxa com texto branco (5.4:1) e um brilho roxo suave: sobe 1px no mouse */
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-transparent bg-action text-on-action shadow-pixel hover:bg-action-hover hover:text-on-action hover:-translate-x-px hover:-translate-y-px hover:shadow-pixel-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none motion-reduce:transform-none",
-  secondary: "border-line-strong bg-card text-ink hover:border-accent hover:bg-surface hover:text-ink",
+    "border-transparent bg-action text-on-action shadow-pixel hover:bg-action-hover hover:text-on-action hover:-translate-y-px active:translate-y-0 motion-reduce:transform-none",
+  // o secundário é a pílula amarela, com texto preto (16.8:1)
+  secondary: "border-transparent bg-yellow text-black hover:bg-[#fff35c] hover:text-black hover:-translate-y-px active:translate-y-0 motion-reduce:transform-none",
   ghost: "border-transparent bg-transparent text-accent hover:bg-accent-soft hover:text-accent-hover",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  md: "min-h-11 px-4 text-[15px]",
-  lg: "min-h-12 px-6 text-base",
+  md: "min-h-11 px-5 text-[15px]",
+  lg: "min-h-12 px-7 text-base",
 };
 
 /** Para <a> e <Link> com cara de botão. */

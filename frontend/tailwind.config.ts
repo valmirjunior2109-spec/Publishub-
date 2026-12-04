@@ -23,14 +23,17 @@ const config: Config = {
       "accent-hover": "var(--accent-hover)",
       "accent-soft": "var(--accent-soft)",
       "on-accent": "var(--on-accent)",
-      // o volt dos botões principais (#E4FF1A), sempre com texto preto (17.7:1)
+      // o amarelo dos botões principais (#FAEA08), sempre com texto preto (16.8:1)
       action: "var(--action)",
       "action-hover": "var(--action-hover)",
       "on-action": "var(--on-action)",
       // a paleta oficial, fixa, para o que não muda com o tema (o terminal, a logo, as faixas escuras)
-      night: "#08080C",
-      volt: "#E4FF1A",
-      ultra: "#2F1BFF",
+      night: "#000000",
+      yellow: "#FAEA08",
+      purple: "#965DF9",
+      "purple-light": "#B48CFF",
+      // o roxo como texto: #965DF9 no escuro, #6A2FE0 no claro
+      "purple-text": "var(--purple-text)",
       haze: "#A6A6B8",
       card: "var(--card)",
       pop: "var(--pop)",
@@ -43,15 +46,16 @@ const config: Config = {
       warning: "var(--warning)",
       "warning-soft": "var(--warning-soft)",
     },
-    // cantos quase retos: a cara de pixel sem virar videogame
+    // cantos arredondados e botões em pílula
     borderRadius: {
       none: "0",
-      sm: "2px",
-      DEFAULT: "3px",
-      md: "4px",
-      lg: "6px",
-      xl: "8px",
-      "2xl": "10px",
+      sm: "6px",
+      DEFAULT: "8px",
+      md: "10px",
+      lg: "14px",
+      xl: "18px",
+      "2xl": "22px",
+      "3xl": "28px",
       full: "9999px",
     },
     boxShadow: {
@@ -59,16 +63,19 @@ const config: Config = {
       card: "0 1px 2px hsl(var(--shadow-color) / 0.06)",
       raised: "0 1px 3px hsl(var(--shadow-color) / 0.08), 0 8px 24px -8px hsl(var(--shadow-color) / 0.14)",
       glow: "0 18px 40px -16px color-mix(in srgb, var(--glow-blue) 55%, transparent)",
-      // a sombra "dura" de pixel, deslocada como a da logo
-      pixel: "3px 3px 0 0 var(--pixel-shadow)",
-      "pixel-lg": "5px 5px 0 0 var(--pixel-shadow)",
+      // o brilho roxo suave (o nome ficou da fase pixel; usado em botões e cartões em destaque)
+      pixel: "0 8px 24px -10px color-mix(in srgb, var(--brand-purple) 70%, transparent)",
+      "pixel-lg": "0 18px 44px -16px color-mix(in srgb, var(--brand-purple) 75%, transparent)",
     },
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-        // a fonte de pixel: só rótulos, selos, a marca e títulos pequenos, nunca parágrafos
-        pixel: ["var(--font-pixel)", "var(--font-mono)", "monospace"],
+        // títulos: geométrica e pesada
+        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+        // os antigos rótulos em pixel agora usam a fonte dos títulos; o pixel ficou só no nome da marca
+        pixel: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+        brand: ["var(--font-pixel)", "var(--font-mono)", "monospace"],
       },
       maxWidth: {
         page: "1120px",

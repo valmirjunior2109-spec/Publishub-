@@ -14,6 +14,7 @@ import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { FOUNDING_COPY } from "@/content/founding";
 import { FOUNDING_TERMS_ANCHOR, FREE_CHECK_ANCHOR, PRICING_ANCHOR } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
+import { Swoosh } from "@/components/ui/Swoosh";
 
 /**
  * A página do Founding Customers nos dois idiomas, no funil de dezembro de 2026: primeiro a verificação grátis
@@ -28,10 +29,10 @@ export function FoundingPage({ locale }: { locale: Locale }) {
       <WaitlistTracker />
 
       {/* ---------- 1. hero: o pedido principal é a verificação grátis ---------- */}
-      <section aria-labelledby="founding-heading" className="zone-blast relative overflow-hidden border-b border-line">
-        <div aria-hidden="true" className="landing-grid" />
-        <div aria-hidden="true" className="landing-beam" />
-        <div className="container-page relative pb-16 pt-14 text-center sm:pb-20 sm:pt-20">
+      <section aria-labelledby="founding-heading" className="zone-blast relative overflow-hidden">
+        <Swoosh edge="top" />
+        <Swoosh edge="bottom" />
+        <div className="container-page relative pb-28 pt-28 text-center sm:pb-36 sm:pt-32">
           <p className="eyebrow justify-center">{t.hero.eyebrow}</p>
           <h1 id="founding-heading" className="mx-auto mt-4 max-w-3xl text-[2.4rem] font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
             {t.hero.title}

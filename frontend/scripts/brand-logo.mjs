@@ -1,4 +1,4 @@
-// Gera a logo pixel-art do Publishub (o "P" branco com a tela </>, a sombra ultramarina, a estrela e o cursor volt)
+// Gera a logo pixel-art do Publishub (o "P" branco com a tela </>, a sombra roxa, a estrela e o cursor amarelo)
 // a partir de mapas de células, junta as células em retângulos e escreve:
 //   - src/lib/brand/logo-art.ts (os retângulos, para o componente React e as imagens geradas)
 //   - src/app/icon.svg (favicon: fundo transparente, cores seguindo o tema claro/escuro do navegador)
@@ -7,7 +7,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 const frontend = ".";
 const preview = process.argv[2];
 
-const WHITE = "#FFFFFF", VOLT = "#E4FF1A", SHADOW = "#2F1BFF", SCREEN = "#08080C";
+const WHITE = "#FFFFFF", YELLOW = "#FAEA08", SHADOW = "#965DF9", SCREEN = "#000000";
 
 // ---------- o P, em blocos de 1 unidade (coluna, linha) ----------
 const P = new Set();
@@ -45,7 +45,7 @@ for (let r = 0; r <= 12; r++) {
   for (const x of [28 - d, 29 - d]) q(x, y); // >
 }
 // a estrela, acima e à esquerda do P (centro na célula -1,-1)
-const star = (hx, hy) => half.push([hx / 2, hy / 2, VOLT]);
+const star = (hx, hy) => half.push([hx / 2, hy / 2, YELLOW]);
 // miolo em losango (distância ≤ 2 do centro) e quatro pontas mais longas
 const seen = new Set();
 const starOnce = (x, y) => { const k = `${x},${y}`; if (!seen.has(k)) { seen.add(k); star(x, y); } };
@@ -78,9 +78,9 @@ part("body", () => runs(bodyCells, WHITE));
 part("screen", () => runs(SCREEN_CELLS, SCREEN));
 // meias unidades: agrupa por cor
 part("glyph", () => runs(new Set(quarter.map(([x, y]) => `${x},${y}`)), WHITE, 0.25));
-for (const color of [WHITE, VOLT]) runs(new Set(half.filter((h) => h[2] === color).map(([x, y]) => `${x},${y}`)), color, 0.5);
+for (const color of [WHITE, YELLOW]) runs(new Set(half.filter((h) => h[2] === color).map(([x, y]) => `${x},${y}`)), color, 0.5);
 // o cursor (traço) roxo embaixo, à direita da haste
-rects.push([7, 15, 3, 1, VOLT]);
+rects.push([7, 15, 3, 1, YELLOW]);
 
 const xs = rects.flatMap(([x, , w]) => [x, x + w]), ys = rects.flatMap(([, y, , h]) => [y, y + h]);
 const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
@@ -95,12 +95,12 @@ mkdirSync(`${frontend}/src/lib/brand`, { recursive: true });
 writeFileSync(
   `${frontend}/src/lib/brand/logo-art.ts`,
   `/**
- * A logo do Publishub em pixel art: o "P" branco com a tela </>, a sombra ultramarina, a estrela e o cursor volt.
+ * A logo do Publishub em pixel art: o "P" branco com a tela </>, a sombra roxa, a estrela e o cursor amarelo.
  * Gerada por scripts/brand-logo.mjs a partir da arte original (grade de blocos); fundo transparente. Não editar à mão:
  * cada item é [x, y, largura, altura, cor] no viewBox LOGO_VIEWBOX.
  */
 
-export const LOGO_COLORS = { white: "${WHITE}", volt: "${VOLT}", shadow: "${SHADOW}", screen: "${SCREEN}" } as const;
+export const LOGO_COLORS = { white: "${WHITE}", yellow: "${YELLOW}", shadow: "${SHADOW}", screen: "${SCREEN}" } as const;
 
 export const LOGO_VIEWBOX = "${vb.join(" ")}";
 
@@ -123,7 +123,7 @@ export function logoSvg(pad = 0): string {
 );
 // o favicon: a logo com fundo transparente, seguindo o tema do navegador como no site: P e </> brancos
 // com a tela preta nas abas escuras, P e </> pretos com a tela branca nas claras (o P branco sumia nas
-// abas claras). A sombra ultramarina, a estrela e o cursor volt ficam iguais nos dois. Arte nítida (crispEdges).
+// abas claras). A sombra roxa, a estrela e o cursor amarelo ficam iguais nos dois. Arte nítida (crispEdges).
 const PART_CLASS = { body: "p", screen: "s", glyph: "p" };
 const partOf = (i) => Object.entries(parts).find(([, [a, b]]) => i >= a && i < b)?.[0];
 const favicon = (pad = 0.5) => {

@@ -337,7 +337,7 @@ export function WaitlistForm({
           </label>
           <div
             className={cn(
-              "flex flex-col gap-2 rounded-md border bg-card p-2 shadow-[5px_5px_0_0_var(--line)] transition-colors sm:flex-row sm:items-center",
+              "flex flex-col gap-2 rounded-3xl border bg-card p-2 transition-colors sm:flex-row sm:items-center sm:rounded-full sm:pl-3",
               "focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-[var(--focus)]",
               error ? "border-2 border-critical focus-within:outline-critical" : "border-line-strong",
             )}
@@ -346,7 +346,7 @@ export function WaitlistForm({
               {...emailProps}
               className="min-h-12 w-full min-w-0 flex-1 rounded-sm bg-transparent px-3 text-base text-ink placeholder:text-muted focus-visible:outline-none disabled:cursor-not-allowed"
             />
-            <Button type="submit" size="lg" disabled={busy} className="rounded-sm sm:min-w-[11.5rem]">
+            <Button type="submit" size="lg" disabled={busy} className="sm:min-w-[11.5rem]">
               {busy ? (
                 <>
                   <PixelLoader />

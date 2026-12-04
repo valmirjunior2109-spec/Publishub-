@@ -11,12 +11,12 @@ function themed(i: number, fill: string): string | undefined {
   if (inPart(i, LOGO_PARTS.body) || inPart(i, LOGO_PARTS.glyph)) return "currentColor";
   if (inPart(i, LOGO_PARTS.screen)) return "var(--bg)";
   if (fill === LOGO_COLORS.shadow) return "var(--logo-shadow)";
-  if (fill === LOGO_COLORS.volt) return "var(--logo-pen)";
+  if (fill === LOGO_COLORS.yellow) return "var(--logo-pen)";
   return undefined;
 }
 
 /**
- * A marca: o "P" pixel-art (com a tela </>, a sombra ultramarina, a estrela e o cursor volt), fundo
+ * A marca: o "P" pixel-art (com a tela </>, a sombra roxa, a estrela e o cursor amarelo), fundo
  * transparente. O corpo do P e o </> usam a cor do texto (currentColor) e a tela usa a cor do
  * fundo: P branco com tela preta no tema escuro, P preto com tela branca no claro.
  * Decorativa: quem dá o nome é o texto ou o aria-label de quem usa.
@@ -58,7 +58,7 @@ const MARK_EM = (P_EM * VIEW) / P_HEIGHT;
 export function Logo({ href = "/", label = `${SITE_NAME} home` }: { href?: string; label?: string }) {
   return (
     <Link href={href} className="inline-flex min-h-11 items-center text-ink no-underline hover:text-ink" aria-label={label}>
-      <span aria-hidden="true" className="whitespace-nowrap font-pixel text-[1.4rem] font-semibold leading-none tracking-[0.01em] sm:text-[1.75rem]">
+      <span aria-hidden="true" className="whitespace-nowrap font-brand text-[1.4rem] font-semibold leading-none tracking-[0.01em] sm:text-[1.75rem]">
         <LogoMark size={`${MARK_EM}em`} className="inline-block" style={{ verticalAlign: `-${(P_EM * BELOW_P) / P_HEIGHT}em` }} />
         ublishub
       </span>
