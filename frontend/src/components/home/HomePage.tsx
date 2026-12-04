@@ -70,24 +70,18 @@ export function HomePage({ locale }: { locale: Locale }) {
           <p className="enter mx-auto mt-6 max-w-[60ch] text-lg text-muted sm:text-xl" style={enter(160)}>
             {t.hero.sub}
           </p>
-          <div className="enter mx-auto mt-9 flex max-w-xl flex-col justify-center gap-3 sm:flex-row" style={enter(240)}>
-            <Link href={to("/check")} data-cta="hero_check" className={buttonClasses("primary", "lg", "h-auto !whitespace-normal py-3")}>
+          {/* uma ação principal: a verificação manual (Founding). O teste automático fica como segunda opção;
+              a waitlist desceu para o fim da página (#early-access) */}
+          <div className="enter mx-auto mt-9 flex max-w-2xl flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5" style={enter(240)}>
+            <Link href={to(FOUNDING_PATH)} data-cta="hero_founding" className={buttonClasses("primary", "lg", "h-auto w-full !whitespace-normal py-3 sm:w-auto sm:!whitespace-nowrap")}>
+              {t.hero.founding}
+              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </Link>
+            <Link href={to("/check")} data-cta="hero_check" className="inline-flex min-h-12 items-center justify-center gap-1.5 px-3 font-semibold text-accent underline-offset-4 hover:text-ink sm:whitespace-nowrap">
               {t.hero.check}
               <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
             </Link>
-            <Link href={to(FOUNDING_PATH)} data-cta="hero_founding" className={buttonClasses("secondary", "lg", "h-auto !whitespace-normal py-3")}>
-              {t.hero.founding}
-            </Link>
           </div>
-          {/* quem não tem um app para testar agora, ou só quer acompanhar: a waitlist no próprio topo */}
-          <div className="enter signup-panel mx-auto mt-10 max-w-xl" style={enter(280)}>
-            <p className="mb-1 text-[15px] font-semibold text-ink">{t.hero.waitlistLead}</p>
-            <WaitlistForm form="hero" submitLabel={t.hero.waitlistSubmit} layout="inline" locale={locale} />
-          </div>
-          <a href={stillworksLink("home_hero")} data-cta="hero_stillworks" className="enter mt-4 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent no-underline hover:text-ink" style={enter(280)}>
-            {t.hero.stillworks}
-            <ExternalLink aria-hidden="true" className="h-4 w-4" />
-          </a>
           {/* quem está por trás e quantos já entraram, no momento da decisão */}
           <div className="enter mx-auto mt-6 flex max-w-xl items-center justify-center gap-3 text-left" style={enter(320)}>
             <Image src="/founder/valmir.jpg" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-sm border border-line-strong object-cover" />

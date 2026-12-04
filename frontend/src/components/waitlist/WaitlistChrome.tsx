@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { buttonClasses } from "@/components/ui/Button";
-import { STILLWORKS_URL } from "@/lib/founding";
+import { FOUNDING_PATH, STILLWORKS_URL } from "@/lib/founding";
 import { counterpart, HTML_LANG, localeOf, localePath, type Locale } from "@/lib/i18n";
 import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
@@ -25,8 +25,8 @@ const COPY = {
       { href: "/#faq", label: "FAQ", cta: "nav_faq" },
     ],
     main: "Main",
-    join: "Join the waitlist",
-    joinShort: "Join",
+    join: "Get a free check",
+    joinShort: "Free check",
     logo: `${SITE_NAME} early access`,
     switchLabel: "Ver em português",
     switchShort: "PT",
@@ -42,8 +42,8 @@ const COPY = {
       { href: "/#faq", label: "Dúvidas", cta: "nav_faq" },
     ],
     main: "Principal",
-    join: "Entrar na lista",
-    joinShort: "Entrar",
+    join: "Verificação grátis",
+    joinShort: "Grátis",
     logo: `${SITE_NAME}, acesso antecipado`,
     switchLabel: "View in English",
     switchShort: "EN",
@@ -140,7 +140,7 @@ export function WaitlistHeader() {
           </Link>
           <ThemeToggle />
           {/* em telas bem estreitas (320 px) o texto longo não cabe ao lado da marca: vira a versão curta, com o mesmo nome acessível */}
-          <Link href={localePath(locale, "/#early-access")} data-cta="nav_join" aria-label={t.join} className={buttonClasses("primary", "md")}>
+          <Link href={localePath(locale, FOUNDING_PATH)} data-cta="nav_founding_cta" aria-label={t.join} className={buttonClasses("primary", "md")}>
             <span className="min-[420px]:hidden">{t.joinShort}</span>
             <span className="hidden min-[420px]:inline">{t.join}</span>
           </Link>
