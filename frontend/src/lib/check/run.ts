@@ -2,13 +2,14 @@ import type { Browser, HTTPRequest, Page } from "puppeteer-core";
 import type { Locale } from "../i18n";
 import { CHECK_TEXT } from "./text";
 import { launchBrowser } from "./browser";
+import { isHydrationError, isNotFoundScreen } from "./page";
 import type { CheckItem, CheckResult, CheckScreenshots, VisitedPage } from "./types";
 import { assertPublicHost, isBlockedRequestHost } from "./url";
 
 /**
  * O teste grátis (/check), sem banco: abre o app num Chromium de verdade, no desktop e no celular,
- * visita até MAX_PAGES páginas internas como um usuário faria, confere os links internos e
- * devolve as verificações. Nunca envia formulários, nunca faz login e nunca clica em nada que mude
+ * visita até MAX_PAGES páginas internas como um usuário faria, confere os links internos (por HTTP e
+ * na tela) e devolve as verificações. Nunca envia formulários, nunca faz login e nunca clica em nada que mude
  * dados: só abre páginas públicas. Quem chama (a rota da API ou o script de lote) guarda o resultado.
  */
 
@@ -18,13 +19,20 @@ const MOBILE_UA = `Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleW
 
 /** Páginas internas visitadas no navegador, além da primeira. */
 const MAX_PAGES = 3;
-/** Links internos conferidos por HTTP (sem navegador). */
+/** Links internos conferidos: primeiro por HTTP e, os que respondem, também na tela do navegador. */
 const MAX_LINKS = 25;
+/** Abas abertas ao mesmo tempo para conferir os links na tela. */
+const LINK_TABS = 4;
+/** A mesma página aberta tantas vezes seguidas numa só visita: ela recarrega sem parar. */
+const RELOAD_LIMIT = 5;
+const PHONE_WIDTH = 390;
 const MAX_ITEMS = 8;
 const TEXT_MAX = 240;
 /** Acima disso, "carrega devagar" (o tempo até o evento load). */
 const SLOW_MS = 4000;
 
+/** Arquivos, não páginas: conferidos só por HTTP. */
+const FILE_LINK = /\.(pdf|zip|png|jpe?g|gif|svg|webp|mp4|mp3|csv|xml|json|txt|dmg|exe|apk)$/i;
 /** Links que podem mudar algo do lado do app (sair, apagar…): nunca são abertos. */
 const UNSAFE_LINK = /log-?out|sign-?out|delete|remove|unsubscribe|cancel|destroy/i;
 /** Os links que mais valem a visita: cadastro, login, preços, painel. */
@@ -47,6 +55,14 @@ interface PageLog {
   consoleErrors: string[];
   failed: { url: string; reason: string; sameOrigin: boolean; server: boolean }[];
   insecure: string[];
+  /** A página passou do RELOAD_LIMIT. */
+  reloading: boolean;
+}
+
+class ReloadLoopError extends Error {
+  constructor() {
+    super("The page keeps reloading itself.");
+  }
 }
 
 const clip = (text: string, max = TEXT_MAX) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
@@ -76,14 +92,31 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
   });
 }
 
-/** Uma aba com o bloqueio de rede interna e o registro de erros (JavaScript, console e rede). */
-async function preparePage(browser: Browser, origin: string, mobile: boolean): Promise<{ page: Page; log: PageLog }> {
+interface Tab {
+  page: Page;
+  log: PageLog;
+  /** Só rejeita, e só quando a página entra em loop de recarga. */
+  reloadLoop: Promise<never>;
+}
+
+/**
+ * Uma aba com o bloqueio de rede interna e o registro de erros (JavaScript, console e rede).
+ * A aba "leve" não baixa imagens nem fontes: serve para ler o texto da tela, não para o visual.
+ */
+async function preparePage(browser: Browser, origin: string, { mobile = false, light = false } = {}): Promise<Tab> {
   const page = await browser.newPage();
-  const log: PageLog = { jsErrors: [], consoleErrors: [], failed: [], insecure: [] };
+  const log: PageLog = { jsErrors: [], consoleErrors: [], failed: [], insecure: [], reloading: false };
   const blocked = new WeakSet<HTTPRequest>();
+  const opened = new Map<string, number>();
+  let stop: (error: Error) => void = () => undefined;
+  const reloadLoop = new Promise<never>((_, reject) => {
+    stop = reject;
+  });
+  // pode rejeitar quando ninguém está esperando (a página já carregou): o log.reloading guarda o resultado
+  reloadLoop.catch(() => undefined);
 
   await page.setUserAgent(mobile ? MOBILE_UA : DESKTOP_UA);
-  await page.setViewport(mobile ? { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 } : { width: 1280, height: 800 });
+  await page.setViewport(mobile ? { width: PHONE_WIDTH, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 } : { width: 1280, height: 800 });
   await page.setRequestInterception(true);
 
   page.on("request", (request: HTTPRequest) => {
@@ -93,8 +126,20 @@ async function preparePage(browser: Browser, origin: string, mobile: boolean): P
     } catch {
       // data: e blob: não têm host e não saem para a rede
     }
+    // a página abrindo ela mesma de novo (location.replace, meta refresh). Um redirecionamento do servidor não conta.
+    if (request.isNavigationRequest() && request.frame() === page.mainFrame() && !request.redirectChain().length) {
+      const times = (opened.get(request.url()) ?? 0) + 1;
+      opened.set(request.url(), times);
+      if (times >= RELOAD_LIMIT) {
+        log.reloading = true;
+        stop(new ReloadLoopError());
+        blocked.add(request);
+        return void request.abort("blockedbyclient").catch(() => undefined);
+      }
+    }
+    const type = request.resourceType();
     // vídeos e áudio não mudam o resultado e deixam o teste lento
-    if ((host && isBlockedRequestHost(host)) || request.resourceType() === "media") {
+    if ((host && isBlockedRequestHost(host)) || type === "media" || (light && (type === "image" || type === "font"))) {
       blocked.add(request);
       return void request.abort("blockedbyclient").catch(() => undefined);
     }
@@ -120,7 +165,7 @@ async function preparePage(browser: Browser, origin: string, mobile: boolean): P
     if (status >= 400 && !ignoredRequest(response.request())) log.failed.push({ url, reason: `HTTP ${status}`, sameOrigin: sameOrigin(url, origin), server: status >= 500 });
     if (origin.startsWith("https:") && url.startsWith("http:")) log.insecure.push(url);
   });
-  return { page, log };
+  return { page, log, reloadLoop };
 }
 
 /**
@@ -145,11 +190,14 @@ function sameOrigin(raw: string, origin: string): boolean {
 }
 
 /** Abre a página e espera o app montar (SPAs terminam com JavaScript depois do load). */
-async function open(page: Page, url: string, timeoutMs: number): Promise<{ status: number | null; loadMs: number }> {
+async function open({ page, log, reloadLoop }: Tab, url: string, timeoutMs: number): Promise<{ status: number | null; loadMs: number }> {
   const started = Date.now();
-  const response = await page.goto(url, { waitUntil: "load", timeout: timeoutMs });
+  const loading = page.goto(url, { waitUntil: "load", timeout: timeoutMs });
+  loading.catch(() => undefined);
+  const response = await Promise.race([loading, reloadLoop]);
   const loadMs = Date.now() - started;
-  await page.waitForNetworkIdle({ idleTime: 600, timeout: Math.min(5000, timeoutMs) }).catch(() => undefined);
+  await Promise.race([page.waitForNetworkIdle({ idleTime: 600, timeout: Math.min(5000, timeoutMs) }).catch(() => undefined), reloadLoop]);
+  if (log.reloading) throw new ReloadLoopError();
   return { status: response ? response.status() : null, loadMs };
 }
 
@@ -176,18 +224,32 @@ const READ_FACTS = `(() => {
     description: content('meta[name="description"]'),
     ogImage: Boolean(content('meta[property="og:image"]')),
     viewport: Boolean(document.querySelector('meta[name="viewport"]')),
-    notFound: /\\b404\\b|page not found|not found/i.test(title + " " + heading) || /^\\s*404\\b/.test(body),
+    heading: heading.slice(0, 200),
+    body: body.slice(0, 200),
+    bodyLength: body.trim().length,
     links: Array.from(document.querySelectorAll("a[href]"))
       .map((a) => ({ href: a.href, text: (a.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 60) }))
       .filter((link) => /^https?:/.test(link.href)),
   };
 })()`;
 
-// SPAs (Vite, React Router, os modelos do Lovable) respondem 200 e mostram o "404" com JavaScript:
-// por isso o "notFound" olha o título, o <h1> e o começo do texto da página.
 async function readFacts(page: Page): Promise<PageFacts> {
-  return (await page.evaluate(READ_FACTS)) as PageFacts;
+  const raw = (await page.evaluate(READ_FACTS)) as Omit<PageFacts, "notFound"> & { heading: string; body: string; bodyLength: number };
+  const { heading, body, bodyLength, ...facts } = raw;
+  return { ...facts, notFound: isNotFoundScreen({ title: facts.title ?? "", heading, body, bodyLength }) };
 }
+
+/**
+ * A página rola para o lado num celular? Compara com a largura da tela, não com window.innerWidth: quando o
+ * conteúdo estoura, o Chrome do celular afasta o zoom e o innerWidth cresce junto, e a conta nunca dava erro.
+ * Com overflow-x escondido no html ou no body, o que passa da borda não faz a página rolar.
+ */
+const READ_OVERFLOW = `(() => {
+  const root = getComputedStyle(document.documentElement).overflowX;
+  const shown = root === "visible" && document.body ? getComputedStyle(document.body).overflowX : root;
+  if (shown === "hidden" || shown === "clip") return false;
+  return document.documentElement.scrollWidth > ${PHONE_WIDTH} + 2;
+})()`;
 
 /** Os links internos únicos (sem #, sem os que mudam dados), com os mais importantes primeiro. */
 function internalLinks(links: PageFacts["links"], base: URL): { url: string; key: boolean }[] {
@@ -235,6 +297,57 @@ async function probeAll(urls: string[], concurrency = 5) {
   return results;
 }
 
+type ScreenProblem = "notFound" | "reloading";
+interface LinkResult {
+  url: string;
+  status: number | null;
+  error?: string;
+  /** O link respondeu, mas a página não serve para quem clica. */
+  screen?: ScreenProblem;
+}
+
+/** Abre um link e olha só a tela: mostra "não encontrado" ou recarrega sem parar? undefined = não deu para ver. */
+async function readScreen(browser: Browser, origin: string, url: string, timeoutMs: number): Promise<ScreenProblem | "ok" | undefined> {
+  const tab = await preparePage(browser, origin, { light: true });
+  const look = async () => (await withTimeout(readFacts(tab.page), 3000, "read page")).notFound;
+  const visit = async (): Promise<ScreenProblem | "ok"> => {
+    await tab.page.goto(url, { waitUntil: "domcontentloaded", timeout: timeoutMs });
+    await tab.page.waitForNetworkIdle({ idleTime: 500, timeout: 2500 }).catch(() => undefined);
+    if (!(await look())) return "ok";
+    // alguns apps mostram "não encontrado" por um instante, até os dados chegarem: só vale se continuar
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    return (await look()) ? "notFound" : "ok";
+  };
+  try {
+    const visiting = visit();
+    visiting.catch(() => undefined);
+    return await withTimeout(Promise.race([visiting, tab.reloadLoop]), timeoutMs + 6000, "open link");
+  } catch {
+    // um link lento ou que a leitura perdeu não é prova de problema
+    return tab.log.reloading ? "reloading" : undefined;
+  } finally {
+    await withTimeout(tab.page.close(), 2000, "close tab").catch(() => undefined);
+  }
+}
+
+/** Confere na tela os links que responderam por HTTP, até o prazo. Devolve quantos deu para ver. */
+async function readScreens(browser: Browser, origin: string, links: LinkResult[], remaining: () => number): Promise<number> {
+  const queue = [...links];
+  let seen = 0;
+  await Promise.all(
+    Array.from({ length: LINK_TABS }, async () => {
+      for (let link = queue.shift(); link; link = queue.shift()) {
+        // a visita mais demorada (a página, a espera e a releitura) precisa caber no que falta
+        if (remaining() < 12000) return;
+        const screen = await readScreen(browser, origin, link.url, 5000).catch(() => undefined);
+        if (screen) seen += 1;
+        if (screen && screen !== "ok") link.screen = screen;
+      }
+    }),
+  );
+  return seen;
+}
+
 async function screenshot(page: Page): Promise<string | undefined> {
   try {
     const data = await withTimeout(page.screenshot({ type: "jpeg", quality: 55, encoding: "base64" }), 8000, "screenshot");
@@ -245,6 +358,8 @@ async function screenshot(page: Page): Promise<string | undefined> {
 }
 
 const unique = (items: string[]) => [...new Set(items)];
+/** Os erros de JavaScript que podem quebrar a página (sem os que o React conserta sozinho). */
+const crashes = (log: PageLog) => log.jsErrors.filter((message) => !isHydrationError(message));
 
 /** Roda o teste completo. Lança erro só se o navegador nem abrir; problemas do app viram verificações. */
 export async function runCheck(target: URL, options: CheckOptions): Promise<CheckRun> {
@@ -263,14 +378,15 @@ export async function runCheck(target: URL, options: CheckOptions): Promise<Chec
   let startLoadMs: number | null = null;
   let startError: string | undefined;
   let mobileOverflow: boolean | null = null;
-  let linkResults: Awaited<ReturnType<typeof probeAll>> = [];
+  let linkResults: LinkResult[] = [];
+  let linksSeen = 0;
 
   try {
     // 1. a página colada, no desktop
-    const desktop = await preparePage(browser, origin, false);
+    const desktop = await preparePage(browser, origin);
     logs.push(desktop.log);
     try {
-      const opened = await open(desktop.page, target.href, Math.min(20000, remaining()));
+      const opened = await open(desktop, target.href, Math.min(20000, remaining()));
       startStatus = opened.status;
       startLoadMs = opened.loadMs;
       finalUrl = desktop.page.url();
@@ -282,7 +398,7 @@ export async function runCheck(target: URL, options: CheckOptions): Promise<Chec
       facts = await withTimeout(readFacts(desktop.page), 5000, "read page").catch(() => null);
       screenshots.desktop = await screenshot(desktop.page);
     }
-    pages.push({ url: finalUrl, kind: "start", status: startStatus, loadMs: startLoadMs, jsErrors: desktop.log.jsErrors.length, notFound: facts?.notFound ?? false, error: startError });
+    pages.push({ url: finalUrl, kind: "start", status: startStatus, loadMs: startLoadMs, jsErrors: crashes(desktop.log).length, notFound: facts?.notFound ?? false, error: startError, ...(desktop.log.reloading && { reloading: true }) });
 
     const base = new URL(finalUrl);
     const links = facts ? internalLinks(facts.links, base) : [];
@@ -294,10 +410,10 @@ export async function runCheck(target: URL, options: CheckOptions): Promise<Chec
 
     // 3. a mesma página no celular (cabe na tela?)
     if (!startError && remaining() > 12000) {
-      const mobile = await preparePage(browser, origin, true);
+      const mobile = await preparePage(browser, origin, { mobile: true });
       try {
-        await open(mobile.page, finalUrl, Math.min(15000, remaining()));
-        mobileOverflow = (await mobile.page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 2")) as boolean;
+        await open(mobile, finalUrl, Math.min(15000, remaining()));
+        mobileOverflow = (await mobile.page.evaluate(READ_OVERFLOW)) as boolean;
         screenshots.mobile = await screenshot(mobile.page);
       } catch {
         mobileOverflow = null;
@@ -308,28 +424,34 @@ export async function runCheck(target: URL, options: CheckOptions): Promise<Chec
     // 4. a "jornada": até MAX_PAGES páginas internas no navegador, as importantes primeiro
     for (const link of links.slice(0, MAX_PAGES)) {
       if (remaining() < 9000) break;
-      const visit = await preparePage(browser, origin, false);
+      const visit = await preparePage(browser, origin);
       logs.push(visit.log);
       const entry: VisitedPage = { url: link.url, kind: "linked", status: null, loadMs: null, jsErrors: 0, notFound: false };
       try {
-        const opened = await open(visit.page, link.url, Math.min(12000, remaining() - 4000));
+        const opened = await open(visit, link.url, Math.min(12000, remaining() - 4000));
         entry.status = opened.status;
         entry.loadMs = opened.loadMs;
         entry.notFound = (await withTimeout(readFacts(visit.page), 5000, "read page").catch(() => null))?.notFound ?? false;
       } catch (error) {
         entry.error = error instanceof Error ? clip(error.message) : "The page didn't load.";
       }
-      entry.jsErrors = visit.log.jsErrors.length;
+      entry.jsErrors = crashes(visit.log).length;
+      if (visit.log.reloading) entry.reloading = true;
       pages.push(entry);
       await visit.page.close().catch(() => undefined);
     }
 
     linkResults = await withTimeout(linkCheck, Math.max(1000, remaining()), "link check").catch(() => []);
+
+    // 5. os links que responderam, agora na tela: um 200 pode desenhar um "404" ou recarregar sem parar
+    const visited = new Set(pages.map((page) => page.url));
+    const toSee = linkResults.filter((l) => l.status !== null && l.status < 400 && !visited.has(l.url) && !FILE_LINK.test(new URL(l.url).pathname));
+    linksSeen = await readScreens(browser, origin, toSee, remaining);
   } finally {
     await browser.close().catch(() => undefined);
   }
 
-  const result = buildResult({ target, finalUrl, facts, pages, logs, startStatus, startLoadMs, startError, mobileOverflow, linkResults, durationMs: Date.now() - started, locale: options.locale });
+  const result = buildResult({ target, finalUrl, facts, pages, logs, startStatus, startLoadMs, startError, mobileOverflow, linkResults, linksSeen, durationMs: Date.now() - started, locale: options.locale });
   return { result, screenshots };
 }
 
@@ -343,7 +465,9 @@ interface BuildInput {
   startLoadMs: number | null;
   startError?: string;
   mobileOverflow: boolean | null;
-  linkResults: { url: string; status: number | null; error?: string }[];
+  linkResults: LinkResult[];
+  /** Quantos desses links foram abertos também no navegador. */
+  linksSeen?: number;
   durationMs: number;
   locale?: Locale;
 }
@@ -386,10 +510,13 @@ export function buildResult(input: BuildInput): CheckResult {
     return finish(input, checks);
   }
 
-  const jsErrors = unique(logs.flatMap((log) => log.jsErrors));
+  const jsErrors = unique(logs.flatMap(crashes));
+  const hydration = unique(logs.flatMap((log) => log.jsErrors.filter(isHydrationError)));
   checks.push(
     jsErrors.length
-      ? { id: "js_errors", label: L.js_errors, verdict: "fail", detail: T.jsFail(jsErrors.length), items: jsErrors.slice(0, MAX_ITEMS) }
+      ? { id: "js_errors", label: L.js_errors, verdict: "fail", detail: T.jsFail(jsErrors.length), items: [...jsErrors, ...hydration].slice(0, MAX_ITEMS) }
+      : hydration.length
+      ? { id: "js_errors", label: L.js_errors, verdict: "warn", detail: T.jsWarn, items: hydration.slice(0, MAX_ITEMS) }
       : { id: "js_errors", label: L.js_errors, verdict: "pass", detail: T.jsOk },
   );
 
@@ -411,7 +538,7 @@ export function buildResult(input: BuildInput): CheckResult {
         : { id: "network", label: L.network, verdict: "pass", detail: T.networkOk },
   );
 
-  const broken = linkResults.filter((l) => l.status === null || l.status >= 400);
+  const broken = linkResults.filter((l) => l.status === null || l.status >= 400 || l.screen);
   checks.push(
     !linkResults.length
       ? { id: "links", label: L.links, verdict: "skip", detail: T.noLinks }
@@ -421,9 +548,9 @@ export function buildResult(input: BuildInput): CheckResult {
             label: L.links,
             verdict: "fail",
             detail: T.linksFail(broken.length, linkResults.length),
-            items: broken.slice(0, MAX_ITEMS).map((l) => `${l.status ? `HTTP ${l.status}` : T.unreachable} · ${shortUrl(l.url)}`),
+            items: broken.slice(0, MAX_ITEMS).map((l) => `${l.screen === "notFound" ? T.pageNotFound : l.screen === "reloading" ? T.pageReloads : l.status ? `HTTP ${l.status}` : T.unreachable} · ${shortUrl(l.url)}`),
           }
-        : { id: "links", label: L.links, verdict: "pass", detail: T.linksOk(linkResults.length) },
+        : { id: "links", label: L.links, verdict: "pass", detail: T.linksOk(linkResults.length, input.linksSeen ?? 0) },
   );
 
   const linked = pages.filter((p) => p.kind === "linked");
@@ -437,7 +564,7 @@ export function buildResult(input: BuildInput): CheckResult {
             label: L.pages,
             verdict: "fail",
             detail: T.pagesFail(badPages.length, linked.length),
-            items: badPages.map((p) => `${p.error ? T.pageDidntLoad : p.notFound ? T.pageNotFound : p.status !== null && p.status >= 400 ? `HTTP ${p.status}` : T.pageJsErrors(p.jsErrors)} · ${shortUrl(p.url)}`),
+            items: badPages.map((p) => `${p.reloading ? T.pageReloads : p.error ? T.pageDidntLoad : p.notFound ? T.pageNotFound : p.status !== null && p.status >= 400 ? `HTTP ${p.status}` : T.pageJsErrors(p.jsErrors)} · ${shortUrl(p.url)}`),
           }
         : { id: "pages", label: L.pages, verdict: "pass", detail: T.pagesOk(linked.length) },
   );
