@@ -25,6 +25,10 @@ const MAX_LINKS = 25;
 const LINK_TABS = 4;
 /** A mesma página aberta tantas vezes seguidas numa só visita: ela recarrega sem parar. */
 const RELOAD_LIMIT = 5;
+/** Com menos tempo que isto, não abre mais nenhum link: uma visita normal leva de 2 a 4 segundos. */
+const LINK_RESERVE_MS = 5000;
+/** Uma visita a um link nunca passa disto, nem do prazo do teste. */
+const LINK_VISIT_MS = 11000;
 const PHONE_WIDTH = 390;
 const MAX_ITEMS = 8;
 const TEXT_MAX = 240;
@@ -307,11 +311,11 @@ interface LinkResult {
 }
 
 /** Abre um link e olha só a tela: mostra "não encontrado" ou recarrega sem parar? undefined = não deu para ver. */
-async function readScreen(browser: Browser, origin: string, url: string, timeoutMs: number): Promise<ScreenProblem | "ok" | undefined> {
+async function readScreen(browser: Browser, origin: string, url: string, limitMs: number): Promise<ScreenProblem | "ok" | undefined> {
   const tab = await preparePage(browser, origin, { light: true });
   const look = async () => (await withTimeout(readFacts(tab.page), 3000, "read page")).notFound;
   const visit = async (): Promise<ScreenProblem | "ok"> => {
-    await tab.page.goto(url, { waitUntil: "domcontentloaded", timeout: timeoutMs });
+    await tab.page.goto(url, { waitUntil: "domcontentloaded", timeout: Math.min(5000, limitMs) });
     await tab.page.waitForNetworkIdle({ idleTime: 500, timeout: 2500 }).catch(() => undefined);
     if (!(await look())) return "ok";
     // alguns apps mostram "não encontrado" por um instante, até os dados chegarem: só vale se continuar
@@ -321,7 +325,7 @@ async function readScreen(browser: Browser, origin: string, url: string, timeout
   try {
     const visiting = visit();
     visiting.catch(() => undefined);
-    return await withTimeout(Promise.race([visiting, tab.reloadLoop]), timeoutMs + 6000, "open link");
+    return await withTimeout(Promise.race([visiting, tab.reloadLoop]), limitMs, "open link");
   } catch {
     // um link lento ou que a leitura perdeu não é prova de problema
     return tab.log.reloading ? "reloading" : undefined;
@@ -337,9 +341,9 @@ async function readScreens(browser: Browser, origin: string, links: LinkResult[]
   await Promise.all(
     Array.from({ length: LINK_TABS }, async () => {
       for (let link = queue.shift(); link; link = queue.shift()) {
-        // a visita mais demorada (a página, a espera e a releitura) precisa caber no que falta
-        if (remaining() < 12000) return;
-        const screen = await readScreen(browser, origin, link.url, 5000).catch(() => undefined);
+        if (remaining() < LINK_RESERVE_MS) return;
+        // a visita que não couber no que falta é cortada e o link fica como "não deu para ver"; 1 s sobra para fechar
+        const screen = await readScreen(browser, origin, link.url, Math.min(LINK_VISIT_MS, remaining() - 1000)).catch(() => undefined);
         if (screen) seen += 1;
         if (screen && screen !== "ok") link.screen = screen;
       }
