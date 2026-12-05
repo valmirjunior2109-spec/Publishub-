@@ -1,4 +1,5 @@
 import { INTL_LOCALE, type Locale } from "../i18n";
+import { isHydrationError } from "./page";
 import { displayUrl, hostOf, redact, routeOf } from "./redact";
 import { CHECK_LABELS, CHECK_LABELS_PT, type CheckId, type CheckItem, type CheckResult } from "./types";
 
@@ -43,6 +44,8 @@ const TEXT = {
     kindTag: { crash: "Crash", request: "Failed request", page: "Broken page", other: "Warning" } satisfies Record<IssueKind, string>,
     startDidntLoad: "Your start page didn't open",
     startNotFound: 'Your start page shows a "not found" screen',
+    hydration: "The server and browser versions of the page don't match",
+    hydrationDesc: "React noticed the difference and redrew the page by itself. Visitors usually don't notice, but it can cause a flicker.",
     jsError: "Uncaught JavaScript error",
     jsErrorDesc: (pages: string) => (pages ? `The browser hit an uncaught error on ${pages}. Whatever that code does (a button, a form, a section) may not work.` : "The browser hit an uncaught error. Whatever that code does (a button, a form, a section) may not work."),
     request: (reason: string) => `A request failed (${reason})`,
@@ -52,13 +55,15 @@ const TEXT = {
     pageBroken: (reason: string) => `A page has a problem (${reason})`,
     pageDesc: "We opened this page from a link on your app, like a visitor would, and it didn't work as expected.",
     linkBroken: (reason: string) => `A link points to a page that doesn't work (${reason})`,
-    linkDesc: "A link on your page leads somewhere that returns an error. Visitors who click it hit a dead end.",
+    linkDesc: "A link on your page leads to a page that doesn't work. Visitors who click it hit a dead end.",
     blocked: (status: number) => `A page blocks automated browsers or needs a login (HTTP ${status})`,
     blockedDesc: "This page answered our browser with an access error. That's normal for pages behind a login or protected against bots, so it isn't counted as a broken page.",
     authRequest: (reason: string) => `A request needed a login (${reason})`,
     authRequestDesc: "The page asked for something that requires a signed-in user. On a public page this is often expected, for example when it checks whether someone is logged in.",
     steps: {
       crash: "Open the page with the browser console open, reproduce the error and find the file and line it comes from. Check for missing data (undefined or null) or an environment variable that isn't set in production.",
+      hydration: "Look for text that changes between server and browser, like dates, time zones, random values or window checks, and render it only after the page mounts.",
+      reload: "Look for a redirect that points to the page itself: location.replace, location.reload, a meta refresh tag or a trailing-slash rule.",
       server: "Look at the server or function logs for this route at the time of the check, then reproduce the request locally.",
       client: "Check that the route exists, that the method and parameters match what the frontend sends, and whether it requires a login on a public page.",
       network: "Check that the domain responds, the URL is right for production and CORS allows the request.",
@@ -97,6 +102,8 @@ const TEXT = {
     kindTag: { crash: "Crash", request: "Requisição com falha", page: "Página quebrada", other: "Aviso" } satisfies Record<IssueKind, string>,
     startDidntLoad: "A página inicial não abriu",
     startNotFound: "A página inicial mostra uma tela de “não encontrado”",
+    hydration: "A versão do servidor e a do navegador não batem",
+    hydrationDesc: "O React percebeu a diferença e redesenhou a página sozinho. Quem visita quase nunca nota, mas a tela pode piscar.",
     jsError: "Erro de JavaScript não tratado",
     jsErrorDesc: (pages: string) => (pages ? `O navegador encontrou um erro não tratado em ${pages}. O que esse código faz (um botão, um formulário, uma seção) pode não funcionar.` : "O navegador encontrou um erro não tratado. O que esse código faz (um botão, um formulário, uma seção) pode não funcionar."),
     request: (reason: string) => `Uma requisição falhou (${reason})`,
@@ -106,13 +113,15 @@ const TEXT = {
     pageBroken: (reason: string) => `Uma página tem problema (${reason})`,
     pageDesc: "Abrimos esta página a partir de um link do seu app, como um visitante faria, e ela não funcionou como deveria.",
     linkBroken: (reason: string) => `Um link leva a uma página que não funciona (${reason})`,
-    linkDesc: "Um link da sua página leva a um endereço que responde com erro. Quem clica cai num beco sem saída.",
+    linkDesc: "Um link da sua página leva a uma página que não funciona. Quem clica cai num beco sem saída.",
     blocked: (status: number) => `Uma página bloqueia navegadores automáticos ou exige login (HTTP ${status})`,
     blockedDesc: "Esta página respondeu ao nosso navegador com um erro de acesso. Isso é normal em páginas que exigem login ou têm proteção contra robôs, então não conta como página quebrada.",
     authRequest: (reason: string) => `Uma requisição exigiu login (${reason})`,
     authRequestDesc: "A página pediu algo que exige um usuário logado. Numa página pública isso costuma ser esperado, por exemplo quando ela confere se alguém está logado.",
     steps: {
       crash: "Abra a página com o console do navegador aberto, reproduza o erro e encontre o arquivo e a linha de onde ele vem. Confira se falta algum dado (undefined ou null) ou uma variável de ambiente no deploy.",
+      hydration: "Procure textos que mudam entre o servidor e o navegador, como datas, fuso horário, valores aleatórios ou checagens de window, e mostre-os só depois que a página montar.",
+      reload: "Procure um redirecionamento que aponta para a própria página: location.replace, location.reload, uma tag meta refresh ou uma regra de barra no final da URL.",
       server: "Veja os logs do servidor ou da função dessa rota no horário do teste e reproduza a requisição localmente.",
       client: "Confira se a rota existe, se o método e os parâmetros batem com o que o front envia e se ela exige login numa página pública.",
       network: "Confira se o domínio responde, se a URL está certa para produção e se o CORS permite a requisição.",
@@ -157,6 +166,9 @@ function splitItem(item: string): { reason: string; target: string | null } {
   return { reason: item.slice(0, at), target: item.slice(at + 3) };
 }
 
+/** O motivo que o teste grava para uma página em loop de recarga (pageReloads, nos dois idiomas). */
+const RELOADS = /^(?:Keeps reloading|Recarrega sem parar)/;
+
 function statusOf(reason: string): number | null {
   const match = /HTTP (\d{3})/.exec(reason);
   return match ? Number(match[1]) : null;
@@ -196,9 +208,14 @@ export function buildIssues(result: CheckResult, locale: Locale): CheckIssue[] {
   }
 
   const js = byId.get("js_errors");
-  if (js?.verdict === "fail") {
+  if (js?.verdict === "fail" || js?.verdict === "warn") {
     const messages = js.items?.length ? js.items : [js.detail];
     messages.forEach((message, i) => {
+      // o React conserta sozinho: um aviso, não um crash (vale também para relatórios antigos)
+      if (isHydrationError(message)) {
+        issues.push({ key: `js-${i}`, kind: "other", severity: "warn", source: "js_errors", title: T.hydration, route: null, description: T.hydrationDesc, evidence: [redact(message)], step: S.hydration });
+        return;
+      }
       issues.push({
         key: `js-${i}`,
         kind: "crash",
@@ -270,7 +287,7 @@ export function buildIssues(result: CheckResult, locale: Locale): CheckIssue[] {
         route: target ? routeOf(target) : null,
         description: T.pageDesc,
         evidence: [redact(item)],
-        step: status === 404 || status === null ? S.notFound : S.pageError,
+        step: RELOADS.test(reason) ? S.reload : status === 404 || status === null ? S.notFound : S.pageError,
       });
     });
   }
@@ -294,7 +311,7 @@ export function buildIssues(result: CheckResult, locale: Locale): CheckIssue[] {
         route: target ? routeOf(target) : null,
         description: T.linkDesc,
         evidence: [redact(item)],
-        step: S.link,
+        step: RELOADS.test(reason) ? S.reload : S.link,
       });
     });
   }

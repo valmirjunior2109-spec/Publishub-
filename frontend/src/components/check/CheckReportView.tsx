@@ -97,6 +97,7 @@ const COPY = {
     pagesRegion: "Pages opened",
     cols: ["Page", "Status", "Load time", "JS errors"],
     didntLoad: "Didn't load",
+    reloads: "Keeps reloading",
     notFound: 'Shows "not found"',
     ctaEyebrow: "Publishub · in development",
     ctaTitle: "Don't let your next bug be found by a user.",
@@ -171,6 +172,7 @@ const COPY = {
     pagesRegion: "Páginas abertas",
     cols: ["Página", "Status", "Carregamento", "Erros de JS"],
     didntLoad: "Não carregou",
+    reloads: "Recarrega sem parar",
     notFound: "Mostra “não encontrado”",
     ctaEyebrow: "Publishub · em desenvolvimento",
     ctaTitle: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
@@ -763,7 +765,7 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
                 {result.pages.map((page) => (
                   <tr key={page.url}>
                     <td className="border-b border-line px-3 py-2 font-mono break-all">{host(page.url)}</td>
-                    <td className="border-b border-line px-3 py-2">{page.error ? t.didntLoad : page.notFound ? t.notFound : (page.status ?? "–")}</td>
+                    <td className="border-b border-line px-3 py-2">{page.reloading ? t.reloads : page.error ? t.didntLoad : page.notFound ? t.notFound : (page.status ?? "–")}</td>
                     <td className="border-b border-line px-3 py-2">{page.loadMs !== null ? `${(page.loadMs / 1000).toFixed(1)} s` : "–"}</td>
                     <td className={cn("border-b border-line px-3 py-2", page.jsErrors ? "font-semibold text-critical" : "")}>{page.jsErrors}</td>
                   </tr>

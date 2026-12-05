@@ -26,6 +26,8 @@ export interface VisitedPage {
   loadMs: number | null;
   jsErrors: number;
   notFound: boolean;
+  /** A página recarrega sem parar. */
+  reloading?: boolean;
   error?: string;
 }
 

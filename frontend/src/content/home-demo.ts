@@ -26,7 +26,7 @@ function sampleResult(locale: Locale): CheckResult {
       { id: "js_errors", label: L.js_errors, verdict: "fail", detail: T.jsFail(1), items: ["TypeError: Cannot read properties of undefined (reading 'map')"] },
       { id: "console", label: L.console, verdict: "pass", detail: T.consoleOk },
       { id: "network", label: L.network, verdict: "fail", detail: T.networkFail(1), items: [`HTTP 500 · ${HOST}/api/plans`] },
-      { id: "links", label: L.links, verdict: "pass", detail: T.linksOk(14) },
+      { id: "links", label: L.links, verdict: "pass", detail: T.linksOk(14, 12) },
       { id: "pages", label: L.pages, verdict: "fail", detail: T.pagesFail(1, 3), items: [`${T.pageNotFound} · ${HOST}/dashboard`] },
       { id: "mobile", label: L.mobile, verdict: "pass", detail: T.mobileOk },
       { id: "speed", label: L.speed, verdict: "pass", detail: T.fast("1.8 s") },
