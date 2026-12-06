@@ -20,14 +20,34 @@ const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => ({ "&": "&a
 export { escapeHtml };
 
 /** Envia um e-mail pelo Resend. Sem RESEND_API_KEY, não envia e devolve false. Nunca lança. */
-export async function sendEmail({ from, to, subject, text, html, replyTo }: { from: string; to: string; subject: string; text: string; html: string; replyTo?: string | null }): Promise<boolean> {
+export async function sendEmail({
+  from,
+  to,
+  subject,
+  text,
+  html,
+  replyTo,
+  headers,
+  tags,
+}: {
+  from: string;
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  replyTo?: string | null;
+  /** cabeçalhos extras do e-mail (ex.: List-Unsubscribe) */
+  headers?: Record<string, string>;
+  /** etiquetas do Resend, para filtrar os envios no painel */
+  tags?: { name: string; value: string }[];
+}): Promise<boolean> {
   const key = process.env.RESEND_API_KEY?.trim();
   if (!key) return false;
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-      body: JSON.stringify({ from, to: [to], ...(replyTo ? { reply_to: replyTo } : {}), subject, text, html }),
+      body: JSON.stringify({ from, to: [to], ...(replyTo ? { reply_to: replyTo } : {}), subject, text, html, ...(headers ? { headers } : {}), ...(tags?.length ? { tags } : {}) }),
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) console.error("email failed", response.status, await response.text().catch(() => ""));

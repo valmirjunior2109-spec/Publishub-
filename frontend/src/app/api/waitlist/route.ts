@@ -1,4 +1,6 @@
+import { after } from "next/server";
 import { ConfigError } from "@/lib/server/db";
+import { sendWelcome } from "@/lib/server/nurture";
 import { addWaitlistContext, contextToken } from "@/lib/server/waitlist-context";
 import { joinWaitlist } from "@/lib/server/waitlist-join";
 import { clientIp, EMAIL_RE, errorJson, hashIp, json } from "@/lib/server/request";
@@ -57,6 +59,8 @@ export async function POST(request: Request) {
       firstTouch: cleanFirstTouch(request, body.firstTouch, ownHost),
       conversionPath: cleanConversionPath(body.conversionPath),
     });
+    // o e-mail de boas-vindas sai depois da resposta (o agendamento diário cobre se falhar)
+    if (result.status === "joined") after(() => sendWelcome(result.refCode));
 
     return json(
       { status: result.status, refCode: result.refCode, position: result.position, referrals: result.referrals, total: result.total, contextToken: contextToken(result.refCode) },
