@@ -211,6 +211,10 @@ const en = {
   faqTitle: "Questions",
   faq: [
     {
+      q: "Is Publishub a social media or content tool?",
+      a: "No. Publishub doesn't publish, schedule or analyze posts, videos or social profiles. It tests web apps: you paste the URL of an app you built (often with Lovable, Bolt, v0, Replit, Cursor or Claude Code) and it opens the app in a real browser to find crashes, failed requests and broken pages.",
+    },
+    {
       q: "What exactly does the free check test?",
       a: "It opens your URL in a real Chromium browser on desktop and on a phone-sized screen, records JavaScript errors, console errors and failed network requests, opens up to 3 of your key pages (like sign-up, login, pricing or dashboard), tests up to 25 internal links, and checks mobile layout, load time, HTTPS and link previews. It takes about a minute and includes screenshots.",
     },
@@ -454,6 +458,10 @@ const pt: HomeCopy = {
   },
   faqTitle: "Dúvidas",
   faq: [
+    {
+      q: "O Publishub é uma ferramenta de redes sociais ou de conteúdo?",
+      a: "Não. O Publishub não publica, não agenda e não analisa posts, vídeos ou perfis. Ele testa apps web: você cola a URL de um app que construiu (muitas vezes com Lovable, Bolt, v0, Replit, Cursor ou Claude Code) e ele abre o app num navegador de verdade para achar crashes, requisições com falha e páginas quebradas.",
+    },
     {
       q: "O que o teste grátis verifica exatamente?",
       a: "Ele abre sua URL num navegador Chromium de verdade, no desktop e numa tela de celular, registra erros de JavaScript, erros de console e requisições de rede que falharam, abre até 3 páginas importantes (como cadastro, login, preços ou painel), testa até 25 links internos e confere layout no celular, tempo de carregamento, HTTPS e prévia de link. Leva cerca de um minuto e inclui capturas de tela.",
