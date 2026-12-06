@@ -7,6 +7,7 @@ import { clientIp, EMAIL_RE, errorJson, hashIp, json } from "@/lib/server/reques
 import { cleanConversionPath, cleanFirstTouch, cleanRef, cleanUtm, crossSite, readJson, referrerHost } from "@/lib/server/waitlist";
 import { addWaitlistContext, contextToken } from "@/lib/server/waitlist-context";
 import { joinWaitlist, type JoinResult } from "@/lib/server/waitlist-join";
+import { linkCheck, sendWelcome } from "@/lib/server/nurture";
 
 export const runtime = "nodejs";
 // o teste roda depois da resposta (after), dentro do mesmo limite da função
@@ -55,6 +56,13 @@ export async function POST(request: Request) {
 
     const { id, deleteToken } = await createCheck(url.href, ipHash);
     after(() => runQueuedCheck(id, body.locale === "pt" ? "pt" : "en"));
+    // com e-mail: liga o teste à inscrição (o e-mail sobre os problemas sai depois, pelo agendamento) e dá as boas-vindas
+    if (refCode) {
+      after(async () => {
+        await linkCheck(refCode, id);
+        if (waitlist?.status === "joined") await sendWelcome(refCode);
+      });
+    }
     // o token fica só no navegador de quem criou o teste: é o que permite apagar o relatório
     return json({ id, url: url.href, deleteToken, waitlist: refCode && waitlist ? { ...waitlist, contextToken: contextToken(refCode) } : waitlist }, 201);
   } catch (error) {

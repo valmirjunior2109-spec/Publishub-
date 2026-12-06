@@ -3,7 +3,11 @@
   "functions": {
     "src/app/api/check/route.ts": { "maxDuration": 60, "memory": 2048 },
     "src/app/api/check/*/recheck/route.ts": { "maxDuration": 60, "memory": 2048 },
-    "src/app/api/monitors/run/route.ts": { "maxDuration": 60, "memory": 2048 }
+    "src/app/api/monitors/run/route.ts": { "maxDuration": 60, "memory": 2048 },
+    "src/app/api/cron/nurture/route.ts": { "maxDuration": 300 }
   },
-  "crons": [{ "path": "/api/cron/monitors", "schedule": "23 10 * * *" }]
+  "crons": [
+    { "path": "/api/cron/monitors", "schedule": "23 10 * * *" },
+    { "path": "/api/cron/nurture", "schedule": "0 14 * * *" }
+  ]
 }
