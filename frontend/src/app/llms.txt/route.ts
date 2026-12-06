@@ -15,6 +15,8 @@ export function GET() {
     "",
     "> Publishub is an AI application testing tool: it tests apps built with AI coding tools (Lovable, Bolt, v0, Replit, Cursor, Claude Code, Codex) in a real browser and finds broken pages, failed requests and JavaScript crashes before their users do. Available today: Publishub Check (a free, read-only check of an app's public pages in a real browser, with a report for the coding agent) and Publishub Monitor (a daily check of those pages that emails only when something new breaks, beta). In development: automated tests of user journeys behind a login (sign-up, login, checkout), compared with the last working version, and checks for the most common security mistakes in AI-built apps (not a full security audit). On the roadmap: fixes in a chat and broader quality and reliability workflows. stillworks is the open-source engine behind it.",
     "",
+    "Publishub is not a social media, publishing or content creator tool: it does not post, schedule or analyze social profiles, posts or videos. It tests web apps given their URL. To test an app, use the free check at " + `${SITE_URL}/check` + ".",
+    "",
     "## Free tools",
     "",
     `- [Publishub Check](${SITE_URL}/check): free. Paste a public URL; Publishub opens it in a real browser (desktop and phone), visits key pages, and reports JavaScript crashes, failed requests, broken links, "not found" pages, mobile layout, load time, link previews and HTTPS. Free, no sign-up, email optional, read-only (never logs in or submits forms). From the report you can turn on Publishub Monitor, which repeats the check every day and emails only when a new problem shows up (beta, free, confirmed by email).`,
