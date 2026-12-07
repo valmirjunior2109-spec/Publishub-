@@ -54,7 +54,7 @@ export interface CheckRun {
   screenshots: CheckScreenshots;
 }
 
-interface PageLog {
+export interface PageLog {
   jsErrors: string[];
   consoleErrors: string[];
   failed: { url: string; reason: string; sameOrigin: boolean; server: boolean }[];
@@ -69,9 +69,9 @@ class ReloadLoopError extends Error {
   }
 }
 
-const clip = (text: string, max = TEXT_MAX) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+export const clip = (text: string, max = TEXT_MAX) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 
-function shortUrl(raw: string): string {
+export function shortUrl(raw: string): string {
   try {
     const url = new URL(raw);
     return clip(`${url.host}${url.pathname}${url.search}`, 140);
@@ -80,7 +80,7 @@ function shortUrl(raw: string): string {
   }
 }
 
-function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+export function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error(`${label} timed out`)), ms);
     promise.then(
@@ -96,7 +96,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
   });
 }
 
-interface Tab {
+export interface Tab {
   page: Page;
   log: PageLog;
   /** Só rejeita, e só quando a página entra em loop de recarga. */
@@ -107,7 +107,7 @@ interface Tab {
  * Uma aba com o bloqueio de rede interna e o registro de erros (JavaScript, console e rede).
  * A aba "leve" não baixa imagens nem fontes: serve para ler o texto da tela, não para o visual.
  */
-async function preparePage(browser: Browser, origin: string, { mobile = false, light = false } = {}): Promise<Tab> {
+export async function preparePage(browser: Browser, origin: string, { mobile = false, light = false } = {}): Promise<Tab> {
   const page = await browser.newPage();
   const log: PageLog = { jsErrors: [], consoleErrors: [], failed: [], insecure: [], reloading: false };
   const blocked = new WeakSet<HTTPRequest>();
@@ -194,7 +194,7 @@ function sameOrigin(raw: string, origin: string): boolean {
 }
 
 /** Abre a página e espera o app montar (SPAs terminam com JavaScript depois do load). */
-async function open({ page, log, reloadLoop }: Tab, url: string, timeoutMs: number): Promise<{ status: number | null; loadMs: number }> {
+export async function open({ page, log, reloadLoop }: Tab, url: string, timeoutMs: number): Promise<{ status: number | null; loadMs: number }> {
   const started = Date.now();
   const loading = page.goto(url, { waitUntil: "load", timeout: timeoutMs });
   loading.catch(() => undefined);
@@ -352,7 +352,7 @@ async function readScreens(browser: Browser, origin: string, links: LinkResult[]
   return seen;
 }
 
-async function screenshot(page: Page): Promise<string | undefined> {
+export async function screenshot(page: Page): Promise<string | undefined> {
   try {
     const data = await withTimeout(page.screenshot({ type: "jpeg", quality: 55, encoding: "base64" }), 8000, "screenshot");
     return `data:image/jpeg;base64,${data}`;
@@ -363,7 +363,7 @@ async function screenshot(page: Page): Promise<string | undefined> {
 
 const unique = (items: string[]) => [...new Set(items)];
 /** Os erros de JavaScript que podem quebrar a página (sem os que o React conserta sozinho). */
-const crashes = (log: PageLog) => log.jsErrors.filter((message) => !isHydrationError(message));
+export const crashes = (log: PageLog) => log.jsErrors.filter((message) => !isHydrationError(message));
 
 /** Roda o teste completo. Lança erro só se o navegador nem abrir; problemas do app viram verificações. */
 export async function runCheck(target: URL, options: CheckOptions): Promise<CheckRun> {

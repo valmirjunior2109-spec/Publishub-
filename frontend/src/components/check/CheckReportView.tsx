@@ -497,6 +497,40 @@ function NextSteps({ appUrl, t, locale }: { appUrl: string; t: Copy; locale: Loc
   );
 }
 
+const SIGNUP_BRIDGE = {
+  en: {
+    title: "Not checked: your sign-up",
+    text: "This check only reads public pages. Sign-up is where AI-built apps break most, and it sits behind a form. Test it now: we create a test account and tell you if it worked.",
+    cta: "Test my sign-up",
+  },
+  pt: {
+    title: "Não testado: seu cadastro",
+    text: "Este teste só lê páginas públicas. O cadastro é onde apps feitos com IA mais quebram, e ele fica atrás de um formulário. Teste agora: criamos uma conta de teste e dizemos se funcionou.",
+    cta: "Testar meu cadastro",
+  },
+} satisfies Record<Locale, unknown>;
+
+/** A ponte do relatório para o teste de cadastro: o que o /check não cobriu, e o botão para cobrir. */
+function SignupBridge({ appUrl, locale }: { appUrl: string; locale: Locale }) {
+  const t = SIGNUP_BRIDGE[locale];
+  return (
+    <section aria-labelledby="signup-bridge-heading" className="rounded-md border-2 border-action bg-accent-soft p-5 sm:p-6">
+      <h2 id="signup-bridge-heading" className="text-xl font-bold">
+        {t.title}
+      </h2>
+      <p className="mt-2 max-w-2xl">{t.text}</p>
+      <Link
+        href={`/check/signup?url=${encodeURIComponent(appUrl)}`}
+        onClick={() => sendFunnelEvent("cta_click", "check_report_signup_test")}
+        className={buttonClasses("primary", "md", "mt-4")}
+      >
+        {t.cta}
+        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+      </Link>
+    </section>
+  );
+}
+
 export function CheckReportView({ id, locale = "en", prevId }: { id: string; locale?: Locale; prevId?: string }) {
   const t = COPY[locale];
   const [report, setReport] = useState<CheckReport | null>(null);
@@ -712,6 +746,9 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
           </ul>
         </details>
       </section>
+
+      {/* o que o teste grátis não abre: o cadastro, que o teste de cadastro (beta) cobre */}
+      <SignupBridge appUrl={result.finalUrl} locale={locale} />
 
       {/* o monitor diário das páginas públicas: só para quem criou o teste (este relatório é a primeira base) */}
       <MonitorOffer checkId={report.id} appUrl={result.finalUrl} locale={locale} />
