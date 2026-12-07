@@ -115,7 +115,8 @@ const READ_ERROR = `(() => {
 })()`;
 
 const READ_TEXT = `((document.body && document.body.innerText) || "").slice(0, 4000)`;
-const FORM_STILL_THERE = `Boolean(document.querySelector('[data-pu-submit]'))`;
+/** O formulário de cadastro continua na tela (o mesmo, marcado, ou um novo, depois de a página recarregar). */
+const FORM_STILL_THERE = `Boolean(document.querySelector('[data-pu-submit]') || Array.from(document.querySelectorAll('input[type="password"]')).some((el) => el.getBoundingClientRect().width > 0))`;
 
 interface Marked {
   found: boolean;
@@ -231,7 +232,8 @@ export async function runSignupTest(target: URL, { deadlineMs, signupUrl }: { de
         break;
       }
       if (marked?.captcha) break;
-      if (i === 0 && !signupUrl) for (const link of await signupLinks(page, origin).catch(() => [])) if (!candidates.includes(link)) candidates.push(link);
+      // a origem de onde a página foi parar (getpublishub.com → www.getpublishub.com), não a da URL colada
+      if (i === 0 && !signupUrl) for (const link of await signupLinks(page, new URL(page.url()).origin).catch(() => [])) if (!candidates.includes(link)) candidates.push(link);
     }
 
     if (marked?.captcha) {
@@ -310,10 +312,12 @@ export async function runSignupTest(target: URL, { deadlineMs, signupUrl }: { de
     const finalUrl = page.url();
     const text = ((await withTimeout(page.evaluate(READ_TEXT), 3000, "read page").catch(() => "")) as string) || "";
     const visibleError = (await withTimeout(page.evaluate(READ_ERROR), 3000, "read error").catch(() => null)) as string | null;
-    const formGone = finalUrl === urlBefore ? !(await page.evaluate(FORM_STILL_THERE).catch(() => true)) : true;
+    // a mesma página de cadastro (mesmo com ?query, de um envio sem JavaScript) não é "seguiu em frente"
+    const samePage = new URL(finalUrl).pathname === new URL(urlBefore).pathname;
+    const formGone = !(await page.evaluate(FORM_STILL_THERE).catch(() => true));
     const jsErrors = crashes({ ...tab.log, jsErrors: tab.log.jsErrors.slice(jsBefore) }).slice(0, 5);
     const afterShot = await screenshot(page);
-    const moved = finalUrl !== urlBefore && !SIGNUP_LINK.test(new URL(finalUrl).pathname);
+    const moved = !samePage && !SIGNUP_LINK.test(new URL(finalUrl).pathname);
     const successText = SUCCESS_TEXT.test(text);
     const extra = { signupUrl: formUrl, finalUrl, visibleError, failedRequests: failedAfter, jsErrors, screenshots: { form: formShot, after: afterShot } };
 
