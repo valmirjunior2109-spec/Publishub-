@@ -557,6 +557,55 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   A tela do produto no hero da home (AgentConsole): o agente "rodando", o
+   progresso do teste e o ponto pulsando. Sem movimento com reduced motion.
+   --------------------------------------------------------------------------- */
+.console-progress {
+  width: 75%;
+  animation: console-progress 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both;
+}
+@keyframes console-progress {
+  from {
+    width: 8%;
+  }
+}
+.console-spin {
+  animation: console-spin 0.9s linear infinite;
+}
+@keyframes console-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.console-pulse {
+  animation: console-pulse 1.6s ease-in-out infinite;
+}
+@keyframes console-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Agent, Cloud e Workbench: a linha que liga os três cartões (vertical no celular, horizontal no desktop) */
+.system-grid > li + li::before {
+  content: "";
+  position: absolute;
+  top: -1rem;
+  left: 2.85rem;
+  width: 2px;
+  height: 1rem;
+  background: var(--line-strong);
+}
+@media (min-width: 1024px) {
+  .system-grid > li + li::before {
+    top: 2.85rem;
+    left: -2rem;
+    width: 2rem;
+    height: 2px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

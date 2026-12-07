@@ -4,13 +4,15 @@ import { HOME_COPY } from "@/content/home";
 import { SITE_NAME } from "@/lib/site";
 
 const t = HOME_COPY.pt.meta;
+const ogTitle = `${SITE_NAME}: Construa com IA. Publique com confiança.`;
 
 export const metadata: Metadata = {
-  title: { absolute: `${t.title} · ${SITE_NAME}` },
+  title: { absolute: `${SITE_NAME}: ${t.title}` },
   description: t.description,
+  keywords: t.keywords,
   alternates: { canonical: "/pt", languages: { "en-US": "/", "pt-BR": "/pt" } },
-  openGraph: { siteName: SITE_NAME, type: "website", locale: "pt_BR", url: "/pt", title: t.title, description: t.description },
-  twitter: { card: "summary_large_image", title: t.title, description: t.description },
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "pt_BR", alternateLocale: ["en_US"], url: "/pt", title: ogTitle, description: t.description },
+  twitter: { card: "summary_large_image", title: ogTitle, description: t.description },
 };
 
 export default function HomePt() {
