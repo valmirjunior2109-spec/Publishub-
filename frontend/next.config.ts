@@ -75,6 +75,7 @@ const nextConfig: NextConfig = {
     "/api/check": ["./node_modules/@sparticuz/chromium/bin/**/*"],
     "/api/check/\\[id\\]/recheck": ["./node_modules/@sparticuz/chromium/bin/**/*"],
     "/api/monitors/run": ["./node_modules/@sparticuz/chromium/bin/**/*"],
+    "/api/signup-test": ["./node_modules/@sparticuz/chromium/bin/**/*"],
   },
   redirects,
   async headers() {
