@@ -23,6 +23,10 @@ export default async function SignupTestPage({ searchParams }: { searchParams: P
         The free check only reads public pages. This test goes one step further: it fills your sign-up form with a new test account, submits it, and tells you whether the
         account was created. Free while in beta.
       </p>
+      <p className="mt-3 text-[15px] text-muted">
+        No app handy? Try it on our demo app, where sign-up is broken on purpose: paste <code>getpublishub.com/demo/broken</code> below (or{" "}
+        <code>getpublishub.com/demo/ok</code> to see a pass).
+      </p>
       <div className="mt-10">
         <SignupTest defaultUrl={url} />
       </div>
