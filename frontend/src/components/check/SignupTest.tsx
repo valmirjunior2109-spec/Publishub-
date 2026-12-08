@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/Input";
 import { PixelIcon, PixelLoader } from "@/components/ui/Pixel";
 import { sendFunnelEvent } from "@/lib/funnel";
 import { cn } from "@/lib/cn";
-import type { SignupResult, SignupVerdict } from "@/lib/check/signup";
+import type { FailingField, SignupResult, SignupVerdict } from "@/lib/check/signup";
 import { CopyButton } from "./CopyButton";
 
 /**
@@ -152,6 +152,26 @@ export function SignupTest({ defaultUrl = "" }: { defaultUrl?: string }) {
   );
 }
 
+const FIELD_SOURCE: Record<FailingField["source"], string> = {
+  app: "Your app marked this field as invalid.",
+  browser: "The browser blocked the form on this field, so it never reached your server.",
+  server: "Your server rejected this field in its response.",
+};
+
+/** O campo em que o cadastro quebrou, logo abaixo do veredito: é a primeira coisa que a pessoa precisa ver. */
+function FailingFieldCallout({ field, fail }: { field: FailingField; fail: boolean }) {
+  return (
+    <div className={cn("rounded-md border-l-4 bg-surface p-4", fail ? "border-critical" : "border-line-strong")}>
+      <p className="text-sm font-semibold uppercase tracking-wide text-muted">Broke at</p>
+      <p className="mt-1 text-lg font-bold">
+        {field.label} <span className="font-normal text-muted">field</span>
+      </p>
+      {field.message && <p className="mt-1 font-mono text-sm break-words">&ldquo;{field.message}&rdquo;</p>}
+      <p className="mt-2 text-sm text-muted">{FIELD_SOURCE[field.source]}</p>
+    </div>
+  );
+}
+
 function SignupReport({ result }: { result: SignupResult }) {
   const v = VERDICT[result.verdict];
   return (
@@ -165,6 +185,8 @@ function SignupReport({ result }: { result: SignupResult }) {
           <p className="mt-1">{result.summary}</p>
         </div>
       </div>
+
+      {result.failingField && <FailingFieldCallout field={result.failingField} fail={result.verdict === "fail"} />}
 
       <ol className="space-y-2">
         {result.steps.map((step, i) => (
@@ -201,8 +223,12 @@ function SignupReport({ result }: { result: SignupResult }) {
           {result.screenshots.after && (
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element -- data URL gerada no servidor */}
-              <img src={result.screenshots.after} alt="The app after submitting the form" className="h-auto w-full rounded-md border border-line" />
-              <figcaption className="mt-1 text-sm text-muted">After submitting</figcaption>
+              <img
+                src={result.screenshots.after}
+                alt={result.failingField ? `The app after submitting the form, with the ${result.failingField.label} field outlined in red` : "The app after submitting the form"}
+                className="h-auto w-full rounded-md border border-line"
+              />
+              <figcaption className="mt-1 text-sm text-muted">After submitting{result.failingField ? ` · ${result.failingField.label} outlined in red` : ""}</figcaption>
             </figure>
           )}
         </div>

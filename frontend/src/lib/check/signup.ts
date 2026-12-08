@@ -1,6 +1,7 @@
 import type { HTTPResponse, Page } from "puppeteer-core";
 import { randomBytes } from "node:crypto";
 import { launchBrowser } from "./browser";
+import { redact } from "./redact";
 import { clip, crashes, open, preparePage, screenshot, shortUrl, withTimeout, type Tab } from "./run";
 
 /**
@@ -22,8 +23,22 @@ export interface SignupStep {
   detail?: string;
 }
 
+/** O campo do formulário em que o cadastro quebrou, quando dá para saber qual foi. */
+export interface FailingField {
+  /** O tipo do campo: email, password, name, username, phone… */
+  kind: string;
+  /** Como o campo aparece na tela (o rótulo, o placeholder ou o nome). */
+  label: string;
+  /** A mensagem sobre o campo, se houver. */
+  message: string | null;
+  /** Quem apontou o campo: o app (na tela), o navegador (validação do HTML) ou o servidor (na resposta). */
+  source: "app" | "browser" | "server";
+}
+
 export interface SignupResult {
   verdict: SignupVerdict;
+  /** O campo em que o cadastro quebrou, se deu para saber. Fica contornado de vermelho no print depois do envio. */
+  failingField: FailingField | null;
   /** Uma frase sobre o resultado. */
   summary: string;
   steps: SignupStep[];
@@ -114,7 +129,109 @@ const READ_ERROR = `(() => {
   return text[0] || null;
 })()`;
 
-const READ_TEXT = `((document.body && document.body.innerText) || "").slice(0, 4000)`;
+/**
+ * Depois do envio: procura o campo em que o cadastro quebrou e o contorna de vermelho para o print.
+ * Na ordem: o campo que o app marcou como inválido (aria-invalid), o que o navegador recusou (validação
+ * do HTML, só no formulário que preenchemos) e o único campo ao lado de uma mensagem de erro.
+ */
+const FIND_FIELD = `(() => {
+  const visible = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
+  const clean = (t) => (t || "").replace(/\\s+/g, " ").trim();
+  const labelOf = (el) => {
+    let text = "";
+    if (el.id) { const l = document.querySelector('label[for="' + CSS.escape(el.id) + '"]'); if (l) text = l.textContent; }
+    if (!clean(text)) { const wrap = el.closest("label"); if (wrap) text = wrap.textContent; }
+    text = clean(text) || el.getAttribute("aria-label") || el.placeholder || el.name || el.type || "field";
+    return clean(text).slice(0, 60);
+  };
+  const kindOf = (el) => { const m = (el.getAttribute("data-pu-field") || "").match(/^([a-z]+)-/); return m ? m[1] : (el.type === "password" ? "password" : el.type === "email" ? "email" : (el.type || el.tagName).toLowerCase()); };
+  const isField = (el) => !["hidden", "submit", "button", "image", "reset"].includes((el.type || "").toLowerCase());
+  const pick = (el, message, source) => {
+    el.style.outline = "3px solid #e5484d";
+    el.style.outlineOffset = "2px";
+    el.scrollIntoView({ block: "center" });
+    const msg = clean(message).slice(0, 200);
+    return { kind: kindOf(el), label: labelOf(el), message: msg || null, source };
+  };
+  const fields = Array.from(document.querySelectorAll("input, select, textarea")).filter(visible).filter(isField);
+  const described = (el) => {
+    const ids = [el.getAttribute("aria-errormessage"), el.getAttribute("aria-describedby")].filter(Boolean).join(" ").split(/\\s+/).filter(Boolean);
+    return ids.map((id) => document.getElementById(id)).filter((n) => n && visible(n)).map((n) => n.textContent).join(" ");
+  };
+  for (const el of fields) if (el.getAttribute("aria-invalid") === "true") return pick(el, described(el), "app");
+  const submit = document.querySelector("[data-pu-submit]");
+  const form = submit && (submit.closest("form") || submit.parentElement);
+  if (form) for (const el of fields) if (form.contains(el) && el.willValidate && el.validity && !el.validity.valid) return pick(el, el.validationMessage, "browser");
+  const errors = Array.from(document.querySelectorAll('[role="alert"], .error, .errors, [class*="error" i], [class*="invalid" i], [class*="text-red" i], [data-error]')).filter(visible).filter((n) => { const t = clean(n.textContent); return t.length > 3 && t.length < 300; });
+  for (const node of errors) {
+    let box = node.parentElement;
+    for (let i = 0; i < 3 && box; i++, box = box.parentElement) {
+      const inside = fields.filter((el) => box.contains(el));
+      if (inside.length === 1) return pick(inside[0], node.textContent, "app");
+      if (inside.length > 1) break;
+    }
+  }
+  return null;
+})()`;
+
+/** Contorna o campo marcado de um tipo e devolve como ele aparece na tela (null se não houver). Vai como texto, como os outros. */
+const OUTLINE_FIELD = `(kind) => {
+  const el = document.querySelector('[data-pu-field^="' + kind + '-"]');
+  if (!el) return null;
+  el.style.outline = "3px solid #e5484d";
+  el.style.outlineOffset = "2px";
+  el.scrollIntoView({ block: "center" });
+  const forLabel = el.id ? document.querySelector('label[for="' + CSS.escape(el.id) + '"]') : null;
+  const text = ((forLabel && forLabel.textContent) || (el.closest("label") && el.closest("label").textContent) || "").replace(/\\s+/g, " ").trim();
+  return (text || el.getAttribute("aria-label") || el.placeholder || el.name || kind).slice(0, 60);
+}`;
+
+/** Os campos que uma mensagem do servidor pode citar, e o tipo de campo marcado que corresponde a cada um. */
+const SERVER_FIELD: [RegExp, string[]][] = [
+  [/e-?mail/i, ["email"]],
+  [/password|passcode|senha/i, ["password", "confirm"]],
+  [/user.?name|handle/i, ["username"]],
+  [/phone|mobile|telefone|celular/i, ["phone"]],
+  [/first.?name/i, ["first", "name"]],
+  [/last.?name|surname|sobrenome/i, ["last", "name"]],
+  [/\bname\b|\bnome\b/i, ["name", "first"]],
+];
+
+/** A mensagem de erro de uma resposta do servidor: o campo message/error/detail do JSON, ou o texto curto. */
+export function serverMessage(body: string): string | null {
+  const text = body.trim();
+  if (!text) return null;
+  try {
+    const data = JSON.parse(text) as unknown;
+    const find = (value: unknown, depth = 0): string | null => {
+      if (typeof value === "string") return value;
+      if (!value || typeof value !== "object" || depth > 3) return null;
+      const obj = value as Record<string, unknown>;
+      for (const key of ["message", "error_description", "msg", "detail", "error", "errors"]) {
+        const found = find(obj[key], depth + 1);
+        if (found) return found;
+      }
+      if (Array.isArray(value)) return find(value[0], depth + 1);
+      // {"errors": {"email": ["is taken"]}}: o nome do campo vem junto
+      for (const [key, inner] of Object.entries(obj)) {
+        const found = find(inner, depth + 1);
+        if (found) return `${key}: ${found}`;
+      }
+      return null;
+    };
+    return find(data);
+  } catch {
+    return text.length < 300 && !text.startsWith("<") ? text : null;
+  }
+}
+
+/** Os tipos de campo que uma mensagem do servidor cita, o mais provável primeiro. */
+export function fieldsInMessage(message: string): string[] {
+  for (const [pattern, kinds] of SERVER_FIELD) if (pattern.test(message)) return kinds;
+  return [];
+}
+
+const READ_TEXT =`((document.body && document.body.innerText) || "").slice(0, 4000)`;
 /** O formulário de cadastro continua na tela (o mesmo, marcado, ou um novo, depois de a página recarregar). */
 const FORM_STILL_THERE = `Boolean(document.querySelector('[data-pu-submit]') || Array.from(document.querySelectorAll('input[type="password"]')).some((el) => el.getBoundingClientRect().width > 0))`;
 
@@ -166,6 +283,23 @@ function valueFor(kind: string, who: ReturnType<typeof testIdentity>): string | 
   }
 }
 
+/**
+ * O campo em que o cadastro quebrou: primeiro o que a página mostra (app ou navegador); senão, o campo que a
+ * resposta do servidor cita, contornado na tela do mesmo jeito.
+ */
+async function findFailingField(page: Page, body: Promise<string> | null): Promise<FailingField | null> {
+  const onPage = (await withTimeout(page.evaluate(FIND_FIELD), 3000, "find field").catch(() => null)) as FailingField | null;
+  if (onPage) return { ...onPage, label: redact(onPage.label), message: onPage.message ? redact(onPage.message) : null };
+  if (!body) return null;
+  const message = serverMessage((await withTimeout(body, 2000, "read response").catch(() => "")) || "");
+  if (!message) return null;
+  for (const kind of fieldsInMessage(message)) {
+    const label = (await withTimeout(page.evaluate(`(${OUTLINE_FIELD})(${JSON.stringify(kind)})`), 3000, "outline field").catch(() => null)) as string | null;
+    if (label) return { kind, label: redact(label), message: clip(redact(message), 200), source: "server" };
+  }
+  return null;
+}
+
 async function markForm(page: Page): Promise<Marked> {
   return (await withTimeout(page.evaluate(MARK_FORM), 5000, "find form")) as Marked;
 }
@@ -194,6 +328,7 @@ export async function runSignupTest(target: URL, { deadlineMs, signupUrl }: { de
   const steps: SignupStep[] = [];
   const result = (verdict: SignupVerdict, summary: string, extra: Partial<SignupResult> = {}): SignupResult => ({
     verdict,
+    failingField: null,
     summary,
     steps,
     signupUrl: null,
@@ -287,12 +422,17 @@ export async function runSignupTest(target: URL, { deadlineMs, signupUrl }: { de
     // 3. enviar e observar
     const jsBefore = tab.log.jsErrors.length;
     const failedAfter: string[] = [];
+    let firstBody: Promise<string> | null = null;
     const onResponse = (response: HTTPResponse) => {
       const request = response.request();
       const status = response.status();
       const type = request.resourceType();
       const isApi = type === "xhr" || type === "fetch" || type === "document";
-      if ((status >= 500 || (status >= 400 && request.method() !== "GET")) && isApi && failedAfter.length < 8) failedAfter.push(`${request.method()} ${status} · ${shortUrl(response.url())}`);
+      if ((status >= 500 || (status >= 400 && request.method() !== "GET")) && isApi && failedAfter.length < 8) {
+        failedAfter.push(`${request.method()} ${status} · ${shortUrl(response.url())}`);
+        // o corpo da primeira resposta que falhou: pode dizer qual campo o servidor recusou
+        if (!firstBody && type !== "document") firstBody = response.text().catch(() => "");
+      }
     };
     page.on("response", onResponse);
     const urlBefore = page.url();
@@ -316,23 +456,37 @@ export async function runSignupTest(target: URL, { deadlineMs, signupUrl }: { de
     const samePage = new URL(finalUrl).pathname === new URL(urlBefore).pathname;
     const formGone = !(await page.evaluate(FORM_STILL_THERE).catch(() => true));
     const jsErrors = crashes({ ...tab.log, jsErrors: tab.log.jsErrors.slice(jsBefore) }).slice(0, 5);
-    const afterShot = await screenshot(page);
     const moved = !samePage && !SIGNUP_LINK.test(new URL(finalUrl).pathname);
     const successText = SUCCESS_TEXT.test(text);
-    const extra = { signupUrl: formUrl, finalUrl, visibleError, failedRequests: failedAfter, jsErrors, screenshots: { form: formShot, after: afterShot } };
+    const failed = failedAfter.length > 0 || jsErrors.length > 0 || Boolean(visibleError && !successText && !moved);
+    // o campo que quebrou: só quando o cadastro não seguiu em frente (o print depois do envio mostra ele contornado)
+    const failingField = failed || (!moved && !successText && !formGone) ? await findFailingField(page, firstBody) : null;
+    const afterShot = await screenshot(page);
+    const extra = { signupUrl: formUrl, finalUrl, visibleError, failedRequests: failedAfter, jsErrors, failingField, screenshots: { form: formShot, after: afterShot } };
+    const said = failingField?.message ? `: "${failingField.message}"` : "";
+    const at = failingField ? ` It broke at the ${failingField.label} field${said}${/[.!?]"$/.test(said) ? "" : "."}` : "";
 
-    if (failedAfter.length || jsErrors.length || (visibleError && !successText && !moved)) {
-      steps.push({ label: "Account created", ok: false, detail: visibleError ?? failedAfter[0] ?? jsErrors[0] });
+    if (failed) {
+      const fieldDetail = failingField ? `${failingField.label}${failingField.message ? `: ${failingField.message}` : ""}` : null;
+      steps.push({ label: "Account created", ok: false, detail: fieldDetail ?? visibleError ?? failedAfter[0] ?? jsErrors[0] });
       const why = failedAfter.length ? `a request failed (${failedAfter[0]})` : jsErrors.length ? `the page crashed (${jsErrors[0]})` : `the app showed an error: "${visibleError}"`;
-      return result("fail", `Sign-up is broken: after submitting, ${why}.`, extra);
+      return result("fail", `Sign-up is broken: after submitting, ${why}.${at}`, extra);
     }
     if (moved || successText || formGone) {
       const detail = moved ? `Went to ${shortUrl(finalUrl)}` : successText ? "Confirmation shown on screen" : "Form was replaced";
       steps.push({ label: "Account created", ok: true, detail });
       return result("pass", `Sign-up works: a new account was submitted and the app moved on (${detail.toLowerCase()}).`, extra);
     }
-    steps.push({ label: "Account created", ok: false, detail: "No error, but nothing changed on screen" });
-    return result("unclear", "We submitted the form, but couldn't tell whether the account was created: no error, no redirect, no confirmation. Look at the screenshot after submitting.", extra);
+    if (failingField?.source === "browser") {
+      steps.push({ label: "Account created", ok: false, detail: `The browser stopped the form at ${failingField.label}` });
+      return result(
+        "unclear",
+        `The form never reached your server: the browser rejected the ${failingField.label} field${failingField.message ? ` ("${failingField.message}")` : ""}. Check that field's rules (pattern, min length, required): a real user may hit the same wall.`,
+        extra,
+      );
+    }
+    steps.push({ label: "Account created", ok: false, detail: failingField ? `Nothing changed, ${failingField.label} is marked invalid` : "No error, but nothing changed on screen" });
+    return result("unclear", `We submitted the form, but couldn't tell whether the account was created: no error, no redirect, no confirmation.${at} Look at the screenshot after submitting.`, extra);
   } finally {
     await browser.close().catch(() => undefined);
   }
