@@ -11,16 +11,20 @@ export function DemoSignupForm({ variant }: { variant: string }) {
   const ids = { name: useId(), email: useId(), password: useId(), terms: useId() };
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setError(null);
+    setEmailError(null);
     const data = Object.fromEntries(new FormData(event.currentTarget));
     const response = await fetch(`/api/demo/signup?v=${variant}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) }).catch(() => null);
     if (response?.ok) return router.push(`/demo/${variant}/welcome`);
-    setError("Something went wrong. Please try again.");
+    const body = (await response?.json().catch(() => null)) as { error?: { code?: string; message?: string } } | null;
+    if (body?.error?.code === "EMAIL_INVALID") setEmailError(body.error.message ?? "Email address is invalid.");
+    else setError("Something went wrong. Please try again.");
     setBusy(false);
   }
 
@@ -32,7 +36,21 @@ export function DemoSignupForm({ variant }: { variant: string }) {
       </div>
       <div>
         <label htmlFor={ids.email} className="font-semibold">Email</label>
-        <Input id={ids.email} name="email" type="email" required autoComplete="email" className="mt-1" />
+        <Input
+          id={ids.email}
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          aria-invalid={emailError ? true : undefined}
+          aria-describedby={emailError ? `${ids.email}-error` : undefined}
+          className="mt-1"
+        />
+        {emailError && (
+          <p id={`${ids.email}-error`} className="mt-1 text-sm font-semibold text-critical">
+            {emailError}
+          </p>
+        )}
       </div>
       <div>
         <label htmlFor={ids.password} className="font-semibold">Password</label>
