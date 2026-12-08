@@ -270,13 +270,11 @@ The logo is the 8-bit pixel-art "P" with a `</>` screen, in black `#020002`, whi
 
 ## Legacy code and data
 
-Publishub has pivoted twice. Earlier products are kept for history and are **not** part of the current product:
+Publishub has pivoted twice. Earlier products are **not** part of the current product. The code of the short-form video retention site (`frontend/legacy/`), the site from before 13 Sep 2026 (`frontend-legacy/`) and the video product's social campaign (`social-assets/publishub/`) were removed in December 2026; they remain in git history, and the video product's old URLs still redirect to `/` (`frontend/next.config.ts`). What is left:
 
 | Where | What |
 |---|---|
-| `frontend/legacy/` | The earlier short-form video retention analysis site. Outside the build, lint and typecheck. Its old URLs redirect to `/` (`frontend/next.config.ts`). |
 | `backend/` | The FastAPI API of the video product (Gemini, the old Stripe plans, emails). Not called by the current site. Left unchanged until it is decommissioned. |
-| `frontend-legacy/` | The site from before 13 Sep 2026. |
 
 **Discontinued: the accessibility scanner for Shopify stores.** Its code (scanner engine, report pages, scan APIs, worker and CLI, and the `axe-core` dependency) has been removed. `puppeteer-core` and `@sparticuz/chromium` were removed with it and later re-added for the free app check. What remains, on purpose:
 

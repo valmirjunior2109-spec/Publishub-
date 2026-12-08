@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 /*
  * O site é a Publishub de verificação de aplicações feitas com IA. Os endereços dos produtos
  * anteriores levam para a home, para links salvos e o Google não caírem num 404:
- * - a análise de vídeo (em 11 idiomas; o código antigo está em legacy/, fora do build);
+ * - a análise de vídeo (em 11 idiomas; o código antigo foi removido e fica só no histórico do git);
  * - as landings do scanner de acessibilidade para lojas Shopify, descontinuado.
  * Os relatórios do scanner (/scan/...) e a página de sucesso da reserva dele (/reserve/success)
  * NÃO redirecionam: não existe substituto, então respondem 404.
