@@ -85,6 +85,7 @@ function context(row: NurtureRow, locale: Locale, kind: SendKind, spots: { left:
   return {
     name: row.name,
     checkUrl: tracked(pt ? "/pt/check" : "/check", kind),
+    signupUrl: tracked("/check/signup", kind),
     freeCheckUrl: tracked(`${pt ? "/pt/founding" : "/founding"}#${FREE_CHECK_ANCHOR}`, kind),
     referralUrl: row.ref_code ? shareUrl("copy", row.ref_code, pt) : null,
     flow: row.priority_flow,

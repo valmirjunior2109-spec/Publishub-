@@ -17,6 +17,8 @@ export interface Mail {
 export interface MailContext {
   name: string | null;
   checkUrl: string;
+  /** o teste de cadastro (/check/signup): só em inglês por enquanto */
+  signupUrl: string;
   freeCheckUrl: string;
   referralUrl: string | null;
   /** o fluxo que a pessoa quer ver testado primeiro (o campo priority_flow da inscrição) */
@@ -64,7 +66,8 @@ export const NURTURE_MAIL = {
         "Three things you can do today:",
         [
           `Run the free check on your public pages. No sign-up, about a minute: ${c.checkUrl}`,
-          `If your app has a sign-up, login or checkout that makes you money: I test those flows by hand, and the first check is free: ${c.freeCheckUrl}`,
+          `Test your sign-up: it fills in your form like a real user and tells you the exact field it broke at: ${c.signupUrl}`,
+          `If your login or checkout makes you money: I test those flows by hand, and the first check is free: ${c.freeCheckUrl}`,
           ...(c.referralUrl ? [`Share your link. Each friend who joins moves you up 10 spots: ${c.referralUrl}`] : []),
         ],
         "And one favor: reply and tell me what you're building. I read every reply.",
@@ -79,6 +82,7 @@ export const NURTURE_MAIL = {
         `Paste your app's URL here: ${c.checkUrl}`,
         "It opens your public pages on desktop and on a phone-sized screen and lists JavaScript crashes, failed requests, broken pages and links, and layouts that overflow on mobile. Each problem comes with the evidence, in a format you can paste straight into Claude Code, Cursor or Codex.",
         "It's read-only: it never logs in and never submits a form.",
+        `Got a sign-up form? There's a second test for that one: it signs up like a real user and tells you the exact field it broke at. ${c.signupUrl}`,
         "The best moment to run it is right after your agent says “Done.”",
         "Valmir",
       ],
@@ -90,9 +94,10 @@ export const NURTURE_MAIL = {
         blocks: [
           hi(c.name, "en"),
           flow
-            ? `When you joined, you said ${flow} is the flow you'd want checked first. That's exactly the part the free check can't reach: it sits behind a form or a login.`
-            : "The free check covers your public pages. The flows that make you money (sign-up, login, checkout) sit behind a form or a login, where it can't reach.",
-          "Automated tests for those flows are still in development. Until they ship, I run them myself. That's the Founding Customers plan:",
+            ? `When you joined, you said ${flow} is the flow you'd want checked first.`
+            : "The flows that make you money (sign-up, login, checkout) sit behind a form or a login, where the free page check can't reach.",
+          `Sign-up is automated now: the sign-up test fills in your form like a real user and tells you the exact field it broke at. ${c.signupUrl}`,
+          "Login and checkout are still in development. Until they ship, I test them myself. That's the Founding Customers plan:",
           [
             `Your first check is free. Send me the URL and the flows; within 48 hours you get a report with screenshots of every step.`,
             "After that, an optional monthly plan: a weekly check by hand. Cancel anytime.",
@@ -127,7 +132,7 @@ export const NURTURE_MAIL = {
         hi(c.name, "en"),
         "Last email about this, I promise.",
         spotsLine(c, "en"),
-        `If a broken sign-up or checkout would cost you money this month, the free first check is the cheapest insurance I know: I test the flows by hand and send you the report with screenshots in 48 hours. ${c.freeCheckUrl}`,
+        `If a broken login or checkout would cost you money this month, the free first check is the cheapest insurance I know: I test those flows by hand and send you the report with screenshots in 48 hours. ${c.freeCheckUrl}`,
         "If now isn't the time, that's fine. You'll stay on the list and hear from me when the automated version launches.",
         "Valmir",
       ],
@@ -156,7 +161,8 @@ export const NURTURE_MAIL = {
         "Três coisas que você já pode fazer hoje:",
         [
           `Rodar o teste grátis nas suas páginas públicas. Sem cadastro, cerca de um minuto: ${c.checkUrl}`,
-          `Se o seu app tem cadastro, login ou checkout que dão dinheiro: eu testo esses fluxos à mão, e a primeira verificação é grátis: ${c.freeCheckUrl}`,
+          `Testar o seu cadastro: ele preenche o formulário como um usuário de verdade e diz em qual campo quebrou: ${c.signupUrl}`,
+          `Se o seu login ou checkout dão dinheiro: eu testo esses fluxos à mão, e a primeira verificação é grátis: ${c.freeCheckUrl}`,
           ...(c.referralUrl ? [`Compartilhar o seu link. Cada amigo que entra te sobe 10 posições: ${c.referralUrl}`] : []),
         ],
         "E um favor: responda contando o que você está construindo. Eu leio todas as respostas.",
@@ -171,6 +177,7 @@ export const NURTURE_MAIL = {
         `Cole a URL do seu app aqui: ${c.checkUrl}`,
         "Ele abre as suas páginas públicas no computador e numa tela de celular e lista erros de JavaScript, requisições que falham, páginas e links quebrados e layouts que estouram no celular. Cada problema vem com a evidência, num formato que você cola direto no Claude Code, no Cursor ou no Codex.",
         "É só leitura: nunca faz login e nunca envia formulário.",
+        `Tem formulário de cadastro? Para ele existe um segundo teste: ele se cadastra como um usuário de verdade e diz em qual campo quebrou. ${c.signupUrl}`,
         "A melhor hora de rodar é logo depois que o seu agente diz “Pronto”.",
         "Valmir",
       ],
@@ -182,9 +189,10 @@ export const NURTURE_MAIL = {
         blocks: [
           hi(c.name, "pt"),
           flow
-            ? `Quando você entrou, disse que ${flow} é o fluxo que gostaria de ver testado primeiro. É justamente a parte que o teste grátis não alcança: fica atrás de um formulário ou de um login.`
-            : "O teste grátis cobre as páginas públicas. Os fluxos que dão dinheiro (cadastro, login, checkout) ficam atrás de um formulário ou de um login, onde ele não chega.",
-          "O teste automático desses fluxos ainda está em desenvolvimento. Até ele sair, eu mesmo testo. É o plano Founding Customers:",
+            ? `Quando você entrou, disse que ${flow} é o fluxo que gostaria de ver testado primeiro.`
+            : "Os fluxos que dão dinheiro (cadastro, login, checkout) ficam atrás de um formulário ou de um login, onde o teste grátis das páginas não chega.",
+          `O cadastro já é automático: o teste de cadastro preenche o formulário como um usuário de verdade e diz em qual campo quebrou. ${c.signupUrl}`,
+          "Login e checkout ainda estão em desenvolvimento. Até saírem, eu mesmo testo. É o plano Founding Customers:",
           [
             "A primeira verificação é grátis. Você me manda a URL e os fluxos; em até 48 horas recebe um relatório com prints de cada passo.",
             "Depois, uma assinatura mensal opcional: uma verificação por semana, à mão. Cancele quando quiser.",
@@ -219,7 +227,7 @@ export const NURTURE_MAIL = {
         hi(c.name, "pt"),
         "Último e-mail sobre isso, prometo.",
         spotsLine(c, "pt"),
-        `Se um cadastro ou um checkout quebrado te custaria dinheiro este mês, a primeira verificação grátis é o seguro mais barato que eu conheço: eu testo os fluxos à mão e te mando o relatório com prints em 48 horas. ${c.freeCheckUrl}`,
+        `Se um login ou um checkout quebrado te custaria dinheiro este mês, a primeira verificação grátis é o seguro mais barato que eu conheço: eu testo esses fluxos à mão e te mando o relatório com prints em 48 horas. ${c.freeCheckUrl}`,
         "Se agora não é a hora, tudo bem. Você continua na lista e recebe notícias quando a versão automática lançar.",
         "Valmir",
       ],
