@@ -446,6 +446,113 @@ with check (auth.uid() = user_id);`,
     source: "guide_tools_compared",
     updated: "2026-12-06",
   },
+  {
+    slug: "supabase-signup-works-locally-fails-in-production",
+    title: "Supabase sign-up works locally but fails in production: how to fix it",
+    description:
+      "New users can sign up on localhost, but in production the confirmation link opens localhost, the email never arrives, or the user lands logged out. The causes and the exact settings to change.",
+    answer:
+      "Supabase sends the confirmation link to your project's Site URL unless the code passes an allowed redirect, and a new project's Site URL is http://localhost:3000. So in production the link opens localhost, or it falls back to the wrong address. Set the Site URL to your real domain, add your production and preview URLs to Redirect URLs, pass emailRedirectTo when calling signUp, and use your own SMTP provider so confirmation emails actually reach new users.",
+    sections: [
+      {
+        heading: "Find your symptom",
+        steps: [
+          { title: "The confirmation link opens localhost:3000", text: "The Site URL in Supabase is still the default. Every auth email falls back to it when no allowed redirect is given." },
+          { title: "The link opens your production site, but the user isn't logged in", text: "The redirect worked, but the page it lands on doesn't finish the login. With the PKCE flow (the default in @supabase/ssr), the link carries a ?code= that a route has to exchange for a session." },
+          { title: "The confirmation email never arrives", text: "Supabase's built-in email service is meant for development: it has a very low hourly limit, and on recent projects it only sends to members of your Supabase team. Real users get nothing." },
+          { title: "Sign-up shows \"Email rate limit exceeded\"", text: "Same cause: the built-in email limit. It shows up as soon as a few people sign up in the same hour." },
+          { title: "Login says \"Email not confirmed\"", text: "Email confirmation is on and the user never clicked the link, usually because of one of the problems above." },
+        ],
+      },
+      {
+        heading: "Fix the redirect",
+        steps: [
+          {
+            title: "Set the Site URL to your real domain",
+            text: "In the Supabase dashboard, open Authentication → URL Configuration and change Site URL from http://localhost:3000 to your production address, for example https://yourapp.com.",
+          },
+          {
+            title: "Allow every address the link can return to",
+            text: "In the same screen, add to Redirect URLs your production callback, your local one and, if you use Vercel or Netlify previews, a wildcard for them. Supabase ignores a redirect that isn't on this list and sends the user to the Site URL instead.",
+            code: `https://yourapp.com/**
+http://localhost:3000/**
+https://*-yourteam.vercel.app/**`,
+          },
+          {
+            title: "Pass the redirect in the code",
+            text: "Tell signUp where the link should go, built from the current address so the same code works locally, in previews and in production. AI-generated code often leaves this out.",
+            code: `const { error } = await supabase.auth.signUp({
+  email,
+  password,
+  options: { emailRedirectTo: \`\${window.location.origin}/auth/callback\` },
+});
+if (error) showError(error.message);`,
+          },
+        ],
+      },
+      {
+        heading: "Finish the login on the callback page",
+        paragraphs: [
+          "With the PKCE flow, the confirmation link arrives at your callback URL with a code. Exchange it for a session there, then send the user on. Without this step the email is confirmed but the user lands logged out. In a Next.js app with @supabase/ssr, a route handler like this does it (createClient is your project's server-side Supabase helper):",
+        ],
+        steps: [
+          {
+            title: "app/auth/callback/route.ts",
+            text: "If you use the implicit flow (older supabase-js setups, many single-page apps), the session arrives in the URL hash instead, and supabase-js picks it up on its own when the page loads.",
+            code: `import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+
+export async function GET(request: Request) {
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  if (code) {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error) return NextResponse.redirect(new URL("/dashboard", url.origin));
+  }
+  return NextResponse.redirect(new URL("/login?error=confirm", url.origin));
+}`,
+          },
+        ],
+      },
+      {
+        heading: "Make sure the email arrives",
+        steps: [
+          {
+            title: "Use your own SMTP provider",
+            text: "In Authentication → Emails → SMTP Settings, connect a provider such as Resend, Postmark, Amazon SES or SendGrid, sending from your own domain. This removes the built-in limits and keeps confirmation emails out of spam.",
+          },
+          {
+            title: "Or turn confirmation off while you test",
+            text: "For a private beta you can disable \"Confirm email\" in the Email provider settings, so users are logged in right after signing up. Turn it back on before a public launch.",
+          },
+        ],
+      },
+      {
+        heading: "Confirm the fix in production",
+        paragraphs: [
+          "Sign up on the deployed site with an email address you have never used there, open the confirmation email on a different device, click the link and check that you land logged in on the right page. Then log out and log back in. Testing on localhost doesn't prove anything here, because every one of these problems only exists in production.",
+          "To repeat this after every deploy without burning a new email each time, Publishub's free sign-up test (getpublishub.com/check/signup) signs up on your live site like a real user and tells you the exact field or request where it broke.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Why does it work on localhost?",
+        a: "Because the defaults point to localhost. The Site URL of a new Supabase project is http://localhost:3000, so on your machine the confirmation link happens to open the right place, and the built-in email service sends to your own address because you're on the project team.",
+      },
+      {
+        q: "Do I have to change the Supabase settings for every preview deploy?",
+        a: "No. Add one wildcard to Redirect URLs that matches your preview addresses, such as https://*-yourteam.vercel.app/**, and build emailRedirectTo from window.location.origin so each preview sends users back to itself.",
+      },
+      {
+        q: "Does this apply to apps built with Lovable or Bolt?",
+        a: "Yes. They use the same Supabase Auth, so the Site URL, Redirect URLs and SMTP settings are the same. The fix is in the Supabase dashboard; in the code, check that the sign-up call passes emailRedirectTo.",
+      },
+    ],
+    source: "guide_supabase_signup_prod",
+    updated: "2026-12-08",
+  },
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {
