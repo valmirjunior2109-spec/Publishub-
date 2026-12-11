@@ -4,6 +4,7 @@ import { sendWelcome } from "@/lib/server/nurture";
 import { addWaitlistContext, contextToken } from "@/lib/server/waitlist-context";
 import { joinWaitlist } from "@/lib/server/waitlist-join";
 import { clientIp, EMAIL_RE, errorJson, hashIp, json } from "@/lib/server/request";
+import { WAITLIST_OPEN } from "@/lib/waitlist";
 import { cleanAppUrl, cleanBuilding, cleanConversionPath, cleanFirstTouch, cleanFlow, cleanForm, cleanRef, cleanText, cleanTool, cleanUtm, crossSite, readJson, referrerHost } from "@/lib/server/waitlist";
 
 export const runtime = "nodejs";
@@ -22,6 +23,8 @@ const MIN_FILL_MS = 800;
  */
 export async function POST(request: Request) {
   if (crossSite(request)) return errorJson("Not allowed.", 403, "FORBIDDEN");
+  // fechada desde dezembro de 2026 (lib/waitlist.ts): nada novo entra na lista
+  if (!WAITLIST_OPEN) return errorJson("The waitlist is closed. See the Founding Customers plan instead.", 410, "WAITLIST_CLOSED");
   const body = await readJson(request, 8192);
   if (!body) return errorJson("Send a JSON body with your email.", 400, "BAD_REQUEST");
 

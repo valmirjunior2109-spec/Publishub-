@@ -6,13 +6,13 @@ export const metadata: Metadata = { title: "Privacy policy", alternates: { canon
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="November 28, 2026">
+    <LegalPage title="Privacy policy" updated="December 11, 2026">
       <p>This policy explains what {SITE_NAME} collects when you use getpublishub.com and how we use it.</p>
       <h2>What we collect</h2>
       <ul>
         <li>A one-way hash of your IP address, used only to limit sign-ups and free checks and to prevent abuse. We don&apos;t store your IP address itself.</li>
         <li>
-          If you join the early-access waitlist: your email address, the optional name, AI coding tool, app URL, the flow you&apos;d like checked first and the one-sentence description of what you&apos;re
+          If you joined the early-access waitlist (closed in December 2026, so we no longer collect this): your email address, the optional name, AI coding tool, app URL, the flow you&apos;d like checked first and the one-sentence description of what you&apos;re
           building that you give us, the campaign link you arrived from (UTM parameters), the domain of the site that referred you, the page where you joined and, if you joined through a friend&apos;s
           referral link, that you were referred by them.
         </li>
@@ -34,14 +34,12 @@ export default function PrivacyPage() {
         </li>
         <li>If you ask for a free check: your email, your app&apos;s URL, the flows you want checked, whether your app has paying users, and any note you add.</li>
         <li>If you subscribe to the Founding Customers plan: your card is collected and stored by Stripe. We receive your email and the subscription and payment status, never your full card number.</li>
-        <li>Usage analytics (pages viewed and key actions such as joining the waitlist) through PostHog, without collecting the content of form fields.</li>
+        <li>Usage analytics (pages viewed and key actions such as starting a check or a checkout) through PostHog, without collecting the content of form fields.</li>
       </ul>
       <h2>How we use it</h2>
       <ul>
-        <li>To send waitlist members early-access invitations and product updates. Every message lets you unsubscribe.</li>
         <li>To run the manual checks you ask for, send you their reports, and manage your Founding Customers plan.</li>
         <li>To run free app checks and show their reports.</li>
-        <li>To place you on the waitlist and credit referrals to the person who referred you.</li>
         <li>To prevent abuse and improve the product.</li>
       </ul>
       <p>We don&apos;t sell your personal information.</p>

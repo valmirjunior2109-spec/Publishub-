@@ -7,6 +7,7 @@ import { clientIp, EMAIL_RE, errorJson, hashIp, json } from "@/lib/server/reques
 import { cleanConversionPath, cleanFirstTouch, cleanRef, cleanUtm, crossSite, readJson, referrerHost } from "@/lib/server/waitlist";
 import { addWaitlistContext, contextToken } from "@/lib/server/waitlist-context";
 import { joinWaitlist, type JoinResult } from "@/lib/server/waitlist-join";
+import { WAITLIST_OPEN } from "@/lib/waitlist";
 import { linkCheck, sendWelcome } from "@/lib/server/nurture";
 
 export const runtime = "nodejs";
@@ -24,7 +25,8 @@ export async function POST(request: Request) {
   const body = await readJson(request, 8192);
   if (!body) return errorJson("Send a JSON body with your app's URL.", 400, "BAD_REQUEST");
 
-  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  // a lista de espera fechou (lib/waitlist.ts): o e-mail que um formulário antigo ainda mande é ignorado
+  const email = WAITLIST_OPEN && typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   if (email && (email.length > 254 || !EMAIL_RE.test(email))) return errorJson("Enter a valid email address, like you@company.com.", 400, "INVALID_EMAIL");
 
   try {

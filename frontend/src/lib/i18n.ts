@@ -46,7 +46,7 @@ export function counterpart(pathname: string): string {
  * Sem tradução para o código, mostra a mensagem original.
  */
 const API_ERRORS_PT: Record<string, string> = {
-  SOLD_OUT: "As vagas de Founding Customer acabaram. Entre na waitlist para ser avisado quando abrirem mais.",
+  SOLD_OUT: "As vagas de Founding Customer acabaram. Escreva para o e-mail de suporte para saber quando abrirem mais.",
   INVALID_EMAIL: "Digite um e-mail válido, como voce@empresa.com.",
   TOO_FAST: "Foi rápido demais. Espere um segundo e tente de novo.",
   REJECTED: "Não conseguimos enviar. Tente de novo.",

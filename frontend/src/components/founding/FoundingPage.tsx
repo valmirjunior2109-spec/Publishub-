@@ -1,11 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-import { VerificationRequest } from "@/components/check/VerificationRequest";
+import { ArrowRight, Check, Mail } from "lucide-react";
 import { FaqList } from "@/components/FaqList";
 import { SampleReport } from "@/components/founding/SampleReport";
 import { Reveal } from "@/components/Reveal";
-import { buttonClasses } from "@/components/ui/Button";
 import { PixelIcon } from "@/components/ui/Pixel";
 import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutButton";
 import { FoundingPriceAmount, FoundingPriceText } from "@/components/waitlist/FoundingPrice";
@@ -17,9 +15,9 @@ import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { Swoosh } from "@/components/ui/Swoosh";
 
 /**
- * A página do Founding Customers nos dois idiomas, no funil de dezembro de 2026: primeiro a verificação grátis
- * (o formulário de pedido, /api/verification-request), depois um relatório de exemplo, e só então o plano pago
- * (Stripe Checkout em modo assinatura). O preço vem do Stripe e as vagas do banco: a página continua estática.
+ * A página do Founding Customers nos dois idiomas. Desde dezembro de 2026 o único pedido é a assinatura paga
+ * (Stripe Checkout em modo assinatura): sem verificação grátis nem lista de espera, porque a validação é por cliente
+ * pagante. O preço vem do Stripe e as vagas do banco: a página continua estática.
  */
 export function FoundingPage({ locale }: { locale: Locale }) {
   const t = FOUNDING_COPY[locale];
@@ -28,7 +26,7 @@ export function FoundingPage({ locale }: { locale: Locale }) {
     <div lang={HTML_LANG[locale]}>
       <WaitlistTracker />
 
-      {/* ---------- 1. hero: o pedido principal é a verificação grátis ---------- */}
+      {/* ---------- 1. hero: o pedido principal é a assinatura ---------- */}
       <section aria-labelledby="founding-heading" className="zone-blast relative overflow-hidden">
         <Swoosh edge="top" />
         <Swoosh edge="bottom" />
@@ -39,12 +37,14 @@ export function FoundingPage({ locale }: { locale: Locale }) {
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-muted sm:text-xl">{t.hero.sub}</p>
           <div className="mx-auto mt-8 max-w-md">
-            <Link href={`#${FREE_CHECK_ANCHOR}`} data-cta="founding_hero_free_check" className={buttonClasses("primary", "lg", "h-auto w-full !whitespace-normal py-3")}>
-              {t.hero.primary}
-              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-            </Link>
+            <FoundingCheckoutButton label={t.hero.primary} locale={locale} />
           </div>
-          <p className="mt-3 font-semibold text-success">{t.hero.zero}</p>
+          <p className="mx-auto mt-3 max-w-md text-[15px] text-muted">
+            <strong className="text-ink">
+              <FoundingPriceText locale={locale} />
+            </strong>
+            {t.hero.terms}
+          </p>
           <p className="mt-6 text-[15px] text-muted">
             {t.hero.subscribeLead}{" "}
             <Link href={`#${PRICING_ANCHOR}`} data-cta="founding_hero_plan">
@@ -68,15 +68,15 @@ export function FoundingPage({ locale }: { locale: Locale }) {
         </Reveal>
       </section>
 
-      {/* ---------- 3. a verificação grátis: como funciona e o formulário ---------- */}
-      <section id={FREE_CHECK_ANCHOR} aria-labelledby="free-heading" className="scroll-mt-20 border-y border-line bg-surface">
+      {/* ---------- 3. como funciona depois de assinar, e um e-mail para quem tem dúvida ---------- */}
+      <section id={FREE_CHECK_ANCHOR} aria-labelledby="how-heading" className="scroll-mt-20 border-y border-line bg-surface">
         <div className="container-page grid gap-10 py-16 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div>
-            <h2 id="free-heading" className="text-3xl font-bold sm:text-[2.5rem] sm:leading-[1.1]">
-              {t.free.title}
+            <h2 id="how-heading" className="text-3xl font-bold sm:text-[2.5rem] sm:leading-[1.1]">
+              {t.how.title}
             </h2>
             <ol className="mt-8 grid gap-4">
-              {t.free.steps.map((step, index) => (
+              {t.how.steps.map((step, index) => (
                 <li key={step} className="flex gap-4">
                   <span className="font-pixel text-lg text-accent">0{index + 1}</span>
                   <span className="text-lg">{step}</span>
@@ -84,7 +84,14 @@ export function FoundingPage({ locale }: { locale: Locale }) {
               ))}
             </ol>
           </div>
-          <VerificationRequest variant="founding" locale={locale} />
+          <div className="self-start rounded-md border border-line-strong bg-card p-6 sm:p-8">
+            <h3 className="text-xl font-bold">{t.how.questionsTitle}</h3>
+            <p className="mt-2 text-muted">{t.how.questionsText}</p>
+            <a href={`mailto:${t.how.email}`} data-cta="founding_questions_email" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold">
+              <Mail aria-hidden="true" className="h-4 w-4" />
+              {t.how.email}
+            </a>
+          </div>
         </div>
       </section>
 
@@ -176,14 +183,14 @@ export function FoundingPage({ locale }: { locale: Locale }) {
           <ol className="mt-5 grid gap-3 text-[15px]">
             <li className="flex gap-3">
               <span className="font-pixel text-base text-accent">01</span>
-              <span>{t.terms.step1}</span>
-            </li>
-            <li className="flex gap-3">
-              <span className="font-pixel text-base text-accent">02</span>
               <span>
                 <strong>{t.terms.step2a}</strong> <FoundingPriceText locale={locale} />
                 {t.terms.step2b}
               </span>
+            </li>
+            <li className="flex gap-3">
+              <span className="font-pixel text-base text-accent">02</span>
+              <span>{t.terms.step1}</span>
             </li>
             <li className="flex gap-3">
               <span className="font-pixel text-base text-accent">03</span>
@@ -212,12 +219,14 @@ export function FoundingPage({ locale }: { locale: Locale }) {
           {t.final.title}
         </h2>
         <div className="mx-auto mt-7 max-w-md">
-          <Link href={`#${FREE_CHECK_ANCHOR}`} data-cta="founding_final_free_check" className={buttonClasses("primary", "lg", "h-auto w-full !whitespace-normal py-3")}>
-            {t.final.primary}
-            <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-          </Link>
+          <FoundingCheckoutButton label={t.final.primary} locale={locale} />
         </div>
-        <p className="mt-3 font-semibold text-success">{t.hero.zero}</p>
+        <p className="mx-auto mt-3 max-w-md text-[15px] text-muted">
+          <strong className="text-ink">
+            <FoundingPriceText locale={locale} />
+          </strong>
+          {t.hero.terms}
+        </p>
         <Link href={localePath(locale, "/check")} data-cta="founding_check" className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold">
           {t.final.check}
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
