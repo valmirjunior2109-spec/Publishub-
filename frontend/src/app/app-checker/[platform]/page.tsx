@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FOUNDING_PATH, FREE_CHECK_ANCHOR } from "@/lib/founding";
+import { FOUNDING_PATH } from "@/lib/founding";
 import { notFound } from "next/navigation";
 import { AlertTriangle, EyeOff, MousePointerClick, ShieldCheck, Trash2 } from "lucide-react";
 import { CheckForm } from "@/components/check/CheckForm";
@@ -133,14 +133,11 @@ export default async function PlatformCheckerPage({ params }: { params: Promise<
             A free check sees your app once. Your next prompt can break it again.
           </h2>
           <p className="mt-3 max-w-2xl text-muted">
-            {SITE_NAME} is building the full version: your sign-up, login and checkout journeys, checked in a real browser after every change, compared with the last version that worked.
+            {SITE_NAME} is building the full version: your sign-up, login and checkout journeys, checked in a real browser after every change, compared with the last version that worked. Until it launches, Founding Customers get those flows checked by hand every week (paid plan).
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/#early-access" data-cta={`platform_${platform.slug}_join`} className={buttonClasses("primary", "lg")}>
-              Join the waitlist
-            </Link>
-            <Link href={`${FOUNDING_PATH}#${FREE_CHECK_ANCHOR}`} data-cta={`platform_${platform.slug}_founding`} className={buttonClasses("secondary", "lg")}>
-              Get a free manual check
+            <Link href={FOUNDING_PATH} data-cta={`platform_${platform.slug}_founding`} className={buttonClasses("primary", "lg")}>
+              Get your flows checked every week
             </Link>
           </div>
         </div>

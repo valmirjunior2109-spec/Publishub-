@@ -7,7 +7,7 @@ import { FaqList, type FaqItem } from "@/components/FaqList";
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { buttonClasses } from "@/components/ui/Button";
 import { CHECK_LIMIT_PER_HOUR } from "@/lib/check/types";
-import { FOUNDING_PATH, FREE_CHECK_ANCHOR } from "@/lib/founding";
+import { FOUNDING_PATH } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { PLATFORMS } from "@/lib/platforms";
 import { SITE_NAME } from "@/lib/site";
@@ -54,9 +54,8 @@ const en = {
     { title: "Delete it anytime", text: "From the browser you used, delete the report and its screenshots with one click." },
   ],
   fullTitle: "Need sign-up, login or checkout tested too?",
-  fullText: `The free check covers your public pages. Automated tests of flows behind a login are in development. Until they launch, Founding Customers get those flows tested by hand by the founder of ${SITE_NAME}, starting with a free first check.`,
-  join: "Join the launch list",
-  founding: "Get a free manual check",
+  fullText: `The free check covers your public pages. Automated tests of flows behind a login are in development. Until they launch, Founding Customers get those flows tested by hand by the founder of ${SITE_NAME}, every week (paid plan).`,
+  founding: "Get your flows checked every week",
   faqTitle: "Questions",
   faq: [
     {
@@ -128,9 +127,8 @@ const pt: CheckCopy = {
     { title: "Apague quando quiser", text: "No navegador que você usou, apague o relatório e as capturas de tela com um clique." },
   ],
   fullTitle: "Precisa testar cadastro, login ou checkout também?",
-  fullText: `O teste grátis cobre as páginas públicas. O teste automático de fluxos com login está em desenvolvimento. Até ele lançar, Founding Customers têm esses fluxos testados à mão pelo fundador da ${SITE_NAME}, começando por uma primeira verificação grátis.`,
-  join: "Entrar na lista de lançamento",
-  founding: "Pedir verificação manual grátis",
+  fullText: `O teste grátis cobre as páginas públicas. O teste automático de fluxos com login está em desenvolvimento. Até ele lançar, Founding Customers têm esses fluxos testados à mão pelo fundador da ${SITE_NAME}, toda semana (plano pago).`,
+  founding: "Verificar meus fluxos toda semana",
   faqTitle: "Dúvidas",
   faq: [
     {
@@ -255,11 +253,8 @@ export function CheckLanding({ locale }: { locale: Locale }) {
           </h2>
           <p className="mt-3 max-w-2xl text-muted">{t.fullText}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href={`${localePath(locale, FOUNDING_PATH)}#${FREE_CHECK_ANCHOR}`} data-cta="check_founding" className={buttonClasses("primary", "lg", "h-auto !whitespace-normal py-3")}>
+            <Link href={localePath(locale, FOUNDING_PATH)} data-cta="check_founding" className={buttonClasses("primary", "lg", "h-auto !whitespace-normal py-3")}>
               {t.founding}
-            </Link>
-            <Link href={localePath(locale, "/#early-access")} data-cta="check_join" className={buttonClasses("secondary", "lg", "h-auto !whitespace-normal py-3")}>
-              {t.join}
             </Link>
           </div>
         </div>

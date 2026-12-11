@@ -5,6 +5,12 @@ import { SITE_URL } from "@/lib/site";
  * Constantes que o navegador e o servidor dividem: nada de segredo aqui.
  */
 
+/**
+ * A lista de espera fechou em dezembro de 2026: a validação passou a ser só por cliente pagante (Founding Customers).
+ * Com false, /api/waitlist responde 410 e /api/check ignora o e-mail. As inscrições antigas continuam no banco.
+ */
+export const WAITLIST_OPEN = false;
+
 export const WAITLIST_PATH = "/";
 export const WAITLIST_URL = SITE_URL;
 

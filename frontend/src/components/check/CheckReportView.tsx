@@ -6,8 +6,6 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Bot, Copy, ExternalLink, Lock, RefreshCw, RotateCcw, Trash2 } from "lucide-react";
 import { buttonClasses } from "@/components/ui/Button";
 import { PixelIcon, PixelLoader, type PixelIconName } from "@/components/ui/Pixel";
-import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
-import { useJoined } from "@/components/waitlist/joined";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { sendFunnelEvent } from "@/lib/funnel";
@@ -17,7 +15,6 @@ import { deleteTokenKey, type CheckItem, type CheckReport, type Verdict } from "
 import { FOUNDING_PATH, FOUNDING_TERMS, FOUNDING_TERMS_ANCHOR, STILLWORKS_URL } from "@/lib/founding";
 import { apiError, localePath, type Locale } from "@/lib/i18n";
 import { CheckIssues } from "./CheckIssues";
-import { ContextForm } from "./ContextForm";
 import { MonitorOffer } from "./MonitorOffer";
 import { CopyButton } from "./CopyButton";
 import { ShareReport } from "./ShareReport";
@@ -26,7 +23,7 @@ import { VerificationRequest } from "./VerificationRequest";
 /**
  * O relatório do teste grátis: consulta /api/check/[id] até terminar e mostra o resumo, os problemas por
  * tipo (com a evidência já limpa de dados sensíveis), o botão que copia o relatório para o agente de IA,
- * o compartilhamento seguro (só contagens) e, no fim, o convite para a lista de espera e o Founding.
+ * o compartilhamento seguro (só contagens) e, no fim, o convite para o plano pago (Founding).
  *
  * O teste continua o mesmo: só páginas públicas, só leitura. Nada aqui diz que a Publishub já verifica
  * fluxos com login, de hora em hora ou depois de cada deploy: isso está em desenvolvimento.
@@ -106,9 +103,8 @@ const COPY = {
       "Publishub is building continuous checks for the flows that can't break, like sign-up, login and checkout.",
       `Want it done for you now? Founding Customers get their 5 critical flows checked by hand by the founder, starting this week. Only ${FOUNDING_TERMS.spots} spots.`,
     ],
-    join: "Join the waitlist",
     founding: "Claim a founding spot",
-    foundingNote: `The first manual check is free. The founding plan is charged only if you subscribe; cancel anytime, first payment refundable within ${FOUNDING_TERMS.refundDays} days.`,
+    foundingNote: `Charged from the day you subscribe. Cancel anytime; your first payment is refundable on request within ${FOUNDING_TERMS.refundDays} days.`,
     terms: "Terms",
     stillworks: "See stillworks on GitHub",
     stillworksText: "Build with Claude Code or Cursor? stillworks is the free, open-source version you run yourself, on your machine.",
@@ -181,9 +177,8 @@ const COPY = {
       "A Publishub está desenvolvendo a verificação contínua dos fluxos que não podem quebrar, como cadastro, login e checkout.",
       `Quer isso feito para você agora? Founding Customers têm os 5 fluxos críticos verificados à mão pelo fundador, a partir desta semana. Só ${FOUNDING_TERMS.spots} vagas.`,
     ],
-    join: "Entrar na waitlist",
     founding: "Quero uma vaga de fundador",
-    foundingNote: `A primeira verificação manual é grátis. O plano de fundador só é cobrado se você assinar; cancele quando quiser, primeira mensalidade reembolsável em até ${FOUNDING_TERMS.refundDays} dias.`,
+    foundingNote: `Cobrado a partir do dia em que você assina. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${FOUNDING_TERMS.refundDays} dias.`,
     terms: "Termos (em inglês)",
     stillworks: "Ver o stillworks no GitHub",
     stillworksText: "Usa Claude Code ou Cursor? O stillworks é a versão grátis e open source que você roda sozinho, na sua máquina.",
@@ -450,10 +445,9 @@ function ReportLinks({ id, t, locale }: { id: string; t: Copy; locale: Locale })
 
 /**
  * O fim do relatório: o que o /check é (pontual, páginas públicas), o que a Publishub está construindo
- * (em desenvolvimento) e os três caminhos: waitlist, Founding Customer e stillworks.
+ * (em desenvolvimento) e os dois caminhos: o plano pago (Founding Customer) e o stillworks. Sem lista de espera.
  */
-function NextSteps({ appUrl, t, locale }: { appUrl: string; t: Copy; locale: Locale }) {
-  const joined = useJoined();
+function NextSteps({ t, locale }: { t: Copy; locale: Locale }) {
   return (
     <section aria-labelledby="next-heading" className="rounded-md border border-line-strong bg-surface p-5 sm:p-8">
       <p className="eyebrow">{t.ctaEyebrow}</p>
@@ -466,16 +460,11 @@ function NextSteps({ appUrl, t, locale }: { appUrl: string; t: Copy; locale: Loc
         ))}
       </div>
 
-      <div className="mt-6 max-w-xl">
-        <WaitlistForm form="check" submitLabel={t.join} layout="stacked" defaultAppUrl={appUrl} locale={locale} />
-        {joined?.refCode && joined.contextToken && <ContextForm refCode={joined.refCode} token={joined.contextToken} locale={locale} />}
-      </div>
-
       <div className="mt-6 max-w-xl border-l-4 border-action bg-accent-soft px-4 py-3">
         <Link
           href={localePath(locale, FOUNDING_PATH)}
           onClick={() => sendFunnelEvent("cta_click", "check_report_founding")}
-          className={buttonClasses("secondary", "md", "w-full whitespace-normal text-center sm:w-auto")}
+          className={buttonClasses("primary", "md", "w-full whitespace-normal text-center sm:w-auto")}
         >
           {t.founding}
           <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
@@ -813,7 +802,7 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
         </section>
       )}
 
-      <NextSteps appUrl={result.finalUrl} t={t} locale={locale} />
+      <NextSteps t={t} locale={locale} />
     </div>
   );
 }

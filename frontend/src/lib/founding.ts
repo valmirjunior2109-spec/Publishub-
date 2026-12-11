@@ -11,8 +11,8 @@ export const DEFAULT_FOUNDING_CUSTOMERS_PRICE_ID = "price_1UaLsA2cdYlX3v8aM3XWVc
 
 /**
  * Os termos do Founding Customers, num lugar só (o card, o Checkout, a página de sucesso e /terms leem daqui).
- * Desde dezembro de 2026: a primeira verificação é grátis; quem assina paga a mensalidade a partir do dia em que
- * assina, e a primeira mensalidade pode ser reembolsada a pedido em até REFUND_DAYS dias.
+ * Desde dezembro de 2026: sem verificação grátis nem lista de espera. Quem assina paga a mensalidade a partir do dia
+ * em que assina, e a primeira mensalidade pode ser reembolsada a pedido em até REFUND_DAYS dias.
  * noticeDays vale só para as reservas do modelo anterior (cartão guardado, US$ 0 até o lançamento): elas são
  * avisadas pelo menos NOTICE_DAYS dias antes da primeira cobrança.
  *
@@ -24,22 +24,22 @@ export const FOUNDING_TERMS_ANCHOR = "founding-customers";
 
 /**
  * O funil do Founding Customers, em três partes (dezembro de 2026, depois dos comentários no Indie Hackers):
- *   1. FOUNDING_FREE_STEPS: a primeira verificação, grátis e feita à mão. A pessoa manda a URL e os fluxos
- *      (a call é opcional) e recebe o relatório com prints em até 48 horas. Pedido via /api/verification-request.
+ *   1. FOUNDING_HOW_STEPS: o que acontece depois de assinar. O fundador combina os fluxos por e-mail em até
+ *      48 horas e manda o primeiro relatório com prints; depois, toda semana.
  *   2. FOUNDING_PERKS_NOW: o que a assinatura dá a partir do dia em que a pessoa assina (cobrada já, não "no lançamento").
  *   3. FOUNDING_PERKS_LAUNCH: o produto automático, que entra na mesma assinatura quando lançar.
  * O card da home e a página /founding leem daqui.
  */
-export const FOUNDING_FREE_STEPS = [
-  "Send me your app's URL and the flows that matter most. A call is optional.",
+export const FOUNDING_HOW_STEPS = [
+  "You subscribe. Within 48 hours I email you to set up the flows that matter most. A call is optional.",
   "I test those flows by hand on your live app, or on a preview URL if you prefer.",
-  "Within 48 hours you get a report with screenshots of every step, and how to reproduce anything that failed.",
+  "You get a report with screenshots of every step, then a new check every week and an email whenever something breaks.",
 ] as const;
 
-export const FOUNDING_FREE_STEPS_PT = [
-  "Você me manda a URL do seu app e os fluxos que mais importam. A call é opcional.",
+export const FOUNDING_HOW_STEPS_PT = [
+  "Você assina. Em até 48 horas eu te mando um e-mail para combinar os fluxos que mais importam. A call é opcional.",
   "Eu testo esses fluxos à mão no seu app em produção, ou numa URL de preview, se preferir.",
-  "Em até 48 horas você recebe um relatório com prints de cada passo e como reproduzir o que falhou.",
+  "Você recebe um relatório com prints de cada passo, depois uma nova verificação toda semana e um e-mail sempre que algo quebrar.",
 ] as const;
 
 export const FOUNDING_PERKS_NOW = [
@@ -70,7 +70,7 @@ export const FOUNDING_PERKS_LAUNCH_PT = [
   "Sem terminal nem CI: funciona também para apps feitos no Lovable, Bolt e v0",
 ] as const;
 
-/** A âncora do formulário da primeira verificação grátis na página /founding. */
+/** A âncora de "Como funciona" na página /founding (o nome antigo, "free-check", segue valendo em links antigos). */
 export const FREE_CHECK_ANCHOR = "free-check";
 
 /** Onde mora o núcleo open source. */

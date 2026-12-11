@@ -26,11 +26,11 @@ import { PixelIcon } from "@/components/ui/Pixel";
 import { FoundingPriceAmount, FoundingPriceText } from "@/components/waitlist/FoundingPrice";
 import { FoundingSpots } from "@/components/waitlist/FoundingSpots";
 import { StillworksBanner } from "@/components/waitlist/StillworksBanner";
-import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
+import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutButton";
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { HOME_COPY } from "@/content/home";
 import { cn } from "@/lib/cn";
-import { FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, FREE_CHECK_ANCHOR, PRICING_ANCHOR } from "@/lib/founding";
+import { FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, PRICING_ANCHOR } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 
@@ -39,10 +39,10 @@ import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
  *
  * A história, na ordem: o hero (a promessa, com uma tela escura do produto como imagem), os quatro passos, o sistema
  * Agent / Cloud / Workbench, privacidade, o que está disponível, preços, dúvidas e o convite final (a lista de acesso
- * antecipado e o teste grátis).
+ * pago e o teste grátis).
  *
- * A ação principal é a lista de acesso antecipado (#early-access, o mesmo WaitlistForm de sempre). O teste grátis
- * (#start) continua na página para quem quer usar o que já existe. As âncoras #how-it-works, #pricing, #faq e
+ * Desde dezembro de 2026 não há lista de espera: a ação principal é o plano pago (Founding Customers), porque a
+ * validação é por cliente pagante. O teste grátis (#start) continua na página para quem quer usar o que já existe. As âncoras #how-it-works, #pricing, #faq e
  * #early-access continuam existindo: o cabeçalho e links antigos (README do stillworks, guias, posts) apontam para elas.
  */
 
@@ -254,7 +254,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.hero.description}
             </p>
             <div className="enter mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start" style={enter(260)}>
-              <a href={`#${EARLY_ACCESS_ANCHOR}`} data-cta="hero_early_access" className={buttonClasses("primary", "lg")}>
+              <a href={`#${EARLY_ACCESS_ANCHOR}`} data-cta="hero_founding" className={buttonClasses("primary", "lg")}>
                 {t.hero.ctaPrimary}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </a>
@@ -490,10 +490,9 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div className="mt-auto pt-7">
               <FoundingSpots locale={locale} />
               <p className="mt-1 text-sm text-muted">{t.plans.founding.spotsWhy}</p>
-              <Link href={`${to(FOUNDING_PATH)}#${FREE_CHECK_ANCHOR}`} data-cta="home_founding_free_check" className={buttonClasses("secondary", "lg", "mt-4 h-auto w-full !whitespace-normal py-3")}>
-                {t.plans.founding.cta}
-                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-              </Link>
+              <div className="mt-4">
+                <FoundingCheckoutButton label={t.plans.founding.cta} locale={locale} />
+              </div>
               <p className="mt-3 text-sm text-muted">
                 {t.plans.founding.secure} <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. <Link href={`/terms#${FOUNDING_TERMS_ANCHOR}`}>{t.plans.founding.terms}</Link>.
               </p>
@@ -516,7 +515,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ---------- 8. convite final: a lista de acesso antecipado e, para quem quer agora, o teste grátis ---------- */}
+      {/* ---------- 8. convite final: o plano pago e, para quem quer olhar de graça, o teste das páginas públicas ---------- */}
       <section id={EARLY_ACCESS_ANCHOR} aria-labelledby="final-heading" className="container-page scroll-mt-20 py-20 sm:py-28">
         <div className="zone-blast grid items-start gap-10 rounded-md border border-line-strong p-6 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
           <div>
@@ -524,8 +523,14 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.final.title}
             </h2>
             <p className="mt-4 max-w-prose text-lg text-muted">{t.final.text}</p>
-            <div className="mt-6">
-              <WaitlistForm form="early_access" submitLabel={t.final.submit} layout="stacked" locale={locale} />
+            <div className="mt-6 max-w-md">
+              <FoundingCheckoutButton label={t.final.submit} locale={locale} />
+              <p className="mt-3 text-[15px] text-muted">
+                <strong className="text-ink">
+                  <FoundingPriceText locale={locale} />
+                </strong>
+                {t.final.terms}
+              </p>
             </div>
           </div>
           <div id={START_ANCHOR} className="scroll-mt-28 lg:border-l lg:border-line lg:pl-10">

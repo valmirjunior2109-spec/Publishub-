@@ -1,14 +1,15 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { FaqItem } from "@/components/FaqList";
-import { FOUNDING_FREE_STEPS, FOUNDING_FREE_STEPS_PT, FOUNDING_PERKS_LAUNCH, FOUNDING_PERKS_LAUNCH_PT, FOUNDING_PERKS_NOW, FOUNDING_PERKS_NOW_PT, FOUNDING_TERMS } from "@/lib/founding";
+import { FOUNDING_HOW_STEPS, FOUNDING_HOW_STEPS_PT, FOUNDING_PERKS_LAUNCH, FOUNDING_PERKS_LAUNCH_PT, FOUNDING_PERKS_NOW, FOUNDING_PERKS_NOW_PT, FOUNDING_TERMS } from "@/lib/founding";
 import type { Locale } from "@/lib/i18n";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
 /**
- * Os textos da página do Founding Customers (/founding e /pt/founding), no funil de dezembro de 2026:
- *   1. a primeira verificação é grátis e feita à mão (a pessoa manda a URL; a call é opcional);
- *   2. quem quiser a verificação semanal assina, cobrado a partir do dia em que assina;
+ * Os textos da página do Founding Customers (/founding e /pt/founding). Desde dezembro de 2026 a validação é só
+ * por cliente pagante: não há verificação grátis nem lista de espera.
+ *   1. a pessoa assina (cobrada no dia; a primeira mensalidade é reembolsável a pedido);
+ *   2. em até 48 horas o fundador combina os fluxos por e-mail e faz as verificações à mão, toda semana;
  *   3. o produto automático entra na mesma assinatura quando lançar, sem mudar o preço.
  * O produto automático ainda não existe e não tem data: a página diz isso, sem esconder.
  */
@@ -18,16 +19,16 @@ const S = FOUNDING_TERMS.spots;
 
 const en = {
   meta: {
-    title: "Founding Customers: a free first check of your app",
-    description: `Know your sign-up broke before your users do. Send your app's URL and get a hand-made report with screenshots within 48 hours, free. Weekly checks for ${S} founding customers.`,
+    title: "Founding Customers: your critical flows checked by hand, every week",
+    description: `Know your sign-up broke before your users do. Your sign-up, login and checkout tested by hand every week, with a report and screenshots. ${S} founding spots.`,
   },
   hero: {
     eyebrow: "Founding Customers · Pre-launch",
     title: "Know your sign-up broke before your users do.",
-    sub: "Send me your app's URL. I'll test the flows that matter by hand and email you a report with screenshots within 48 hours.",
-    primary: "Get my free first check",
-    zero: "Free. No card, no call needed.",
-    subscribeLead: "Already sure you want weekly checks?",
+    sub: "I test the flows that matter (sign-up, login, checkout) by hand every week and email you a report with screenshots when something breaks.",
+    primary: "Start weekly checks",
+    terms: ` starting today. Cancel anytime; your first payment is refundable on request within ${R} days.`,
+    subscribeLead: "Want to see what's included first?",
     subscribeLink: "See the founding plan",
   },
   problem: {
@@ -36,12 +37,15 @@ const en = {
     p2: "For solo founders and small teams, there's no QA team to click through every journey after every change.",
     p3: "In the end, the person who finds the problem is your user.",
   },
-  free: {
-    title: "Start with a free check.",
-    steps: [...FOUNDING_FREE_STEPS] as string[],
+  how: {
+    title: "How it works.",
+    steps: [...FOUNDING_HOW_STEPS] as string[],
+    questionsTitle: "Questions before you subscribe?",
+    questionsText: "Email me. I'll tell you honestly whether the plan fits your app.",
+    email: SUPPORT_EMAIL,
   },
   plan: {
-    title: "Then, if it's useful: the founding plan.",
+    title: "The founding plan.",
     lead: `For ${S} founding customers. You pay from the day you subscribe, and I keep checking every week until the automated product is ready.`,
     nowTitle: "From the day you subscribe, done by me",
     nowItems: [...FOUNDING_PERKS_NOW] as string[],
@@ -67,10 +71,10 @@ const en = {
     title: "The details",
     step1: (
       <>
-        <strong>The first check is free.</strong> No card. You send the URL and the flows; a call is optional.
+        <strong>Within 48 hours of subscribing</strong>, I email you to set up your flows: the URL, the flows that matter and a test login if needed. A call is optional.
       </>
     ) as ReactNode,
-    step2a: "If you subscribe:",
+    step2a: "The plan:",
     step2b: ", charged today and then every month. Checks are done by hand until the automated product launches, then it's included at the same price.",
     step3: (
       <>
@@ -81,10 +85,10 @@ const en = {
   },
   faqTitle: "Questions",
   faq: [
-    { q: "Is the first check really free?", a: "Yes. No card and no call needed. Send the URL and the flow that matters most, and you get the report within 48 hours." },
-    { q: "Do I need to book a call?", a: "No. Email is enough: send the URL and the flows, and I'll ask if I need a test login. If you'd rather talk it through, say so in the form and we'll book 20 minutes." },
+    { q: "Is there a free trial?", a: `No. Your first payment is refundable on request within ${R} days, so you can try it without risk. For a free look at your public pages, run the automated check.` },
+    { q: "Do I need to book a call?", a: "No. Email is enough: after you subscribe, I'll ask for the URL, the flows and a test login if I need one. If you'd rather talk it through, reply and we'll book 20 minutes." },
     { q: "Can you check a preview URL instead of production?", a: "Yes. For many AI-built apps the preview deploy is the only staging there is. Tell me which URL is current; if it's protected, a share link or bypass token is enough." },
-    { q: "When am I charged?", a: `Only if you subscribe to the founding plan, and then from that day, monthly. Cancel anytime; your first payment is refundable on request within ${R} days.` },
+    { q: "When am I charged?", a: `On the day you subscribe, then monthly. Cancel anytime; your first payment is refundable on request within ${R} days.` },
     { q: `Why only ${S} spots?`, a: `Because the weekly checks are manual until launch, and I do them myself. ${S} is how many apps I can check well every week.` },
     {
       q: "When will the automated checks be available?",
@@ -100,7 +104,7 @@ const en = {
   ] as FaqItem[],
   final: {
     title: "Ship with more confidence.",
-    primary: "Get my free first check",
+    primary: "Start weekly checks",
     check: "Or run the automated check of your public pages",
   },
 };
@@ -109,16 +113,16 @@ export type FoundingCopy = typeof en;
 
 const pt: FoundingCopy = {
   meta: {
-    title: "Founding Customers: a primeira verificação do seu app, grátis",
-    description: `Saiba que seu cadastro quebrou antes dos seus usuários. Mande a URL do seu app e receba um relatório feito à mão, com prints, em até 48 horas, grátis. Verificação semanal para ${S} founding customers.`,
+    title: "Founding Customers: seus fluxos críticos verificados à mão, toda semana",
+    description: `Saiba que seu cadastro quebrou antes dos seus usuários. Cadastro, login e checkout testados à mão toda semana, com relatório e prints. ${S} vagas de fundador.`,
   },
   hero: {
     eyebrow: "Founding Customers · Pré-lançamento",
     title: "Saiba que seu cadastro quebrou antes dos seus usuários.",
-    sub: "Me mande a URL do seu app. Eu testo à mão os fluxos que importam e te mando por e-mail um relatório com prints em até 48 horas.",
-    primary: "Quero minha verificação grátis",
-    zero: "Grátis. Sem cartão e sem call.",
-    subscribeLead: "Já sabe que quer verificação toda semana?",
+    sub: "Eu testo à mão, toda semana, os fluxos que importam (cadastro, login, checkout) e te mando um relatório com prints quando algo quebra.",
+    primary: "Começar a verificação semanal",
+    terms: ` a partir de hoje. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+    subscribeLead: "Quer ver o que está incluído antes?",
     subscribeLink: "Ver o plano de fundador",
   },
   problem: {
@@ -127,12 +131,15 @@ const pt: FoundingCopy = {
     p2: "Para fundadores solo e times pequenos, não existe um time de QA para clicar em todas as jornadas depois de cada mudança.",
     p3: "No fim, quem descobre o problema é o usuário.",
   },
-  free: {
-    title: "Comece com uma verificação grátis.",
-    steps: [...FOUNDING_FREE_STEPS_PT] as string[],
+  how: {
+    title: "Como funciona.",
+    steps: [...FOUNDING_HOW_STEPS_PT] as string[],
+    questionsTitle: "Dúvidas antes de assinar?",
+    questionsText: "Me mande um e-mail. Eu digo com sinceridade se o plano serve para o seu app.",
+    email: SUPPORT_EMAIL,
   },
   plan: {
-    title: "Depois, se for útil: o plano de fundador.",
+    title: "O plano de fundador.",
     lead: `Para ${S} founding customers. Você paga a partir do dia em que assina, e eu continuo verificando toda semana até o produto automático ficar pronto.`,
     nowTitle: "A partir do dia em que você assina, feito por mim",
     nowItems: [...FOUNDING_PERKS_NOW_PT] as string[],
@@ -158,10 +165,10 @@ const pt: FoundingCopy = {
     title: "Os detalhes",
     step1: (
       <>
-        <strong>A primeira verificação é grátis.</strong> Sem cartão. Você manda a URL e os fluxos; a call é opcional.
+        <strong>Em até 48 horas depois de assinar</strong>, eu te mando um e-mail para combinar seus fluxos: a URL, os fluxos que importam e um login de teste, se precisar. A call é opcional.
       </>
     ) as ReactNode,
-    step2a: "Se você assinar:",
+    step2a: "O plano:",
     step2b: ", cobrado hoje e depois todo mês. As verificações são feitas à mão até o produto automático lançar; depois, ele entra no mesmo preço.",
     step3: (
       <>
@@ -172,10 +179,10 @@ const pt: FoundingCopy = {
   },
   faqTitle: "Dúvidas",
   faq: [
-    { q: "A primeira verificação é grátis mesmo?", a: "É. Sem cartão e sem call. Mande a URL e o fluxo que mais importa, e o relatório chega em até 48 horas." },
-    { q: "Preciso marcar uma call?", a: "Não. E-mail basta: mande a URL e os fluxos, e eu peço um login de teste se precisar. Se preferir conversar, diga no formulário e marcamos 20 minutos." },
+    { q: "Tem período grátis?", a: `Não. A primeira mensalidade é reembolsável a pedido em até ${R} dias, então dá para experimentar sem risco. Para olhar suas páginas públicas de graça, faça o teste automático.` },
+    { q: "Preciso marcar uma call?", a: "Não. E-mail basta: depois que você assina, eu peço a URL, os fluxos e um login de teste, se precisar. Se preferir conversar, responda e marcamos 20 minutos." },
     { q: "Dá para verificar uma URL de preview em vez da produção?", a: "Dá. Para muitos apps feitos com IA, o preview é o único staging que existe. Me diga qual URL está valendo; se ela for protegida, um link de compartilhamento ou token de acesso basta." },
-    { q: "Quando eu sou cobrado?", a: `Só se você assinar o plano de fundador, e aí a partir desse dia, todo mês. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${R} dias.` },
+    { q: "Quando eu sou cobrado?", a: `No dia em que você assina, e depois todo mês. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${R} dias.` },
     { q: `Por que só ${S} vagas?`, a: `Porque as verificações semanais são manuais até o lançamento, e sou eu que faço. ${S} é quantos apps consigo verificar bem toda semana.` },
     {
       q: "Quando a verificação automática estará disponível?",
@@ -191,7 +198,7 @@ const pt: FoundingCopy = {
   ],
   final: {
     title: "Publique com mais confiança.",
-    primary: "Quero minha verificação grátis",
+    primary: "Começar a verificação semanal",
     check: "Ou faça o teste automático das suas páginas públicas",
   },
 };
