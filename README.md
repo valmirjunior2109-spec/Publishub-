@@ -8,7 +8,7 @@ Publishub is an AI application testing tool for apps built with AI coding tools.
 |---|---|---|
 | **Publishub Check** | Free check of an app's public pages in a real browser (`/check`), no sign-up, email optional | Available |
 | **Publishub Monitor** | The same check every day, with an email only when a new problem shows up | Beta, free |
-| **Founding Customers** | Critical flows tested by hand by the founder: free first check, then an optional monthly plan | Available (10 spots) |
+| **Founding Customers** | Critical flows tested by hand by the founder every week: a paid monthly plan, first payment refundable | Available (10 spots) |
 | **[stillworks](https://github.com/valmirjunior2109-spec/stillworks)** | The open-source engine (MIT CLI and MCP server) you run yourself | Available |
 
 Positioning, naming and voice: [`docs/marca/posicionamento.md`](docs/marca/posicionamento.md).
@@ -17,7 +17,7 @@ Value proposition and MVP (reliability **and** security, no-login access with pa
 
 Website: [getpublishub.com](https://getpublishub.com/)
 
-> **Status: pre-launch.** What this repository runs in production today: the landing page, **Publishub Check** (a real-browser pass over an app's public pages, with a report you can copy to your coding agent, "check again" comparison and safe sharing), **Publishub Monitor** (that check every day, alerting only on new problems), manual **verification requests** to the founder, the early-access **waitlist** with referrals, the **Founding Customers** plan (free first manual check, then an optional Stripe subscription) and the owner's **admin** dashboard. User journeys with login (sign-up, login, checkout) are in development and not part of this repository yet; nothing below describes them as shipped.
+> **Status: pre-launch.** What this repository runs in production today: the landing page, **Publishub Check** (a real-browser pass over an app's public pages, with a report you can copy to your coding agent, "check again" comparison and safe sharing), **Publishub Monitor** (that check every day, alerting only on new problems), manual **verification requests** to the founder, the **Founding Customers** paid plan (a Stripe subscription; the early-access waitlist closed in December 2026) and the owner's **admin** dashboard. User journeys with login (sign-up, login, checkout) are in development and not part of this repository yet; nothing below describes them as shipped.
 
 ---
 
@@ -208,9 +208,11 @@ The first continuous feature: the same check of an app's public pages, every day
 - **Stats:** monitor runs are excluded from the public counts (`app_check_stats`).
 - **Where to see it:** the "Daily monitors" panel in `/admin`.
 
-## Waitlist
+## Waitlist (closed)
 
-The waitlist lives on the landing page (`/`). Migrations: `supabase/migrations/20261108100000_waitlist.sql` and, for referrals and the app URL, `20261123000000_growth_app_check_referrals.sql`.
+**Closed in December 2026.** Validation is by paying customers only (Founding Customers), so nobody new joins the list: `WAITLIST_OPEN = false` in `src/lib/waitlist.ts` makes `POST /api/waitlist` answer `410 WAITLIST_CLOSED` and `/api/check` ignore any email, and the nurture emails' daily schedule was removed from `vercel.json`. Existing entries stay in the database and in the `/admin` panel. To reopen, set `WAITLIST_OPEN = true`, put the forms back and restore the `/api/cron/nurture` schedule. What follows describes how it worked.
+
+The waitlist lived on the landing page (`/`). Migrations: `supabase/migrations/20261108100000_waitlist.sql` and, for referrals and the app URL, `20261123000000_growth_app_check_referrals.sql`.
 
 **Referrals:** every signup gets a referral code (`waitlist.ref_code`) and a personal link (`/?ref=CODE`). The code is kept in the visitor's browser for 30 days, so a friend who joins later still counts. Position = order of arrival minus 10 spots per friend who joined (`waitlist_position`). A referral doesn't count when the friend signs up from the same network (IP hash) as the referrer. The API now calls `waitlist_join_ref`, which returns the status, code, position and referral count; the old `waitlist_join` stays for compatibility.
 
@@ -229,15 +231,14 @@ The waitlist lives on the landing page (`/`). Migrations: `supabase/migrations/2
 
 **PostHog events:** `waitlist_cta_clicked`, `waitlist_joined`, `waitlist_share_clicked`, `app_check_started`, `app_check_viewed`, `app_check_shared` and, from the server, `app_check_completed`. The database count is the source of truth. Launch copy and UTM links: [`marketing/waitlist-launch/`](marketing/waitlist-launch/README.md). Growth playbook: [`marketing/growth-playbook.md`](marketing/growth-playbook.md).
 
-## Founding Customers (free first check, then a paid plan)
+## Founding Customers (a paid plan)
 
-Since December 2026 the funnel has two steps. The automated product doesn't exist yet; until it does, the founder does the checks by hand.
+Since December 2026 there is no free first check and no waitlist: validation is by paying customers. The automated product doesn't exist yet; until it does, the founder does the checks by hand.
 
-**1. Free first check (no card)**
-- The form at `/founding#free-check` is the same verification request as the `/check` report (`components/check/VerificationRequest.tsx`, `variant="founding"`). It posts to `POST /api/verification-request` with `source: "founding"`: saved in `public.verification_requests` and emailed to the founder with the subject `FREE FIRST CHECK (founding)`. The founder replies with the report within 48 hours.
-- `/founding` also shows a sample report (`components/founding/SampleReport.tsx`), labeled as an illustrative example. Swap it for a real report, with permission, when there is one.
+- Every call to action on `/founding` (and the home's pricing card and closing section) opens the checkout directly. `/founding` explains what happens after subscribing, offers an email for questions, and shows a sample report (`components/founding/SampleReport.tsx`), labeled as an illustrative example. Swap it for a real report, with permission, when there is one.
+- The `/check` report still has the verification request (`components/check/VerificationRequest.tsx`, `POST /api/verification-request`): it now says the weekly checks are the paid plan, and the founder replies with how it would work for that app.
 
-**2. The founding plan (charged from the day you subscribe)**
+**The founding plan (charged from the day you subscribe)**
 - The button calls `POST /api/founding/checkout`, which opens Stripe Checkout in **`mode: "subscription"`** with the Price ID (`price_1UaLsA2cdYlX3v8aM3XWVcLT`, or `STRIPE_FOUNDING_CUSTOMERS_PRICE_ID`). The subscription carries `metadata.product = founding_customers`.
 - The webhook records it in `public.founding_subscriptions` (`checkout.session.completed`, `customer.subscription.*`, `invoice.paid`, `invoice.payment_failed`). **Those events must be enabled on the Stripe webhook endpoint.**
 - There are `FOUNDING_TERMS.spots` (10) spots. `/api/founding/spots` counts active subscriptions (plus any reservation from the earlier model still pending), and the checkout answers `409 SOLD_OUT` when they're gone.

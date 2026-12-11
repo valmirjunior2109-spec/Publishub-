@@ -8,6 +8,7 @@ import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { shareHeadlineFor, type PublicSummary } from "@/lib/check/issues";
 import { parseFixed, parsePublicSummary, parseShareCounts, parseSharedHost, shareHeadline, shareQuery, SHARED_REPORT_UTM, summaryQuery, withUtm } from "@/lib/check/share";
 import { localePath, type Locale } from "@/lib/i18n";
+import { FOUNDING_PATH } from "@/lib/founding";
 import { SITE_NAME } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
@@ -35,7 +36,7 @@ const COPY = {
     scope: "A free /check opens public pages once, in a real browser. It doesn't log in or submit forms.",
     now: "Now check yours. Paste your app's URL: we open it in a real browser, visit your key pages and show JavaScript crashes, failed requests and broken pages, in about a minute.",
     test: "Check my app",
-    join: "Join the waitlist",
+    join: "Get your flows checked every week",
     how: "How the check works",
   },
   pt: {
@@ -49,7 +50,7 @@ const COPY = {
     scope: "O /check grátis abre as páginas públicas uma vez, num navegador de verdade. Não faz login nem envia formulários.",
     now: "Agora teste o seu. Cole a URL do seu app: abrimos num navegador de verdade, visitamos as páginas importantes e mostramos crashes, requisições com falha e páginas quebradas, em cerca de um minuto.",
     test: "Testar meu app",
-    join: "Entrar na waitlist",
+    join: "Verificar meus fluxos toda semana",
     how: "Como o teste funciona",
   },
 } satisfies Record<Locale, unknown>;
@@ -152,7 +153,7 @@ export default async function SharedCheckPage({ searchParams }: { searchParams: 
               {t.test}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </a>
-            <a href={withUtm(localePath(locale, "/#early-access"), SHARED_REPORT_UTM, "waitlist_cta")} data-cta="shared_report_waitlist" className={buttonClasses("secondary", "md")}>
+            <a href={withUtm(localePath(locale, FOUNDING_PATH), SHARED_REPORT_UTM, "founding_cta")} data-cta="shared_report_founding" className={buttonClasses("secondary", "md")}>
               {t.join}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </a>

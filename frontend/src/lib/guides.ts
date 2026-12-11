@@ -1,7 +1,7 @@
 /**
  * Os guias (getpublishub.com/guides/<slug>): respostas completas às perguntas que quem constrói com IA faz
  * ao Google e ao ChatGPT. Cada um começa pela resposta direta (é o trecho que os assistentes citam), segue
- * com passos concretos e termina no teste grátis e na lista de espera. Só fatos gerais e verificáveis:
+ * com passos concretos e termina no teste grátis e no plano pago (Founding Customers). Só fatos gerais e verificáveis:
  * nada de estatística inventada, nada de promessa do produto que ainda não existe.
  */
 

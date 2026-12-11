@@ -7,19 +7,18 @@ export const metadata: Metadata = { title: "Terms of service", alternates: { can
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of service" updated="November 28, 2026">
+    <LegalPage title="Terms of service" updated="December 11, 2026">
       <p>By using {SITE_NAME} you agree to these terms.</p>
       <h2>The service</h2>
       <p>
         {SITE_NAME} is building a verification product for applications built with AI coding tools: it is planned to run real user journeys in a browser and report broken flows and regressions. That product is in development
-        and not available yet. Today getpublishub.com offers Publishub Check (a free app check), Publishub Monitor (a daily check of public pages, in beta), an early-access waitlist and the Founding Customers plan described below.
+        and not available yet. Today getpublishub.com offers Publishub Check (a free app check), Publishub Monitor (a daily check of public pages, in beta) and the Founding Customers plan described below.
       </p>
       <h2>Acceptable use</h2>
       <ul>
         <li>Don&apos;t submit false information or sign up other people without their permission.</li>
         <li>Don&apos;t try to bypass rate limits, disrupt the site or access systems you aren&apos;t authorized to use.</li>
         <li>Only run free app checks, and only turn on Publishub Monitor, for apps you own or have permission to test.</li>
-        <li>Don&apos;t create fake sign-ups to move up the waitlist. We may remove referrals that look automated or fake.</li>
       </ul>
       <h2>Free app check</h2>
       <p>
@@ -31,19 +30,16 @@ export default function TermsPage() {
         Publishub Monitor repeats the free app check on the same public pages about once a day, after you confirm by email, and emails you when a new problem shows up compared with the previous run. It has the
         same limits as the free app check, it&apos;s free while in beta, and we may change or end the beta. Every email has a link to stop it, and you can stop it at any time.
       </p>
-      <h2>Waitlist and referrals</h2>
+      <h2>Waitlist (closed)</h2>
       <p>
-        Your position on the waitlist is based on when you joined, and moves up when people join through your referral link. Early-access invitations are sent in batches, generally in order of position, and we may
-        also invite people to match the setups we&apos;re testing first.
+        The early-access waitlist closed in December 2026. We no longer add people to it or send emails to it. If you joined, we keep your entry as described in the privacy policy, and you can ask us to delete it
+        at any time.
       </p>
       <h2 id={FOUNDING_TERMS_ANCHOR}>Founding Customers (Publishub for AI-generated code)</h2>
       <p>
         {SITE_NAME}&apos;s automated verification product for AI-generated code is in development and not available yet. Until it launches, Founding Customers get manual checks done by the founder, under these terms:
       </p>
       <ul>
-        <li>
-          <strong>Free first check.</strong> You can ask for one free manual check of your app by sending its URL and the flows you care about. No card is needed. We aim to send the report within 48 hours, but it is best effort.
-        </li>
         <li>
           <strong>The founding plan.</strong> If you subscribe, you are charged the founding price shown on our site and in checkout on the day you subscribe, and then monthly. Stripe, our payment processor, handles the payment.
         </li>

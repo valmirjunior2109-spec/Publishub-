@@ -30,7 +30,7 @@ export function GET() {
     "## Product",
     "",
     `- [Publishub](${SITE_URL}/): AI app testing in a real browser. Available: Publishub Check and Publishub Monitor (public pages). In development: an app's real user journeys (sign-up, login, checkout) in a real browser, compared with the last working version, and checks for common security mistakes. Roadmap: fixes in a chat.`,
-    `- [Founding Customers](${SITE_URL}/founding) and the [waitlist](${SITE_URL}/#early-access): free waitlist; Founding Customers start with a free manual check of their app's critical flows, then an optional paid plan with weekly manual checks until the automated product launches.`,
+    `- [Founding Customers](${SITE_URL}/founding): a paid monthly plan with weekly manual checks of an app's critical flows (sign-up, login, checkout) until the automated product launches, then the automated product at the same price. First payment refundable on request. There is no waitlist.`,
     "",
     "## Legal",
     "",

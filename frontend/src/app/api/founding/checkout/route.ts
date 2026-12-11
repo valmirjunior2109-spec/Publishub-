@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   // as vagas são limitadas porque o "agora" é feito à mão. Se o banco não responder, não bloqueia ninguém.
   const spots = await foundingSpots();
   if (spots && spots.left <= 0) {
-    return errorJson("Founding Customer spots are full. Join the waitlist to hear when more open.", 409, "SOLD_OUT");
+    return errorJson("Founding Customer spots are full. Email support to hear when more open.", 409, "SOLD_OUT");
   }
 
   try {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FOUNDING_PATH, FREE_CHECK_ANCHOR } from "@/lib/founding";
+import { FOUNDING_PATH } from "@/lib/founding";
 import { notFound } from "next/navigation";
 import { CheckForm } from "@/components/check/CheckForm";
 import { FaqList } from "@/components/FaqList";
@@ -129,14 +129,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </h2>
           <p className="mt-3 text-muted">
             {SITE_NAME} is building the full version: your sign-up, login and checkout journeys, run in a real browser after every deploy and compared with the last version that worked. It&apos;s in
-            development; the waitlist is open.
+            development. Until it launches, Founding Customers get those flows checked by hand every week (paid plan).
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/#early-access" data-cta={`${guide.source}_join`} className={buttonClasses("primary", "lg")}>
-              Join the waitlist
-            </Link>
-            <Link href={`${FOUNDING_PATH}#${FREE_CHECK_ANCHOR}`} data-cta={`${guide.source}_founding`} className={buttonClasses("secondary", "lg")}>
-              Get a free manual check
+            <Link href={FOUNDING_PATH} data-cta={`${guide.source}_founding`} className={buttonClasses("primary", "lg")}>
+              Get your flows checked every week
             </Link>
           </div>
         </section>

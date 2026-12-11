@@ -16,7 +16,7 @@ const COPY = {
   en: {
     titleProblems: "This check didn't open your sign-up, login or checkout.",
     titleClean: "Your public pages look fine. Your sign-up, login and checkout weren't checked.",
-    text: "That's where an AI change usually breaks things quietly. Tell me which flow matters most and I'll reply personally by email to set up a check of it.",
+    text: "That's where an AI change usually breaks things quietly. Checking those flows every week is the paid founding plan. Tell me which flow matters most and I'll reply personally by email with how it would work for your app.",
     by: "Valmir, founder of Publishub",
     open: "Ask me to check my flow",
     flow: "Which flow should I check?",
@@ -32,13 +32,13 @@ const COPY = {
     badEmail: "Enter a valid email address, like you@company.com.",
     error: "We couldn't send your request. Please try again.",
     done: "Got it. I'll reply personally by email.",
-    doneText: "I read every request myself. Your free check and the waitlist don't change.",
+    doneText: "I read every request myself. Your free check doesn't change.",
     privacy: "Only I see this. I'll use your email to reply about this request.",
   },
   pt: {
     titleProblems: "Este teste não abriu seu cadastro, login nem checkout.",
     titleClean: "As páginas públicas estão ok. Seu cadastro, login e checkout não foram testados.",
-    text: "É ali que uma mudança da IA costuma quebrar em silêncio. Me diga qual fluxo mais importa e eu respondo pessoalmente por e-mail para combinar a verificação dele.",
+    text: "É ali que uma mudança da IA costuma quebrar em silêncio. Verificar esses fluxos toda semana é o plano de fundador, pago. Me diga qual fluxo mais importa e eu respondo pessoalmente por e-mail explicando como funcionaria no seu app.",
     by: "Valmir, fundador da Publishub",
     open: "Pedir verificação do meu fluxo",
     flow: "Qual fluxo eu devo verificar?",
@@ -54,32 +54,8 @@ const COPY = {
     badEmail: "Digite um e-mail válido, como voce@empresa.com.",
     error: "Não conseguimos enviar seu pedido. Tente de novo.",
     done: "Recebido. Eu respondo pessoalmente por e-mail.",
-    doneText: "Eu leio cada pedido pessoalmente. Seu teste grátis e a waitlist continuam iguais.",
+    doneText: "Eu leio cada pedido pessoalmente. Seu teste grátis continua igual.",
     privacy: "Só eu vejo isto. Uso seu e-mail para responder sobre este pedido.",
-  },
-} satisfies Record<Locale, unknown>;
-
-/** A variante da página /founding: a primeira verificação grátis, antes de qualquer assinatura. */
-const FOUNDING_COPY = {
-  en: {
-    title: "Get your free first check",
-    text: "Tell me your app's URL and the flow that matters most. I'll test it by hand and email you a report with screenshots within 48 hours. No card, no call needed.",
-    flow: "Which flow matters most?",
-    note: "Other flows to check, or anything I should know (optional)",
-    notePlaceholder: "e.g. also checkout; login is with Google; prefer a quick call",
-    send: "Get my free check",
-    done: "Got it. You'll hear from me within 48 hours.",
-    doneText: "I read every request myself. If I need a test login or anything else, I'll ask by email.",
-  },
-  pt: {
-    title: "Peça sua primeira verificação grátis",
-    text: "Me diga a URL do seu app e o fluxo que mais importa. Eu testo à mão e te mando por e-mail um relatório com prints em até 48 horas. Sem cartão e sem call.",
-    flow: "Qual fluxo mais importa?",
-    note: "Outros fluxos para verificar, ou algo que eu deva saber (opcional)",
-    notePlaceholder: "ex.: o checkout também; o login é com Google; prefiro uma call rápida",
-    send: "Quero minha verificação grátis",
-    done: "Recebido. Você recebe notícias minhas em até 48 horas.",
-    doneText: "Eu leio cada pedido pessoalmente. Se eu precisar de um login de teste ou outra coisa, peço por e-mail.",
   },
 } satisfies Record<Locale, unknown>;
 
@@ -89,25 +65,22 @@ const SELECT = "min-h-11 w-full rounded-md border border-line-strong bg-card px-
  * O pedido de verificação manual, no fim do relatório: o teste grátis não abre cadastro, login nem checkout,
  * então quem quer esses fluxos verificados pede direto ao fundador. É o começo do serviço feito à mão com os
  * primeiros clientes. Grava no banco e chega por e-mail ao Valmir (/api/verification-request).
- * variant="founding": o mesmo pedido na página /founding, como a primeira verificação grátis (já aberto, sem relatório).
+ * Desde dezembro de 2026 não há verificação grátis: o fundador responde explicando o plano pago (Founding Customers).
  */
 export function VerificationRequest({
   checkId,
   appUrl = "",
   clean = false,
   locale,
-  variant = "check",
 }: {
   checkId?: string;
   appUrl?: string;
   clean?: boolean;
   locale: Locale;
-  variant?: "check" | "founding";
 }) {
-  const founding = variant === "founding";
-  const t = founding ? { ...COPY[locale], ...FOUNDING_COPY[locale] } : COPY[locale];
+  const t = COPY[locale];
   const ids = { flow: useId(), paying: useId(), email: useId(), app: useId(), note: useId(), error: useId(), honeypot: useId() };
-  const [open, setOpen] = useState(founding);
+  const [open, setOpen] = useState(false);
   const [flow, setFlow] = useState("");
   const [paying, setPaying] = useState<Paying | "">("");
   const [email, setEmail] = useState("");
@@ -123,10 +96,9 @@ export function VerificationRequest({
   useEffect(() => {
     if (open) {
       openedAt.current = Date.now();
-      // na /founding o formulário já nasce aberto: não rouba o foco de quem acabou de chegar na página
-      if (!founding) flowRef.current?.focus();
+      flowRef.current?.focus();
     }
-  }, [open, founding]);
+  }, [open]);
   useEffect(() => {
     if (state === "done") doneRef.current?.focus();
   }, [state]);
@@ -149,12 +121,12 @@ export function VerificationRequest({
       const response = await fetch("/api/verification-request", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), flow, paying: paying || undefined, appUrl: app.trim() || undefined, note: note.trim() || undefined, checkId, locale, source: founding ? "founding" : "check", website, elapsedMs: Date.now() - openedAt.current }),
+        body: JSON.stringify({ email: email.trim(), flow, paying: paying || undefined, appUrl: app.trim() || undefined, note: note.trim() || undefined, checkId, locale, source: "check", website, elapsedMs: Date.now() - openedAt.current }),
       });
       const data = (await response.json().catch(() => ({}))) as { status?: string; error?: { message?: string; code?: string } };
       if (!response.ok || data.status !== "received") throw new Error(apiError(locale, data.error, t.error));
-      sendFunnelEvent("cta_click", founding ? "founding_free_check_sent" : "check_verification_request_sent");
-      track("verification_requested", { flow, paying: paying || null, clean, source: founding ? "founding" : "check" });
+      sendFunnelEvent("cta_click", "check_verification_request_sent");
+      track("verification_requested", { flow, paying: paying || null, clean, source: "check" });
       setState("done");
     } catch (err) {
       setError(err instanceof Error ? err.message : t.error);
@@ -167,7 +139,7 @@ export function VerificationRequest({
   return (
     <section aria-labelledby={`${ids.flow}-title`} className="rounded-md border-2 border-action bg-card p-5 shadow-pixel-lg sm:p-8">
       <h2 id={`${ids.flow}-title`} className="text-2xl font-bold sm:text-3xl">
-        {founding ? FOUNDING_COPY[locale].title : clean ? t.titleClean : t.titleProblems}
+        {clean ? t.titleClean : t.titleProblems}
       </h2>
       <p className="mt-3 max-w-2xl text-lg text-muted">{t.text}</p>
       <p className="mt-2 text-sm font-semibold">— {t.by}</p>
