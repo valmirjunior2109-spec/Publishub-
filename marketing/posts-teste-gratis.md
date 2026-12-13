@@ -16,7 +16,7 @@ Inglês:
 
 > Built with Claude Code, Cursor, Lovable or Bolt?
 >
-> Drop your app link. I'll test it by hand in a real browser: sign-up, login, main flow, desktop and phone.
+> Drop your app link. I'll test it by hand: sign-up, login, main flow, desktop and phone.
 >
 > You get what broke, with screenshots, ready to paste into your agent.
 >
@@ -26,7 +26,7 @@ Português:
 
 > Fez um app com Claude Code, Cursor, Lovable ou Bolt?
 >
-> Manda o link. Testo à mão num navegador de verdade: cadastro, login, fluxo principal, no PC e no celular.
+> Manda o link. Testo à mão: cadastro, login, fluxo principal, no PC e no celular.
 >
 > Você recebe o que quebrou, com print, pronto para colar no seu agente.
 >
