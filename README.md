@@ -36,7 +36,7 @@ Publishub is meant to be an independent check, outside the agent: run the journe
 
 ## Product status
 
-The home page shows the same three columns (`frontend/src/content/home.tsx`, `status`). Keep them in sync.
+Since December 2026 the home page is the Founding Customers page (`frontend/src/components/founding/FoundingPage.tsx`), so these columns live only here.
 
 **Available now:** Publishub Check (real-browser check of public pages on desktop and phone: JavaScript crashes, failed requests, broken pages and links, mobile layout, load time, HTTPS, link previews), a report with evidence for the coding agent, "check again" comparison, Publishub Monitor (daily, beta), manual checks of critical flows by the founder, and stillworks.
 
@@ -61,8 +61,7 @@ The home page shows the same three columns (`frontend/src/content/home.tsx`, `st
 ```text
 Browser ──► Next.js on Vercel (frontend/)
              ├─ pages
-             │   /                  landing page + waitlist + Founding Customers card (#pricing)
-             │   /founding          Founding Customers page
+             │   /                  the Founding Customers page (the home since December 2026; /founding redirects here)
              │   /check             Publishub Check (paste a URL) → /check/[id] report (?prev= compares with an earlier run)
              │   /check/shared      public result page for shared posts (counts only, noindex)
              │   /monitor/[id]      confirm or stop a Publishub Monitor (from the email links)
@@ -168,7 +167,7 @@ npm run typecheck   # tsc --noEmit
 npm run build       # production build
 ```
 
-Then smoke-test the running build (`npm run start`): `/`, `/pt`, `/check`, `/founding`, `/privacy`, `/terms`, `/admin`, the waitlist form, the Founding Customers button and `GET /api/health`. To run the check engine locally, set `CHROME_EXECUTABLE_PATH` and use `npm run check:batch -- <url>` (only public URLs are accepted).
+Then smoke-test the running build (`npm run start`): `/`, `/pt`, `/check`, `/privacy`, `/terms`, `/admin`, the Founding Customers button and `GET /api/health`. To run the check engine locally, set `CHROME_EXECUTABLE_PATH` and use `npm run check:batch -- <url>` (only public URLs are accepted).
 
 The legacy Python backend has its own suite (`cd backend && pip install -r requirements-dev.txt && pytest`); see [Legacy](#legacy-code-and-data).
 
@@ -235,7 +234,7 @@ The waitlist lived on the landing page (`/`). Migrations: `supabase/migrations/2
 
 Since December 2026 there is no free first check and no waitlist: validation is by paying customers. The automated product doesn't exist yet; until it does, the founder does the checks by hand.
 
-- Every call to action on `/founding` (and the home's pricing card and closing section) opens the checkout directly. `/founding` explains what happens after subscribing, offers an email for questions, and shows a sample report (`components/founding/SampleReport.tsx`), labeled as an illustrative example. Swap it for a real report, with permission, when there is one.
+- The Founding Customers page is the home (`/` and `/pt`; `/founding` and `/pt/founding` redirect there). Every call to action on it opens the checkout directly. It explains what happens after subscribing, offers an email for questions, and shows a sample report (`components/founding/SampleReport.tsx`), labeled as an illustrative example. Swap it for a real report, with permission, when there is one.
 - The `/check` report still has the verification request (`components/check/VerificationRequest.tsx`, `POST /api/verification-request`): it now says the weekly checks are the paid plan, and the founder replies with how it would work for that app.
 
 **The founding plan (charged from the day you subscribe)**

@@ -204,7 +204,7 @@ export function FoundingPage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------- 8. dúvidas ---------- */}
-      <section aria-labelledby="faq-heading" className="border-t border-line bg-surface">
+      <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 border-t border-line bg-surface">
         <div className="container-page grid gap-8 py-16 sm:py-24 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
           <h2 id="faq-heading" className="text-3xl font-bold sm:text-[2.5rem] sm:leading-[1.1]">
             {t.faqTitle}
@@ -214,7 +214,8 @@ export function FoundingPage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------- 9. convite final ---------- */}
-      <section aria-labelledby="final-heading" className="container-page py-16 text-center sm:py-24">
+      {/* early-access: o endereço antigo da lista de espera (README do stillworks, posts) cai aqui */}
+      <section id="early-access" aria-labelledby="final-heading" className="container-page scroll-mt-20 py-16 text-center sm:py-24">
         <h2 id="final-heading" className="text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]">
           {t.final.title}
         </h2>

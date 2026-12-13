@@ -53,8 +53,11 @@ async function redirects() {
     // /es/terms → /terms: esses idiomas não existem mais
     { source: `/:locale(${LOCALES})`, destination: "/", permanent: true },
     { source: `/:locale(${LOCALES})/:path*`, destination: "/:path*", permanent: true },
-    // /pt, /pt/check (e os relatórios em /pt/check/...) e /pt/founding existem; os outros endereços antigos em /pt vão para a versão sem /pt
-    { source: "/pt/:path((?!check(?:/|$)|founding$).+)", destination: "/:path", permanent: true },
+    // o Founding Customers virou a home (dezembro de 2026)
+    { source: "/founding", destination: "/", permanent: true },
+    { source: "/pt/founding", destination: "/pt", permanent: true },
+    // /pt e /pt/check (e os relatórios em /pt/check/...) existem; os outros endereços antigos em /pt vão para a versão sem /pt
+    { source: "/pt/:path((?!check(?:/|$)).+)", destination: "/:path", permanent: true },
     { source: "/pricing", destination: "/#pricing", permanent: true },
     // a lista de espera morou em /verify antes de virar a home (temporário: o endereço pode voltar a ser usado)
     { source: "/verify", destination: "/", permanent: false },

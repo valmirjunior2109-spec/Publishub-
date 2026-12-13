@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import { HomePage } from "@/components/home/HomePage";
-import { HOME_COPY } from "@/content/home";
+import { FoundingPage } from "@/components/founding/FoundingPage";
+import { FOUNDING_COPY } from "@/content/founding";
 import { SITE_NAME } from "@/lib/site";
-import { WAITLIST_PATH } from "@/lib/waitlist";
 
-const t = HOME_COPY.en.meta;
-// a prévia de link diz o posicionamento ("Build with AI. Ship with confidence.") e a descrição, o que o produto faz
-const ogTitle = `${SITE_NAME}: Build with AI. Ship with confidence.`;
+/**
+ * A home é a página do Founding Customers (desde dezembro de 2026): a validação é por cliente pagante, então o
+ * domínio principal vende o plano pago. /founding redireciona para cá (next.config.ts).
+ */
+const t = FOUNDING_COPY.en.meta;
 
 export const metadata: Metadata = {
-  title: { absolute: `${SITE_NAME}: ${t.title}` },
+  title: { absolute: `${t.title} · ${SITE_NAME}` },
   description: t.description,
-  keywords: t.keywords,
-  alternates: { canonical: WAITLIST_PATH, languages: { "en-US": "/", "pt-BR": "/pt" } },
-  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US", alternateLocale: ["pt_BR"], url: WAITLIST_PATH, title: ogTitle, description: t.description },
-  twitter: { card: "summary_large_image", title: ogTitle, description: t.description },
+  alternates: { canonical: "/", languages: { "en-US": "/", "pt-BR": "/pt" } },
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US", alternateLocale: ["pt_BR"], url: "/", title: t.title, description: t.description },
+  twitter: { card: "summary_large_image", title: t.title, description: t.description },
 };
 
 export default function Home() {
-  return <HomePage locale="en" />;
+  return <FoundingPage locale="en" />;
 }
