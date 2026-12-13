@@ -10,21 +10,27 @@ Regras (de `docs/marca/posicionamento.md`):
 
 ---
 
-## 1. Post principal no X (inglês)
+## 1. Post no X (um post só, sem fio nem comentário)
 
-> Built something with Claude Code, Cursor, Lovable or Bolt?
->
-> Reply with the link and I'll test it by hand in a real browser: sign-up, login, the main flow, on desktop and phone.
->
-> You get a short list of what broke, with screenshots, written so you can paste it straight into your coding agent.
->
-> Free. Only apps you own. I'll do the first 20.
+Inglês:
 
-Resposta no próprio post (fio), logo depois:
-
-> Why I'm doing this: the agent that wrote the change is usually the one asked if it works. I'm building Publishub (check that your AI-built app still works, before your users do) and I want to see what actually breaks in real apps.
+> Built with Claude Code, Cursor, Lovable or Bolt?
 >
-> I won't share your app or the results anywhere without asking.
+> Drop your app link. I'll test it by hand in a real browser: sign-up, login, main flow, desktop and phone.
+>
+> You get what broke, with screenshots, ready to paste into your agent.
+>
+> Free. Your own apps only. Results stay private. First 20.
+
+Português:
+
+> Fez um app com Claude Code, Cursor, Lovable ou Bolt?
+>
+> Manda o link. Testo à mão num navegador de verdade: cadastro, login, fluxo principal, no PC e no celular.
+>
+> Você recebe o que quebrou, com print, pronto para colar no seu agente.
+>
+> Grátis. Só apps seus. Resultado fica entre nós. Os 20 primeiros.
 
 ---
 
