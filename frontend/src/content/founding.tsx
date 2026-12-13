@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
 /**
- * Os textos da página do Founding Customers (/founding e /pt/founding). Desde dezembro de 2026 a validação é só
+ * Os textos da página do Founding Customers, que é a home (/ e /pt). Desde dezembro de 2026 a validação é só
  * por cliente pagante: não há verificação grátis nem lista de espera.
  *   1. a pessoa assina (cobrada no dia; a primeira mensalidade é reembolsável a pedido);
  *   2. em até 48 horas o fundador combina os fluxos por e-mail e faz as verificações à mão, toda semana;

@@ -70,8 +70,8 @@ export const FOUNDING_PERKS_LAUNCH_PT = [
   "Sem terminal nem CI: funciona também para apps feitos no Lovable, Bolt e v0",
 ] as const;
 
-/** A âncora de "Como funciona" na página /founding (o nome antigo, "free-check", segue valendo em links antigos). */
-export const FREE_CHECK_ANCHOR = "free-check";
+/** A âncora de "Como funciona" na home (o menu do cabeçalho aponta para ela). */
+export const FREE_CHECK_ANCHOR = "how-it-works";
 
 /** Onde mora o núcleo open source. */
 export const STILLWORKS_URL = "https://github.com/valmirjunior2109-spec/stillworks";
@@ -81,8 +81,8 @@ export function stillworksLink(content: string): string {
   return `${STILLWORKS_URL}?${new URLSearchParams({ utm_source: "publishub", utm_medium: "site", utm_campaign: "stillworks", utm_content: content })}`;
 }
 
-/** A página dedicada do Founding Customers (/founding e /pt/founding). */
-export const FOUNDING_PATH = "/founding";
+/** Onde mora a página do Founding Customers: a home (/ e /pt). /founding e /pt/founding redirecionam para ela. */
+export const FOUNDING_PATH = "/";
 
 export const PAYMENT_SUCCESS_PATH = "/payment/success";
 export const PRICING_ANCHOR = "pricing";

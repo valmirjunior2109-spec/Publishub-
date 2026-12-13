@@ -4,6 +4,7 @@ import { foundingSpots } from "@/lib/server/founding";
 import { foundingCustomersPriceId, stripe } from "@/lib/server/stripe";
 import { cleanUtm, crossSite, readJson } from "@/lib/server/waitlist";
 import { FOUNDING_CUSTOMERS_PRODUCT, FOUNDING_PATH, FOUNDING_TERMS, formatFoundingPrice, PAYMENT_SUCCESS_PATH } from "@/lib/founding";
+import { localePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
         },
       },
       success_url: `${SITE_URL}${PAYMENT_SUCCESS_PATH}?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${SITE_URL}${pt ? "/pt" : ""}${FOUNDING_PATH}`,
+      cancel_url: `${SITE_URL}${localePath(pt ? "pt" : "en", FOUNDING_PATH)}`,
     });
     if (!session.url) return errorJson("Checkout is unavailable right now.", 502, "CHECKOUT_ERROR");
     return json({ url: session.url });
