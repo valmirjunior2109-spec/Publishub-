@@ -553,6 +553,255 @@ export async function GET(request: Request) {
     source: "guide_supabase_signup_prod",
     updated: "2026-12-08",
   },
+  {
+    slug: "google-login-redirect-uri-mismatch-supabase",
+    title: "Google login works locally but fails in production (redirect_uri_mismatch): how to fix it",
+    description:
+      "\"Sign in with Google\" works on localhost, but in production Google shows Error 400: redirect_uri_mismatch, blocks the login, or sends the user back to localhost. The causes and the exact settings to change, with Supabase Auth.",
+    answer:
+      "Google only sends users back to addresses listed in your OAuth client's Authorized redirect URIs. With Supabase, that address is your project's callback, https://<project-ref>.supabase.co/auth/v1/callback, not your app. After Google, Supabase sends the user to your app only if that address is in its Redirect URLs list; otherwise it falls back to the Site URL, which is localhost on a new project. Fix the Google client, the Supabase URL settings and the redirectTo in your code, then test on the live site.",
+    sections: [
+      {
+        heading: "Find your symptom",
+        steps: [
+          { title: "Google shows \"Error 400: redirect_uri_mismatch\"", text: "The callback address in the request isn't in the Authorized redirect URIs of your Google OAuth client. Google compares it character by character: http vs https, a trailing slash or a different project ref all count." },
+          { title: "Google login works, then the user lands on localhost", text: "Supabase didn't accept the address your code asked to return to, so it used the Site URL, which is still http://localhost:3000." },
+          { title: "\"Access blocked\" or \"403: access_denied\" for everyone except you", text: "The OAuth consent screen in Google Cloud is still in Testing, which only lets the test users you listed sign in." },
+          { title: "The user comes back to your site but isn't logged in", text: "With the PKCE flow, the return URL carries a ?code= that your callback route has to exchange for a session. Without that route the login silently goes nowhere." },
+        ],
+      },
+      {
+        heading: "Fix the Google side",
+        steps: [
+          {
+            title: "Copy the callback from Supabase",
+            text: "In the Supabase dashboard, open Authentication → Sign In / Providers → Google. It shows the Callback URL for your project. Copy it exactly.",
+            code: `https://<project-ref>.supabase.co/auth/v1/callback`,
+          },
+          {
+            title: "Add it to the OAuth client",
+            text: "In Google Cloud Console, open APIs & Services → Credentials, edit your OAuth 2.0 Client ID and add that address under Authorized redirect URIs. Add your site's address (https://yourapp.com) under Authorized JavaScript origins. If you use a custom domain for Supabase Auth, add that callback too.",
+          },
+          {
+            title: "Publish the consent screen",
+            text: "In the OAuth consent screen settings, move the app from Testing to In production. Basic sign-in scopes (email, profile, openid) don't need Google's full verification, though Google may ask you to confirm the app's details.",
+          },
+        ],
+      },
+      {
+        heading: "Fix the Supabase side and the code",
+        steps: [
+          {
+            title: "Set the Site URL and Redirect URLs",
+            text: "In Authentication → URL Configuration, set Site URL to your production domain and add every address users can return to, including previews.",
+            code: `https://yourapp.com/**
+http://localhost:3000/**
+https://*-yourteam.vercel.app/**`,
+          },
+          {
+            title: "Pass redirectTo built from the current address",
+            text: "So the same code works locally, in previews and in production. AI-generated code often hardcodes localhost here, or leaves it out.",
+            code: `await supabase.auth.signInWithOAuth({
+  provider: "google",
+  options: { redirectTo: \`\${window.location.origin}/auth/callback\` },
+});`,
+          },
+          {
+            title: "Exchange the code on the callback route",
+            text: "With @supabase/ssr (PKCE), the callback route must call exchangeCodeForSession(code) and then redirect to the app. It's the same route used for email confirmation links; see the guide on Supabase sign-up in production for a full example.",
+          },
+        ],
+      },
+      {
+        heading: "Confirm the fix",
+        paragraphs: [
+          "Open the deployed site in a private window, sign in with a Google account that isn't on your test-user list, and check that you land logged in on the right page. Then log out and sign in again. Testing on localhost proves nothing here: every one of these problems only exists on the real domain.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Which redirect URI goes in Google Cloud: my site or Supabase?",
+        a: "Supabase's callback, https://<project-ref>.supabase.co/auth/v1/callback. Google returns the user to Supabase, and Supabase then sends them to your site using redirectTo, which must be in Supabase's Redirect URLs list.",
+      },
+      {
+        q: "I changed the settings and still get redirect_uri_mismatch. Why?",
+        a: "Check the exact address in the error details (click \"error details\" on Google's page) against the list: same scheme, same domain, no extra slash. Also check you edited the OAuth client whose Client ID is saved in Supabase. Changes in Google Cloud can take a few minutes to apply.",
+      },
+      {
+        q: "Does this apply to apps built with Lovable or Bolt?",
+        a: "Yes. They use Supabase Auth, so the Google Cloud and Supabase settings are the same. If you bring your own Google client, the callback to authorize is your Supabase project's.",
+      },
+    ],
+    source: "guide_google_oauth_prod",
+    updated: "2026-12-14",
+  },
+  {
+    slug: "stripe-checkout-works-in-test-mode-fails-live",
+    title: "Stripe checkout works in test mode but fails in live mode: how to fix it",
+    description:
+      "Payments worked with test cards, but after switching to live keys checkout errors out, the webhook never arrives, or customers pay and get nothing. The causes and what to change.",
+    answer:
+      "Stripe keeps test mode and live mode completely separate: products, prices, customers, webhook endpoints and signing secrets created in test mode don't exist in live mode. So after you swap in the live keys, the code still points to test price IDs, there is no live webhook endpoint, and the webhook secret no longer matches. Recreate the prices and the webhook endpoint in live mode, put the live values in your production environment variables, redeploy, and make one real payment to confirm.",
+    sections: [
+      {
+        heading: "Find your symptom",
+        steps: [
+          { title: "\"No such price: 'price_...'\"", text: "The price ID in your code or environment was created in test mode. Live mode has different IDs, even for a product with the same name." },
+          { title: "Checkout works, but the order, plan or access never updates", text: "Your app updates the database from a webhook, and there is no webhook endpoint in live mode, or it points to an old URL." },
+          { title: "Webhook returns 400: \"No signatures found matching the expected signature\"", text: "The server still has the test mode signing secret, or the code parses the body as JSON before verifying it. The signature is computed over the raw request body." },
+          { title: "\"Invalid API Key provided\" or a mode mismatch error", text: "The secret key (sk_live_) and the publishable key (pk_live_) come from different modes, or the production deploy still has the old values." },
+        ],
+      },
+      {
+        heading: "Fix it",
+        steps: [
+          {
+            title: "Recreate products and prices in live mode",
+            text: "Switch the Stripe dashboard out of test mode, create the products and prices (or copy them over from test mode where the dashboard offers it), and put the new price_ IDs in your production environment variables, not in the code.",
+          },
+          {
+            title: "Create the live webhook endpoint",
+            text: "In live mode, open Developers → Webhooks, add your production URL (for example https://yourapp.com/api/stripe/webhook) and select the same events you used in testing, such as checkout.session.completed and customer.subscription.updated.",
+          },
+          {
+            title: "Use the live signing secret and the raw body",
+            text: "Each endpoint has its own whsec_ secret. Put the live one in production. In a Next.js route handler, read the body with request.text(), not request.json(), before verifying.",
+            code: `const body = await request.text();
+const signature = request.headers.get("stripe-signature")!;
+const event = stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!);`,
+          },
+          {
+            title: "Set the variables for Production and redeploy",
+            text: "On Vercel or Netlify, environment variables are set per environment (Production, Preview, Development), and a running deploy keeps the values it was built with. After changing them, redeploy production.",
+          },
+          {
+            title: "Check the account can take live payments",
+            text: "Stripe only accepts live payments once the account is activated: business details and a bank account for payouts. The dashboard shows what's missing.",
+          },
+        ],
+      },
+      {
+        heading: "Confirm with one real payment",
+        paragraphs: [
+          "Buy your cheapest plan on the live site with a real card, then check three things: the payment shows in the live dashboard, the webhook delivery shows 200 in Developers → Webhooks, and your app gave the access it should. Refund the payment from the dashboard afterwards. Test cards don't work in live mode, so this is the only end-to-end proof.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I keep test mode and live mode in the same code?",
+        a: "Yes, if every mode-specific value comes from environment variables: the secret key, the publishable key, the price IDs and the webhook secret. Use the test values in Development and Preview and the live values in Production.",
+      },
+      {
+        q: "Stripe says the webhook was delivered, but nothing changed in my app. Why?",
+        a: "The handler answered 200 but failed after that, or ignored the event type. Look at your server logs for that request and check that the handler matches the event Stripe sent, and that it finds the user, for example by the metadata or customer ID you set at checkout.",
+      },
+      {
+        q: "Does this apply to apps built with Lovable, Bolt or Cursor?",
+        a: "Yes. The Stripe side is the same whatever wrote the code. AI-generated code often hardcodes test price IDs or parses the webhook body as JSON, so check those two first.",
+      },
+    ],
+    source: "guide_stripe_live_mode",
+    updated: "2026-12-14",
+  },
+  {
+    slug: "is-my-supabase-database-exposed-rls",
+    title: "Is my Supabase database exposed? How to check your tables and RLS",
+    description:
+      "The Supabase anon key is public by design: anyone can find it in your app. Whether that exposes your data depends on row-level security (RLS). How to check each table in five minutes, and how to fix it.",
+    answer:
+      "Your Supabase anon key ships to every visitor's browser, so anyone can call your database's API with it. What protects the data is row-level security (RLS): a table in the public schema without RLS can be read, and often changed, by anyone who has the key. Check that RLS is on for every table, that no policy uses true where it should check the user, and that the service_role key is never in your frontend. The Security Advisor in the Supabase dashboard flags the first problem for you.",
+    sections: [
+      {
+        heading: "Check in five minutes",
+        steps: [
+          {
+            title: "Open the Security Advisor",
+            text: "In the Supabase dashboard, open Advisors → Security Advisor. A warning like \"RLS Disabled in Public\" names each table anyone with your anon key can read.",
+          },
+          {
+            title: "List the tables without RLS",
+            text: "In the SQL Editor, run this. Any row with rowsecurity = false is open to the API.",
+            code: `select tablename, rowsecurity
+from pg_tables
+where schemaname = 'public'
+order by rowsecurity, tablename;`,
+          },
+          {
+            title: "Look for policies that let everyone in",
+            text: "A policy whose condition is just true, for the anon or public role, opens the table even with RLS on. That's right for public content like blog posts and wrong for anything that belongs to a user.",
+            code: `select tablename, policyname, cmd, roles, qual
+from pg_policies
+where schemaname = 'public'
+order by tablename;`,
+          },
+          {
+            title: "Try it as a stranger, on your own project",
+            text: "Call the API with only the anon key, as anyone could. If it returns rows of private data, the table is exposed. Only do this on a project you own.",
+            code: `curl "https://<project-ref>.supabase.co/rest/v1/<table>?select=*&limit=1" \\
+  -H "apikey: <anon-key>" \\
+  -H "Authorization: Bearer <anon-key>"`,
+          },
+          {
+            title: "Search your frontend for the service_role key",
+            text: "The service_role key bypasses RLS entirely. It must only live on the server. Search your code and your deployed JavaScript for it, and for environment variables starting with NEXT_PUBLIC_ or VITE_ that hold it.",
+          },
+        ],
+      },
+      {
+        heading: "Fix it",
+        steps: [
+          {
+            title: "Turn RLS on",
+            text: "With RLS on and no policies, the anon and authenticated roles can't read or write anything, so your app may stop working until you add policies. That's the safe starting point.",
+            code: `alter table public.notes enable row level security;`,
+          },
+          {
+            title: "Add policies that check the user",
+            text: "For data that belongs to a user, compare the row's owner with the logged-in user. Add one policy per action your app needs.",
+            code: `create policy "Users read their own notes"
+on public.notes for select
+to authenticated
+using ((select auth.uid()) = user_id);
+
+create policy "Users add their own notes"
+on public.notes for insert
+to authenticated
+with check ((select auth.uid()) = user_id);`,
+          },
+          {
+            title: "Rotate a leaked service_role key",
+            text: "If the service_role key was ever in your frontend or a public repository, generate new API keys in the dashboard's API settings and update your server's environment variables. Removing it from the code isn't enough: it may already be copied.",
+          },
+          {
+            title: "Test with two accounts",
+            text: "Sign up twice. Logged in as the second account, try to open the first account's data. If you can see it, a policy is still too open.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Isn't the anon key supposed to be secret?",
+        a: "No. It's designed to be public and it's in every visitor's browser. It identifies your project; RLS policies decide what it can do. The key that must stay secret is service_role.",
+      },
+      {
+        q: "Why didn't Supabase turn RLS on for my table?",
+        a: "Tables created in the Table Editor get RLS on by default, but tables created with SQL (in the SQL Editor or a migration, which is how AI tools usually create them) don't, unless the SQL enables it.",
+      },
+      {
+        q: "Does this apply to apps built with Lovable or Bolt?",
+        a: "Yes. Their apps call Supabase from the browser with the anon key, so RLS is the only thing between your data and the internet. Run the checks above on the Supabase project behind the app.",
+      },
+      {
+        q: "Does a passing check mean my app is secure?",
+        a: "No. These checks cover the most common Supabase mistake in AI-built apps, not everything. They are not a full security audit.",
+      },
+    ],
+    source: "guide_supabase_rls_exposed",
+    updated: "2026-12-14",
+  },
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {
