@@ -802,6 +802,78 @@ with check ((select auth.uid()) = user_id);`,
     source: "guide_supabase_rls_exposed",
     updated: "2026-12-14",
   },
+  {
+    slug: "bolt-app-works-in-preview-not-after-deploy",
+    title: "Bolt app works in the preview but not after deploying: what to check",
+    description:
+      "Your Bolt project runs fine in the preview, but the published or deployed site is blank, empty or broken. The usual causes: environment variables, old builds, and URLs that only worked in the preview.",
+    answer:
+      "The Bolt preview and the live site are two separate things: changes you make in Bolt don't reach a published site until you update it, and a site you deploy to another host (Netlify, Vercel) doesn't get the environment variables Bolt had. Open the live site with the browser console and the Network tab open, find the failing request or the \"undefined\" value, then check three things in order: did you publish the latest version, are the environment variables set where the site actually runs, and do your API, login and webhook settings allow the live URL.",
+    sections: [
+      {
+        heading: "Find your symptom",
+        steps: [
+          { title: "The live site is missing your latest changes", text: "Bolt doesn't apply changes to a published site by itself. Use the Update option in the Publish menu to push the latest version." },
+          { title: "Data doesn't load, or the page is blank, only on the live site", text: "Open DevTools (F12). Red requests in the Network tab, or errors in the Console tab that mention undefined values or a failed request, usually point to a missing environment variable or a blocked API call." },
+          { title: "Login or payments fail only on the live site", text: "The login provider, the payment provider or your own API may only know the preview URL. The live URL has to be added there too." },
+          { title: "Works after publishing in Bolt, breaks after moving to Netlify or Vercel", text: "The new host builds your code from scratch and has none of the values stored in Bolt. You have to add them to the new host." },
+        ],
+      },
+      {
+        heading: "Fix it",
+        steps: [
+          {
+            title: "Publish the latest version",
+            text: "In Bolt, open the Publish menu and use Update. Then reload the live URL with a hard refresh to skip the cached copy.",
+          },
+          {
+            title: "Add the environment variables on the host that runs the site",
+            text: "If you deployed to Netlify, add each value under Project configuration, then Environment variables. A change only applies after a new build and deploy, so trigger a redeploy afterwards. On Vercel, the same idea applies: set them in the project's environment variables and redeploy.",
+          },
+          {
+            title: "Use the right name for browser code",
+            text: "In a Vite project, only variables that start with VITE_ are exposed to code that runs in the browser, and their values are fixed at build time. A variable without the prefix is undefined in the browser, and changing a value later means rebuilding.",
+            code: `// works in the browser (Vite)
+const url = import.meta.env.VITE_SUPABASE_URL;
+
+// undefined in the browser: no VITE_ prefix
+const url2 = import.meta.env.SUPABASE_URL;`,
+          },
+          {
+            title: "Keep secrets out of the browser",
+            text: "Bolt separates secrets from environment variables. A secret is only read by server functions and is never written into your files or your published site. An environment variable that your browser code reads ends up in what every visitor receives, so use it only for values the browser needs, and keep things like a payment provider's secret key as secrets.",
+          },
+          {
+            title: "Add the live URL everywhere it was preview-only",
+            text: "Check the allowed origins or CORS list of your backend, the redirect URLs of your login provider, and the webhook URL of your payment provider. Replace or add the live address next to the preview one.",
+          },
+        ],
+      },
+      {
+        heading: "Confirm it works",
+        paragraphs: [
+          "Open the live URL in a private window, so no old session or cache helps you. Load the home page, sign up with a new account, save something and reload to see it is still there. Then check the console and the Network tab one more time: no red errors means the live site matches the preview.",
+          "Publishub tests web apps, not social media posts. Its free Publishub Check looks at public pages of your live site, Publishub Monitor (beta) keeps checking them, and Founding Customers get a manual verification of their app. Automated tests of logged-in flows are still in development.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Why does the preview work if the live site doesn't?",
+        a: "They run in different places. The preview is a hosted copy that Bolt manages, and the live site is a separate published (or deployed) copy with its own settings, its own variables and its own URL. Anything that depends on a setting, a URL or a value has to be set on the live one too.",
+      },
+      {
+        q: "I changed an environment variable and nothing happened. Why?",
+        a: "In a Vite app the value is baked in when the site is built, and Netlify applies variable changes only to new deploys. Redeploy, then hard refresh.",
+      },
+      {
+        q: "Does this apply to Lovable, v0 or Replit apps too?",
+        a: "The same habits do: check the console, the variables on the live host and the URLs registered with other services. The menu names differ from tool to tool.",
+      },
+    ],
+    source: "guide_bolt_preview_live",
+    updated: "2026-12-14",
+  },
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {
