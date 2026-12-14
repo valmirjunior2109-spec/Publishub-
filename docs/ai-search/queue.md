@@ -7,7 +7,7 @@ problema agora (alta intenção), depois perguntas de comparação de ferramenta
 - [x] My app works on localhost but breaks after deploying to Vercel or Netlify. Why? (works-on-localhost-not-in-production)
 - [x] Blank white screen after deploy: how to fix it (React, Vite, Next.js) (blank-white-screen-after-deploy)
 - [x] How to test an app built with AI: the options compared (how-to-test-an-ai-built-app-tools-compared)
-- [ ] Bolt app works in the preview but not after deploying: what to check
+- [x] Bolt app works in the preview but not after deploying: what to check (bolt-app-works-in-preview-not-after-deploy)
 - [ ] "Failed to fetch" error in my app: what it means and how to fix it
 - [ ] How to check if my Supabase app leaks other users' data (row-level security)
 - [ ] Stripe checkout works in test mode but fails in production: what to check
