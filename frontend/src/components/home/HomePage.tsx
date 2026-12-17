@@ -30,6 +30,7 @@ import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutBu
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { HOME_COPY } from "@/content/home";
 import { cn } from "@/lib/cn";
+import { FIX_PATH } from "@/lib/fix";
 import { FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, PRICING_ANCHOR } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
@@ -254,10 +255,10 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.hero.description}
             </p>
             <div className="enter mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start" style={enter(260)}>
-              <a href={`#${EARLY_ACCESS_ANCHOR}`} data-cta="hero_founding" className={buttonClasses("primary", "lg")}>
+              <Link href={localePath(locale, FIX_PATH)} data-cta="hero_fix" className={buttonClasses("primary", "lg")}>
                 {t.hero.ctaPrimary}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </a>
+              </Link>
               <a href={`#${HOW_ANCHOR}`} data-cta="hero_how_it_works" className={buttonClasses("ghost", "lg", "!border-line-strong text-ink hover:text-ink")}>
                 {t.hero.ctaSecondary}
               </a>
