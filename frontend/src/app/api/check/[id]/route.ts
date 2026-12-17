@@ -1,18 +1,28 @@
+import { lockReport, UNLOCK_PARAM } from "@/lib/check/unlock";
 import { deleteCheck, getCheck } from "@/lib/server/checks";
 import { ConfigError, UUID_RE } from "@/lib/server/db";
 import { errorJson, json } from "@/lib/server/request";
+import { confirmUnlockSession } from "@/lib/server/unlock";
 import { crossSite, readJson } from "@/lib/server/waitlist";
 
 export const runtime = "nodejs";
 
-/** GET → o relatório do teste (o navegador consulta a cada poucos segundos até "done" ou "failed"). */
-export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+/**
+ * GET ?l=pt&unlock=<sessão> → o relatório do teste (o navegador consulta a cada poucos segundos até "done" ou "failed").
+ * Sem o relatório completo pago, sai trancado: só o resumo, um problema inteiro e o tipo dos outros (lib/check/unlock.ts).
+ * unlock: a volta do Stripe Checkout; o pagamento é conferido no Stripe antes de liberar.
+ */
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!UUID_RE.test(id)) return errorJson("Check not found.", 404, "NOT_FOUND");
+  const query = new URL(request.url).searchParams;
+  const locale = query.get("l") === "pt" ? "pt" : "en";
   try {
-    const report = await getCheck(id);
+    let report = await getCheck(id);
     if (!report) return errorJson("Check not found.", 404, "NOT_FOUND");
-    return json(report);
+    const session = query.get(UNLOCK_PARAM);
+    if (session && !report.unlocked && (await confirmUnlockSession(id, session))) report = { ...report, unlocked: true };
+    return json(report.unlocked ? report : lockReport(report, locale));
   } catch (error) {
     if (error instanceof ConfigError) return errorJson("Free checks aren't available right now.", 503, "NOT_CONFIGURED");
     console.error("app check read failed", error);

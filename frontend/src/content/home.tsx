@@ -1,7 +1,18 @@
 import Link from "next/link";
 import type { FaqItem } from "@/components/FaqList";
 import { CHECK_LIMIT_PER_HOUR } from "@/lib/check/types";
-import { FOUNDING_PERKS_LAUNCH, FOUNDING_PERKS_LAUNCH_PT, FOUNDING_PERKS_NOW, FOUNDING_PERKS_NOW_PT, FOUNDING_TERMS, STILLWORKS_URL } from "@/lib/founding";
+import {
+  FOUNDING_PERKS_LAUNCH,
+  FOUNDING_PERKS_LAUNCH_PT,
+  FOUNDING_PERKS_NOW,
+  FOUNDING_PERKS_NOW_PT,
+  FOUNDING_PRICE_WHY,
+  FOUNDING_PRICE_WHY_PT,
+  FOUNDING_PRICE_WHY_TITLE,
+  FOUNDING_PRICE_WHY_TITLE_PT,
+  FOUNDING_TERMS,
+  STILLWORKS_URL,
+} from "@/lib/founding";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -49,7 +60,7 @@ const en = {
     h1: "Know your app broke before your users do.",
     // o trecho do h1 que ganha o marca-texto amarelo
     h1Mark: "before your users do.",
-    sub: "Free check in a minute. Daily monitoring for US$ 19/month.",
+    sub: "Free summary in a minute. Full report for US$ 9, or daily monitoring for US$ 19/month.",
     description:
       "Publishub opens your app in a real browser, on desktop and phone, and shows crashes, failed requests and broken pages. The Monitor runs the same check every day and emails you only when something new breaks.",
     ctaPrimary: "Check my app free",
@@ -100,8 +111,8 @@ const en = {
         text: "Publishub opens your app in Chromium on desktop and on a phone-sized screen, visits your key pages and follows internal links, recording every crash and failed request.",
       },
       {
-        title: "You get the report",
-        text: "Each problem comes with the failing request, the error and screenshots, written to paste into Claude Code or Cursor. Fix it and run the check again.",
+        title: "You see the result right away",
+        text: "Free: how many problems, what kind, and the most serious one in full. For US$ 9, the full report: every problem with the failing request, the error and steps to reproduce, ready to paste into Claude Code or Cursor, plus re-checks.",
       },
       {
         title: "Turn on the Monitor",
@@ -145,7 +156,7 @@ const en = {
           "Free real-browser check of your public pages, on desktop and phone",
           "Detection of JavaScript crashes, failed requests, broken pages and broken internal links",
           "Sign-up test (beta): creates a real test account and reports pass, fail, unclear, blocked or not found, with the failing request and screenshots",
-          "A report with evidence, ready to paste into your coding agent, and “check again” to confirm a fix",
+          "A free summary of every check; the full report with evidence, the agent prompt and re-checks for US$ 9, one-time",
           "Publishub Monitor: your public pages checked every day, with an email only when something new breaks (US$ 19/month)",
           "stillworks: the open-source engine, as a CLI and an MCP server",
         ],
@@ -171,8 +182,8 @@ const en = {
   },
   plans: {
     eyebrow: "Pricing",
-    title: "Check free. Pay only to have it checked every day.",
-    sub: "Both work today, in US dollars, worldwide, fully automatic. The free tier checks your app when you ask; the Monitor checks it every day and emails you when something new breaks.",
+    title: "See the result free. Pay for the details, or for a check every day.",
+    sub: "Everything works today, in US dollars, worldwide, fully automatic. The free check shows what's wrong; the full report shows how to fix it; the Monitor checks every day and emails you when something new breaks.",
     free: {
       name: "Free",
       price: "$0",
@@ -180,12 +191,14 @@ const en = {
       items: [
         "Real-browser check of your public pages, on desktop and phone",
         "Sign-up test with a real test account (beta, free while in beta)",
-        "A report with evidence, ready for your coding agent",
-        "Check again to confirm fixes; share or delete any report",
+        "A summary: how many problems, what kind, and the most serious one in full",
+        "Share or delete any report",
         `Up to ${CHECK_LIMIT_PER_HOUR} checks per hour`,
       ],
       note: "No sign-up needed to run a check.",
       cta: "Run a free check",
+      paidTitle: "Full report · US$ 9, one-time",
+      paidText: "Every problem with evidence and steps to reproduce, the prompt for your coding agent, every page we opened, and re-checks to confirm your fixes. Unlocked right on the report, refundable on request within 14 days.",
     },
     founding: {
       name: "Publishub Monitor",
@@ -193,6 +206,8 @@ const en = {
       tagline: "For apps that can't break without you knowing.",
       first: `Run the free check, then turn on the monitor from the report. Your first payment is refundable on request within ${R} days.`,
       perksTitle: "If you subscribe, from day one:",
+      whyTitle: FOUNDING_PRICE_WHY_TITLE,
+      why: [...FOUNDING_PRICE_WHY] as string[],
       perks: [...FOUNDING_PERKS_NOW] as string[],
       launchTitle: "Included at the same price when they launch (in development, no date yet):",
       launchPerks: [...FOUNDING_PERKS_LAUNCH] as string[],
@@ -258,7 +273,11 @@ const en = {
     },
     {
       q: "What does it cost?",
-      a: `The public-page check and the sign-up test (beta) are free. The Publishub Monitor, which checks your public pages every day and emails you when something new breaks, is US$ 19/month, charged in US dollars from the day you subscribe. Cancel yourself anytime at /billing; your first payment is refundable on request within ${R} days.`,
+      a: `The public-page check shows a free summary (how many problems, what kind, and the most serious one in full), and the sign-up test (beta) is free. The full report, with every problem, the evidence, the agent prompt and re-checks, is US$ 9, one-time. The Publishub Monitor, which checks your public pages every day and emails you when something new breaks, is US$ 19/month, charged in US dollars from the day you subscribe. Cancel yourself anytime at /billing; your first payment is refundable on request within ${R} days.`,
+    },
+    {
+      q: "Why pay US$ 19 if Publishub is still early?",
+      a: `Because what it does today already saves you the daily routine of opening every page on desktop and phone after a deploy, for up to 3 apps (under US$ 6.50 each). Subscribing now locks your price: it stays US$ 19 while you stay subscribed, including login flows and more frequent checks when they launch. And if it isn't worth it, your first payment is refundable on request within ${R} days.`,
     },
   ] as FaqItem[],
   final: {
@@ -299,7 +318,7 @@ const pt: HomeCopy = {
     tag: "Para apps feitos com IA",
     h1: "Saiba que seu app quebrou antes dos seus usuários.",
     h1Mark: "antes dos seus usuários.",
-    sub: "Teste grátis em um minuto. Monitor diário por US$ 19/mês.",
+    sub: "Resumo grátis em um minuto. Relatório completo por US$ 9, ou monitor diário por US$ 19/mês.",
     description:
       "A Publishub abre seu app num navegador real, no computador e no celular, e mostra erros, requisições com falha e páginas quebradas. O Monitor roda o mesmo teste todo dia e te avisa por e-mail só quando algo novo quebra.",
     ctaPrimary: "Testar meu app grátis",
@@ -349,8 +368,8 @@ const pt: HomeCopy = {
         text: "A Publishub abre seu app no Chromium, no computador e numa tela de celular, visita as páginas principais e segue os links internos, registrando cada erro e requisição com falha.",
       },
       {
-        title: "Você recebe o relatório",
-        text: "Cada problema vem com a requisição que falhou, o erro e prints, escrito para colar no Claude Code ou no Cursor. Corrija e rode o teste de novo.",
+        title: "Você vê o resultado na hora",
+        text: "Grátis: quantos problemas, de que tipo e o mais grave inteiro. Por US$ 9, o relatório completo: todos os problemas com a requisição que falhou, o erro e os passos para reproduzir, prontos para colar no Claude Code ou no Cursor, e o reteste.",
       },
       {
         title: "Ligue o Monitor",
@@ -394,7 +413,7 @@ const pt: HomeCopy = {
           "Teste grátis das páginas públicas num navegador real, no desktop e no celular",
           "Detecção de erros de JavaScript, requisições com falha, páginas quebradas e links internos quebrados",
           "Teste de cadastro (beta): cria uma conta de teste real e diz se passou, falhou, ficou inconclusivo, foi bloqueado ou não achou o formulário, com a requisição que falhou e prints",
-          "Um relatório com evidência, pronto para colar no seu agente, e “testar de novo” para confirmar a correção",
+          "Um resumo grátis de cada teste; o relatório completo com evidência, o prompt para o agente e o reteste por US$ 9, pagamento único",
           "Publishub Monitor: suas páginas públicas verificadas todo dia, com e-mail só quando algo novo quebrar (US$ 19/mês)",
           "stillworks: o motor open source, como CLI e servidor MCP",
         ],
@@ -420,8 +439,8 @@ const pt: HomeCopy = {
   },
   plans: {
     eyebrow: "Preços",
-    title: "Teste grátis. Pague só para ter o teste todo dia.",
-    sub: "Os dois funcionam hoje, em dólar, no mundo todo, tudo automático. O grátis testa o app quando você pede; o Monitor testa todo dia e te avisa por e-mail quando algo novo quebra.",
+    title: "Veja o resultado grátis. Pague pelos detalhes, ou pelo teste todo dia.",
+    sub: "Tudo funciona hoje, em dólar, no mundo todo, tudo automático. O teste grátis mostra o que está errado; o relatório completo mostra como corrigir; o Monitor testa todo dia e te avisa por e-mail quando algo novo quebra.",
     free: {
       name: "Grátis",
       price: "US$ 0",
@@ -429,12 +448,14 @@ const pt: HomeCopy = {
       items: [
         "Teste das páginas públicas num navegador real, no desktop e no celular",
         "Teste de cadastro com uma conta de teste real (beta, grátis durante o beta)",
-        "Um relatório com evidência, pronto para o seu agente de IA",
-        "Teste de novo para confirmar correções; compartilhe ou apague qualquer relatório",
+        "Um resumo: quantos problemas, de que tipo e o mais grave inteiro",
+        "Compartilhe ou apague qualquer relatório",
         `Até ${CHECK_LIMIT_PER_HOUR} testes por hora`,
       ],
       note: "Não precisa de cadastro para testar.",
       cta: "Fazer um teste grátis",
+      paidTitle: "Relatório completo · US$ 9, pagamento único",
+      paidText: "Todos os problemas com evidência e passos para reproduzir, o prompt para o seu agente de IA, todas as páginas que abrimos e o reteste para confirmar as correções. Desbloqueia no próprio relatório, reembolsável a pedido em até 14 dias.",
     },
     founding: {
       name: "Publishub Monitor",
@@ -442,6 +463,8 @@ const pt: HomeCopy = {
       tagline: "Para apps que não podem quebrar sem você saber.",
       first: `Faça o teste grátis e ligue o monitor no relatório. A primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
       perksTitle: "Se você assinar, desde o primeiro dia:",
+      whyTitle: FOUNDING_PRICE_WHY_TITLE_PT,
+      why: [...FOUNDING_PRICE_WHY_PT] as string[],
       perks: [...FOUNDING_PERKS_NOW_PT] as string[],
       launchTitle: "Incluído no mesmo preço quando lançar (em desenvolvimento, sem data):",
       launchPerks: [...FOUNDING_PERKS_LAUNCH_PT] as string[],
@@ -507,7 +530,11 @@ const pt: HomeCopy = {
     },
     {
       q: "Quanto custa?",
-      a: `O teste das páginas públicas e o teste de cadastro (beta) são grátis. O Publishub Monitor, que verifica suas páginas públicas todo dia e te avisa por e-mail quando algo novo quebra, custa US$ 19/mês, cobrado em dólar a partir do dia em que você assina. Cancele sozinho quando quiser em /pt/billing; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+      a: `O teste das páginas públicas mostra um resumo grátis (quantos problemas, de que tipo e o mais grave inteiro), e o teste de cadastro (beta) é grátis. O relatório completo, com todos os problemas, a evidência, o prompt para o agente e o reteste, custa US$ 9, pagamento único. O Publishub Monitor, que verifica suas páginas públicas todo dia e te avisa por e-mail quando algo novo quebra, custa US$ 19/mês, cobrado em dólar a partir do dia em que você assina. Cancele sozinho quando quiser em /pt/billing; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+    },
+    {
+      q: "Por que pagar US$ 19 se a Publishub ainda está no começo?",
+      a: `Porque o que ela faz hoje já tira de você a rotina de abrir cada página no computador e no celular depois de cada deploy, para até 3 apps (menos de US$ 6,50 cada). Quem assina agora trava o preço: fica em US$ 19 enquanto seguir assinando, inclusive quando entrarem os fluxos com login e as verificações mais frequentes. E se não valer a pena, a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
     },
   ] as FaqItem[],
   final: {

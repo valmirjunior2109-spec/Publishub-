@@ -14,10 +14,12 @@ import { displayUrl, redact } from "@/lib/check/redact";
 import { deleteTokenKey, type CheckItem, type CheckReport, type Verdict } from "@/lib/check/types";
 import { FOUNDING_PATH, FOUNDING_TERMS, FOUNDING_TERMS_ANCHOR, STILLWORKS_URL } from "@/lib/founding";
 import { apiError, localePath, type Locale } from "@/lib/i18n";
+import { UNLOCK_PARAM } from "@/lib/check/unlock";
 import { CheckIssues } from "./CheckIssues";
 import { MonitorOffer } from "./MonitorOffer";
 import { CopyButton } from "./CopyButton";
 import { ShareReport } from "./ShareReport";
+import { UnlockOffer } from "./UnlockOffer";
 
 /**
  * O relatório do teste grátis: consulta /api/check/[id] até terminar e mostra o resumo, os problemas por
@@ -81,6 +83,9 @@ const COPY = {
     agentCopied: "Report copied",
     agentFailed: "Couldn't copy automatically. Select the report below and copy it:",
     agentHint: "Paste it into your coding agent: it gets each problem, the evidence and where to start, without screenshots or private data.",
+    unlockAgent: "Unlock the full report and the agent prompt",
+    unlockAgentHint: (n: number) => `Below: one problem in full, free. The other ${n === 1 ? "one" : n} and the prompt for your coding agent are in the full report (US$ 9, one-time).`,
+    exampleLead: "The most serious problem, in full and free. The others are listed below and open in the full report.",
     privateLink: "Only people with this link can see this report. It isn't listed anywhere and search engines don't index it.",
     issuesTitle: "What we found",
     allChecks: (n: number) => `See all ${n} checks`,
@@ -154,6 +159,9 @@ const COPY = {
     agentCopied: "Relatório copiado",
     agentFailed: "Não deu para copiar automaticamente. Selecione o relatório abaixo e copie:",
     agentHint: "Cole no seu agente de IA: ele recebe cada problema, a evidência e por onde começar, sem prints nem dados privados.",
+    unlockAgent: "Desbloquear o relatório completo e o prompt",
+    unlockAgentHint: (n: number) => `Abaixo: um problema inteiro, de graça. Os outros ${n} e o prompt para o seu agente de IA estão no relatório completo (US$ 9, pagamento único).`,
+    exampleLead: "O problema mais grave, inteiro e de graça. Os outros aparecem listados abaixo e abrem no relatório completo.",
     privateLink: "Só quem tem este link vê este relatório. Ele não aparece em lugar nenhum e não é indexado por buscadores.",
     issuesTitle: "O que encontramos",
     allChecks: (n: number) => `Ver todas as ${n} verificações`,
@@ -517,20 +525,23 @@ function SignupBridge({ appUrl, locale }: { appUrl: string; locale: Locale }) {
   );
 }
 
-export function CheckReportView({ id, locale = "en", prevId }: { id: string; locale?: Locale; prevId?: string }) {
+export function CheckReportView({ id, locale = "en", prevId, unlockSession }: { id: string; locale?: Locale; prevId?: string; unlockSession?: string }) {
   const t = COPY[locale];
   const [report, setReport] = useState<CheckReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [startedAt] = useState(() => Date.now());
   const [deleted, setDeleted] = useState(false);
   const viewed = useRef(false);
+  const unlockTracked = useRef(false);
 
   useEffect(() => {
     let stop = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     async function load() {
       try {
-        const response = await fetch(`/api/check/${id}`, { cache: "no-store" });
+        // ?unlock=: a volta do Stripe Checkout do relatório completo; o servidor confere o pagamento e libera
+        const query = new URLSearchParams({ l: locale, ...(unlockSession ? { [UNLOCK_PARAM]: unlockSession } : {}) });
+        const response = await fetch(`/api/check/${id}?${query}`, { cache: "no-store" });
         const body = (await response.json().catch(() => ({}))) as unknown;
         if (!response.ok) {
           const message = (body as { error?: { message?: string } }).error?.message;
@@ -540,6 +551,14 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
         const data = body as CheckReport;
         setReport(data);
         setError(null);
+        if (unlockSession && data.unlocked && !unlockTracked.current) {
+          unlockTracked.current = true;
+          track("report_unlock_completed", {});
+          // tira o id da sessão da barra de endereço: o link do relatório volta a ser o de sempre
+          const clean = new URL(window.location.href);
+          clean.searchParams.delete(UNLOCK_PARAM);
+          window.history.replaceState(null, "", clean);
+        }
         if (data.status === "queued" || data.status === "running") timer = setTimeout(load, POLL_MS);
       } catch (err) {
         if (stop) return;
@@ -553,9 +572,15 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
       stop = true;
       if (timer) clearTimeout(timer);
     };
-  }, [id, locale]);
+  }, [id, locale, unlockSession]);
 
-  const issues = useMemo(() => (report?.status === "done" && report.result ? buildIssues(report.result, locale) : []), [report, locale]);
+  // relatório trancado: a API mandou o resultado sem detalhes e o resumo pronto (um problema inteiro e o tipo dos outros)
+  const preview = report?.locked ? (report.preview ?? null) : null;
+  const issues = useMemo(() => {
+    if (report?.status !== "done" || !report.result) return [];
+    if (report.locked) return report.preview?.example ? [report.preview.example] : [];
+    return buildIssues(report.result, locale);
+  }, [report, locale]);
 
   // o teste anterior do mesmo app (?prev=), para comparar; se não existir mais, o relatório segue sem a comparação
   const [previous, setPrevious] = useState<CheckReport | null>(null);
@@ -563,25 +588,25 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
   useEffect(() => {
     if (!prevId || !done) return;
     let stop = false;
-    fetch(`/api/check/${prevId}`, { cache: "no-store" })
+    fetch(`/api/check/${prevId}?l=${locale}`, { cache: "no-store" })
       .then((response) => (response.ok ? (response.json() as Promise<CheckReport>) : null))
       .then((data) => {
-        if (!stop && data?.status === "done" && data.result && data.url === report?.url) setPrevious(data);
+        if (!stop && data?.status === "done" && data.result && !data.locked && data.url === report?.url) setPrevious(data);
       })
       .catch(() => undefined);
     return () => {
       stop = true;
     };
-  }, [prevId, done, report?.url]);
+  }, [prevId, done, report?.url, locale]);
   const previousIssues = useMemo(() => (previous?.result ? buildIssues(previous.result, locale) : null), [previous, locale]);
-  const comparison = previousIssues ? compareIssues(previousIssues, issues) : null;
+  const comparison = previousIssues && !preview ? compareIssues(previousIssues, issues) : null;
   const win = comparison ? { fixed: fixedProblemCount(comparison) || comparison.fixed.length, remaining: problemCount(countIssues(issues)) } : null;
 
   useEffect(() => {
     if (report?.status === "done" && report.result && !viewed.current) {
       viewed.current = true;
-      const counts = countIssues(issues);
-      track("app_check_viewed", { fail: report.result.summary.fail, warn: report.result.summary.warn, ...counts });
+      const counts = report.preview?.counts ?? countIssues(issues);
+      track("app_check_viewed", { fail: report.result.summary.fail, warn: report.result.summary.warn, locked: Boolean(report.locked), ...counts });
     }
   }, [report, issues]);
 
@@ -626,7 +651,7 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
   }
 
   const { result, screenshots } = report;
-  const counts = countIssues(issues);
+  const counts = preview?.counts ?? countIssues(issues);
   const problems = problemCount(counts);
   const summary = publicSummary(counts);
   const checks = [...result.checks].sort((a, b) => ORDER[a.verdict] - ORDER[b.verdict]);
@@ -673,6 +698,15 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
         </dl>
         <p className="mt-4 text-sm text-muted">{t.scope((result.meta.durationMs / 1000).toFixed(0))}</p>
 
+        {preview ? (
+          <div className="mt-5">
+            <a href="#unlock" data-cta="check_unlock_summary" className={buttonClasses("primary", "lg")}>
+              <Lock aria-hidden="true" className="h-5 w-5" />
+              {t.unlockAgent}
+            </a>
+            <p className="mt-2 text-sm text-muted">{t.unlockAgentHint(preview.hidden.filter((issue) => issue.kind !== "other").length)}</p>
+          </div>
+        ) : (
         <div className="mt-5">
           <CopyButton
             text={() => agentPrompt({ url: result.finalUrl, createdAt: report.createdAt, issues, locale })}
@@ -689,6 +723,7 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
           />
           <p className="mt-2 text-sm text-muted">{t.agentHint}</p>
         </div>
+        )}
 
         <div className="mt-5 border-t border-line pt-4">
           <ReportLinks id={report.id} t={t} locale={locale} />
@@ -708,6 +743,7 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
         <h2 id="issues-heading" className="text-2xl font-bold">
           {t.issuesTitle}
         </h2>
+        {preview && <p className="mt-2 text-muted">{t.exampleLead}</p>}
         {issues.length ? (
           <div className="mt-5">
             <CheckIssues issues={issues} locale={locale} />
@@ -717,6 +753,11 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
             <PixelIcon name="pass" size={16} className="mt-1 shrink-0 text-success" />
             <span>{t.honest}</span>
           </p>
+        )}
+        {preview && (
+          <div id="unlock" className="mt-8 scroll-mt-24">
+            <UnlockOffer checkId={report.id} hidden={preview.hidden} locale={locale} />
+          </div>
         )}
         <details className="group mt-6">
           <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-semibold text-accent [&::-webkit-details-marker]:hidden">
@@ -734,7 +775,7 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
       </section>
 
       {/* o monitor diário (o que se vende), logo depois dos problemas: só para quem criou o teste (este relatório é a primeira base) */}
-      <MonitorOffer checkId={report.id} appUrl={result.finalUrl} locale={locale} problems={problems} />
+      <MonitorOffer checkId={report.id} appUrl={result.finalUrl} locale={locale} problems={problems} locked={Boolean(preview)} />
 
       {/* o que o teste grátis não abre: o cadastro, que o teste de cadastro (beta) cobre */}
       <SignupBridge appUrl={result.finalUrl} locale={locale} />

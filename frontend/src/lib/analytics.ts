@@ -16,6 +16,10 @@ export type EventName =
   | "app_check_issue_copied"
   | "app_check_agent_copied"
   | "app_check_context_saved"
+  // o relatório completo pago (US$ 9); report_unlocked sai do servidor (webhook)
+  | "report_unlock_viewed"
+  | "report_unlock_clicked"
+  | "report_unlock_completed"
   | "verification_requested"
   | "monitor_requested"
   | "monitor_checkout_started"

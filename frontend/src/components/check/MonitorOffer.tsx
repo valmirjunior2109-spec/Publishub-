@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/Input";
 import { PixelIcon, PixelLoader } from "@/components/ui/Pixel";
 import { track } from "@/lib/analytics";
 import { deleteTokenKey } from "@/lib/check/types";
+import { FOUNDING_TERMS } from "@/lib/founding";
 import { attribution, sendFunnelEvent } from "@/lib/funnel";
 import { apiError, type Locale } from "@/lib/i18n";
 import { WAITLIST_EMAIL_RE } from "@/lib/waitlist";
@@ -21,6 +22,8 @@ const COPY = {
         : `Fix ${problems === 1 ? "this problem" : `these ${problems} problems`}, then know right away if ${problems === 1 ? "it comes" : "they come"} back or something new breaks.`,
     text: "Every day Publishub runs this same check on your public pages and emails you only when a NEW problem shows up, compared with the previous day. Nothing that was already broken gets repeated. Fully automatic.",
     scope: "Public pages only, read-only, like this check. Flows behind a login aren't covered yet. US$ 19/month, card via Stripe, cancel yourself anytime at /billing. One subscription covers up to 3 apps monitored with this email.",
+    why: `Your price stays US$ 19 while you stay subscribed, login flows included when they launch. First payment refundable on request within ${FOUNDING_TERMS.refundDays} days.`,
+    includesReport: "Subscribing also unlocks this full report, at no extra cost.",
     email: "Email for the alerts",
     submit: "Turn on daily check · US$ 19/mo",
     sending: "Opening checkout…",
@@ -40,6 +43,8 @@ const COPY = {
         : `Corrija ${problems === 1 ? "este problema" : `estes ${problems} problemas`} e saiba na hora se ${problems === 1 ? "ele voltar" : "eles voltarem"} ou se algo novo quebrar.`,
     text: "Todo dia a Publishub roda este mesmo teste nas suas páginas públicas e te avisa por e-mail só quando aparece um problema NOVO, comparado com o dia anterior. O que já estava quebrado não se repete. Tudo automático.",
     scope: "Só páginas públicas, só leitura, como este teste. Fluxos com login ainda não entram. US$ 19/mês no cartão pelo Stripe, cancele sozinho quando quiser em /billing. Uma assinatura cobre até 3 apps monitorados com este e-mail.",
+    why: `Seu preço fica em US$ 19 enquanto seguir assinando, com os fluxos de login inclusos quando entrarem. Primeira mensalidade reembolsável a pedido em até ${FOUNDING_TERMS.refundDays} dias.`,
+    includesReport: "Assinando, este relatório completo também abre, sem custo extra.",
     email: "E-mail para os alertas",
     submit: "Ligar verificação diária · US$ 19/mês",
     sending: "Abrindo o pagamento…",
@@ -65,7 +70,7 @@ function hostOf(url: string): string {
  * porque o monitor usa este relatório como a primeira base de comparação. Sem assinatura ativa, vai para o Checkout do Stripe
  * (US$ 19/mês) e o webhook liga o monitor depois do pagamento; com assinatura, liga depois da confirmação por e-mail.
  */
-export function MonitorOffer({ checkId, appUrl, locale, problems }: { checkId: string; appUrl: string; locale: Locale; problems: number }) {
+export function MonitorOffer({ checkId, appUrl, locale, problems, locked = false }: { checkId: string; appUrl: string; locale: Locale; problems: number; locked?: boolean }) {
   const t = COPY[locale];
   const ids = { email: useId(), error: useId(), honeypot: useId() };
   const [token, setToken] = useState<string | null>(null);
@@ -145,6 +150,17 @@ export function MonitorOffer({ checkId, appUrl, locale, problems }: { checkId: s
       <p className="mt-3 max-w-2xl text-lg font-semibold">{t.lead(problems)}</p>
       <p className="mt-2 max-w-2xl text-lg text-muted">{t.text}</p>
       <p className="mt-2 max-w-2xl text-sm text-muted">{t.scope}</p>
+      {/* o produto ainda está no começo: o motivo para pagar agora fica junto do botão */}
+      <p className="mt-2 flex max-w-2xl items-start gap-2 text-sm font-semibold">
+        <PixelIcon name="pass" size={14} className="mt-0.5 shrink-0 text-success" />
+        {t.why}
+      </p>
+      {locked && (
+        <p className="mt-2 flex max-w-2xl items-start gap-2 text-sm font-semibold">
+          <PixelIcon name="pass" size={14} className="mt-0.5 shrink-0 text-success" />
+          {t.includesReport}
+        </p>
+      )}
 
       {state === "pending" || state === "active" ? (
         <div className="mt-5 rounded-md border border-line bg-surface p-4">

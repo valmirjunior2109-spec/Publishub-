@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     if (result.status === "rate_limited") return errorJson("Too many monitors from this network today. Please try again tomorrow.", 429, "RATE_LIMITED");
     if (result.status === "payment_required") {
       const utm = cleanUtm(body.utm);
-      const url = await createSubscriptionCheckout({ email, locale, utm, monitorId: result.monitorId, cancelUrl: `${SITE_URL}${locale === "pt" ? "/pt" : ""}/check/${checkId}` });
+      const url = await createSubscriptionCheckout({ email, locale, utm, monitorId: result.monitorId, checkId, cancelUrl: `${SITE_URL}${locale === "pt" ? "/pt" : ""}/check/${checkId}` });
       return json({ status: "payment_required", url }, 201);
     }
     return json(result, result.status === "pending" ? 201 : 200);

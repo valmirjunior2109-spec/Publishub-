@@ -26,6 +26,13 @@ export default function TermsPage() {
         The free app check opens the public pages of the URL you enter in an automated browser and reports what it observes. It doesn&apos;t log in, submit forms or test pages behind a login, so it can&apos;t find every
         problem, and a clean report doesn&apos;t guarantee that your app works. Results are provided &ldquo;as is&rdquo;.
       </p>
+      <h2 id="full-report">Full report (one-time purchase)</h2>
+      <p>
+        The free app check shows a summary of what it found. When it finds more than one problem, the details of the others (evidence, steps to reproduce, the prompt for your coding agent and the list of
+        pages opened) are part of the full report, a one-time purchase of US$ 9 per check, paid through Stripe. The full report covers that check and the re-checks you run from it to confirm your fixes. It has the same
+        limits as the free app check, and is not a subscription. Your payment is refundable on request within {FOUNDING_TERMS.refundDays} days. A Publishub Monitor subscription started from a report also unlocks that
+        report.
+      </p>
       <h2 id={FOUNDING_TERMS_ANCHOR}>Publishub Monitor (paid subscription)</h2>
       <p>
         Publishub Monitor repeats the free app check on the same public pages about once a day and emails you when a new problem shows up compared with the previous run. It is fully automated and has the same limits as
@@ -47,7 +54,8 @@ export default function TermsPage() {
           <strong>Stopping alerts.</strong> Every alert email has a link to stop that monitor. Stopping a monitor doesn&apos;t cancel the subscription; cancel it at {BILLING_PATH}.
         </li>
         <li>
-          <strong>Changes.</strong> We may change the price for new subscribers. If we change it for existing subscribers, we will email you at least {FOUNDING_TERMS.noticeDays} days before, and you can cancel before then.
+          <strong>Price lock.</strong> The monthly price you subscribe at stays the same for as long as your subscription stays active, including features added to the Monitor later (such as checks of flows
+          behind a login and more frequent checks). We may change the price for new subscribers. If you cancel and subscribe again later, the price at that time applies.
         </li>
         <li>
           <strong>Earlier Founding Customers subscriptions and reservations.</strong> Subscriptions and reservations made under earlier models keep the terms in effect when they were made. If you reserved a spot (card

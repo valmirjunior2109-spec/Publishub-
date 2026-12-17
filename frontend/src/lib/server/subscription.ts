@@ -42,14 +42,14 @@ export async function hasActiveSubscription(email: string): Promise<boolean> {
  * (o e-mail do Checkout fica travado no e-mail do monitor). Sem monitorId, a pessoa liga o monitor depois, pelo
  * relatório do /check, com o mesmo e-mail.
  */
-export async function createSubscriptionCheckout(input: { email?: string; locale: Locale; utm?: Utm; monitorId?: string; cancelUrl: string }): Promise<string> {
+export async function createSubscriptionCheckout(input: { email?: string; locale: Locale; utm?: Utm; monitorId?: string; checkId?: string; cancelUrl: string }): Promise<string> {
   const priceId = foundingCustomersPriceId();
   const price = await stripe().prices.retrieve(priceId);
   if (price.type !== "recurring" || !price.active || !price.recurring || price.unit_amount === null) throw new Error(`price ${priceId} is not an active recurring price`);
   const pt = input.locale === "pt";
   const { amount, per } = formatFoundingPrice({ amount: price.unit_amount, currency: price.currency, interval: price.recurring.interval, intervalCount: price.recurring.interval_count }, input.locale);
 
-  const metadata: Stripe.MetadataParam = { product: FOUNDING_CUSTOMERS_PRODUCT, price_id: priceId, ...(input.monitorId ? { monitor_id: input.monitorId } : {}), ...(input.utm ?? {}) };
+  const metadata: Stripe.MetadataParam = { product: FOUNDING_CUSTOMERS_PRODUCT, price_id: priceId, ...(input.monitorId ? { monitor_id: input.monitorId } : {}), ...(input.checkId ? { check_id: input.checkId } : {}), ...(input.utm ?? {}) };
   const session = await stripe().checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price: priceId, quantity: 1 }],

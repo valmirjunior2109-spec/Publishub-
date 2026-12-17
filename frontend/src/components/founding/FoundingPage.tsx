@@ -100,6 +100,18 @@ export function FoundingPage({ locale }: { locale: Locale }) {
             {t.plan.title}
           </h2>
           <p className="mt-3 max-w-2xl text-lg text-muted">{t.plan.lead}</p>
+          {/* o produto ainda está no começo: por que o preço vale hoje, antes da lista do que entra */}
+          <div className="mt-8 max-w-3xl rounded-md border-2 border-success bg-card p-5 sm:p-6">
+            <h3 className="text-xl font-bold">{t.plan.whyTitle}</h3>
+            <ul className="mt-4 grid gap-3">
+              {t.plan.why.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-success" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="mt-8 grid gap-8 lg:grid-cols-2">
             <div>
               <h3 className="text-xl font-bold text-accent">{t.plan.nowTitle}</h3>

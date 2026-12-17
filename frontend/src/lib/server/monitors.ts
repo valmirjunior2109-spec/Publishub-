@@ -2,7 +2,7 @@ import { buildIssues, compareIssues, type CheckIssue } from "@/lib/check/issues"
 import type { CheckResult } from "@/lib/check/types";
 import type { Locale } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
-import { checkUrlForOwner, createCheck, getCheck, runQueuedCheck } from "./checks";
+import { checkUrlForOwner, createCheck, getCheck, runQueuedCheck, unlockCheck } from "./checks";
 import { db } from "./db";
 import { escapeHtml, ownerEmail, sendEmail } from "./notify";
 import { sign, verifySignature } from "./request";
@@ -215,7 +215,7 @@ export async function stopMonitorsForEmail(email: string): Promise<number> {
 
 /** Confirma (liga) ou para o monitor. Devolve o estado novo, ou null se não existe. */
 export async function setMonitorStatus(id: string, action: "confirm" | "stop"): Promise<{ status: MonitorStatus; url: string } | null> {
-  const { data: monitor, error } = await db().from("monitors").select("id, url, status").eq("id", id).maybeSingle();
+  const { data: monitor, error } = await db().from("monitors").select("id, url, status, baseline_check_id").eq("id", id).maybeSingle();
   if (error) throw error;
   if (!monitor) return null;
   const now = new Date();
@@ -226,6 +226,8 @@ export async function setMonitorStatus(id: string, action: "confirm" | "stop"): 
   if (monitor.status === "pending") {
     // a primeira execução fica para o próximo agendamento: o relatório de hoje já é a base
     await db().from("monitors").update({ status: "active", confirmed_at: now.toISOString(), next_run_at: now.toISOString() }).eq("id", id);
+    // assinante confirmado pelo e-mail: o relatório que originou o monitor sai completo
+    if (monitor.baseline_check_id) await unlockCheck(monitor.baseline_check_id as string, `monitor:${id}`);
     return { status: "active", url: monitor.url as string };
   }
   return { status: monitor.status as MonitorStatus, url: monitor.url as string };
@@ -258,7 +260,7 @@ export async function startDueMonitors(limit: number): Promise<{ monitorId: stri
       .select("id")
       .maybeSingle();
     if (!claimed) continue;
-    const { id: checkId } = await createCheck(monitor.url as string, `monitor:${monitor.id}`);
+    const { id: checkId } = await createCheck(monitor.url as string, `monitor:${monitor.id}`, `monitor:${monitor.id}`);
     await db().from("app_checks").update({ monitor_id: monitor.id }).eq("id", checkId);
     await db().from("monitors").update({ running_check_id: checkId }).eq("id", monitor.id);
     started.push({ monitorId: monitor.id as string, checkId, locale: monitor.locale as Locale });

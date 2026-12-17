@@ -1,3 +1,5 @@
+import type { LockedPreview } from "./unlock";
+
 /**
  * O formato do teste grátis (/check), dividido entre o servidor (que roda o teste) e o navegador
  * (que mostra o relatório). Nada de import do Node aqui.
@@ -53,6 +55,11 @@ export interface CheckReport {
   error: string | null;
   result: CheckResult | null;
   screenshots: CheckScreenshots | null;
+  /** O relatório completo já foi pago (ou veio de um Monitor ou do reteste de um relatório pago). */
+  unlocked?: boolean;
+  /** Relatório trancado: o resultado veio sem detalhes e o resumo está em preview (lib/check/unlock.ts). */
+  locked?: boolean;
+  preview?: LockedPreview;
 }
 
 export const CHECK_LIMIT_PER_HOUR = 5;

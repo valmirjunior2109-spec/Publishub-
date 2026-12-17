@@ -63,6 +63,10 @@ const en = {
       a: "It opens your app's URL in a real Chromium browser on desktop and on a phone-sized screen, records JavaScript errors, console errors and failed network requests, opens up to three of your key pages (sign-up, login, pricing, dashboard), checks your internal links, and takes screenshots. It takes about a minute.",
     },
     {
+      q: "What's free, and what's paid?",
+      a: "The check is free and shows the result right away: how many problems, what kind, and the most serious one in full. The full report, with every problem, the evidence, steps to reproduce, the prompt for your coding agent and re-checks after your fixes, is US$ 9, one-time, unlocked right on the report. If the check finds at most one problem, the report is free in full.",
+    },
+    {
       q: "Will it change anything in my app?",
       a: "No. It only opens public pages. It never submits forms, never logs in, never creates accounts and skips links that look like they change data, such as log out or delete.",
     },
@@ -134,6 +138,10 @@ const pt: CheckCopy = {
     {
       q: "O que o teste grátis faz exatamente?",
       a: "Ele abre a URL do seu app num navegador Chromium de verdade, no desktop e numa tela de celular, registra erros de JavaScript, erros de console e requisições de rede que falharam, abre até três páginas importantes (cadastro, login, preços, painel), confere os links internos e tira capturas de tela. Leva cerca de um minuto.",
+    },
+    {
+      q: "O que é grátis e o que é pago?",
+      a: "O teste é grátis e mostra o resultado na hora: quantos problemas, de que tipo e o mais grave inteiro. O relatório completo, com todos os problemas, a evidência, os passos para reproduzir, o prompt para o seu agente de IA e o reteste depois das correções, custa US$ 9, pagamento único, e desbloqueia no próprio relatório. Se o teste achar no máximo um problema, o relatório sai inteiro de graça.",
     },
     {
       q: "Ele muda alguma coisa no meu app?",

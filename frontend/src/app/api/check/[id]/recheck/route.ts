@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { assertPublicHost, InvalidUrlError, normalizeAppUrl } from "@/lib/check/url";
 import { CHECK_LIMIT_PER_HOUR } from "@/lib/check/types";
-import { checkUrlForOwner, countRecentChecks, createCheck, overGlobalLimit, runQueuedCheck } from "@/lib/server/checks";
+import { checkForOwner, countRecentChecks, createCheck, overGlobalLimit, runQueuedCheck } from "@/lib/server/checks";
 import { ConfigError, UUID_RE } from "@/lib/server/db";
 import { clientIp, errorJson, hashIp, json } from "@/lib/server/request";
 import { crossSite, readJson } from "@/lib/server/waitlist";
@@ -25,9 +25,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!token) return errorJson("You can only re-run a check from the browser that created it.", 403, "FORBIDDEN");
 
   try {
-    const stored = await checkUrlForOwner(id, token);
+    const stored = await checkForOwner(id, token);
     if (!stored) return errorJson("You can only re-run a check from the browser that created it.", 403, "FORBIDDEN");
-    const url = normalizeAppUrl(stored);
+    const url = normalizeAppUrl(stored.url);
     await assertPublicHost(url);
 
     const ipHash = hashIp(clientIp(request));
@@ -36,7 +36,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     }
     if (await overGlobalLimit()) return errorJson("Lots of people are checking their apps right now. Please try again in a few minutes.", 429, "BUSY");
 
-    const created = await createCheck(url.href, ipHash);
+    const created = await createCheck(url.href, ipHash, stored.unlocked ? `recheck:${id}` : undefined);
     after(() => runQueuedCheck(created.id, body?.locale === "pt" ? "pt" : "en"));
     return json({ id: created.id, deleteToken: created.deleteToken }, 201);
   } catch (error) {

@@ -8,6 +8,7 @@ import {
   FileSearch,
   Globe,
   KeyRound,
+  Lock,
   MousePointerClick,
   Plug,
   ScanSearch,
@@ -402,6 +403,14 @@ export function HomePage({ locale }: { locale: Locale }) {
               </a>
               <p className="mt-3 text-sm text-muted">{t.plans.free.note}</p>
             </div>
+            {/* o relatório completo pago (US$ 9): desbloqueia no próprio relatório, depois do resumo grátis */}
+            <div className="mt-6 border-t border-line pt-5">
+              <p className="flex items-center gap-2 font-semibold">
+                <Lock aria-hidden="true" className="h-4 w-4 text-accent" />
+                {t.plans.free.paidTitle}
+              </p>
+              <p className="mt-1.5 text-[15px] text-muted">{t.plans.free.paidText}</p>
+            </div>
           </div>
 
           {/* Founding Customers: verificação manual dos fluxos com login, pelo fundador */}
@@ -416,6 +425,16 @@ export function HomePage({ locale }: { locale: Locale }) {
               <FoundingPriceAmount locale={locale} />
             </p>
             <p className="mt-4 border-l-4 border-success bg-accent-soft px-4 py-3 text-[15px]">{t.plans.founding.first}</p>
+            {/* o produto ainda está no começo: o card diz por que o preço vale hoje, logo abaixo do preço */}
+            <p className="mt-5 font-semibold">{t.plans.founding.whyTitle}</p>
+            <ul className="mt-3 grid gap-2.5 text-[15px]">
+              {t.plans.founding.why.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-success" />
+                  {item}
+                </li>
+              ))}
+            </ul>
             <p className="mt-5 font-semibold">{t.plans.founding.perksTitle}</p>
             <ul className="mt-3 grid gap-2.5 text-[15px]">
               {t.plans.founding.perks.map((item) => (
