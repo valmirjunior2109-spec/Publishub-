@@ -19,6 +19,7 @@ import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 const COPY = {
   en: {
     nav: [
+      { href: "/#ecosystem", label: "stillworks", cta: "nav_stillworks" },
       { href: "/check", label: "Free app check", cta: "nav_check" },
       { href: "/#how-it-works", label: "How it works", cta: "nav_how" },
       { href: "/#pricing", label: "Pricing", cta: "nav_pricing" },
@@ -30,12 +31,13 @@ const COPY = {
     logo: `${SITE_NAME} early access`,
     switchLabel: "Ver em português",
     switchShort: "PT",
-    about: "AI app testing in a real browser: catch broken pages, failed requests and crashes before your users do. Publishub Check and Publishub Monitor (public pages) are available; automated tests of login flows are in development. stillworks is the open-source engine behind it.",
+    about: "The verification layer for apps built by AI agents. stillworks, the open-source verification loop, runs on your machine; Publishub Check and Publishub Monitor run the same engine on your live app (public pages). Automated login flows are in development.",
     footer: "Footer",
     links: { check: "Publishub Check (free)", guides: "Guides", open: "stillworks (open source)", privacy: "Privacy", terms: "Terms", contact: "Contact" },
   },
   pt: {
     nav: [
+      { href: "/#ecosystem", label: "stillworks", cta: "nav_stillworks" },
       { href: "/check", label: "Teste grátis", cta: "nav_check" },
       { href: "/#how-it-works", label: "Como funciona", cta: "nav_how" },
       { href: "/#pricing", label: "Preços", cta: "nav_pricing" },
@@ -47,7 +49,7 @@ const COPY = {
     logo: `${SITE_NAME}, acesso antecipado`,
     switchLabel: "View in English",
     switchShort: "EN",
-    about: "Teste de apps feitos com IA num navegador real: ache páginas quebradas, requisições com falha e erros antes dos seus usuários. O Publishub Check e o Publishub Monitor (páginas públicas) já estão disponíveis; o teste automático de fluxos com login está em desenvolvimento. O stillworks é o motor open source por trás.",
+    about: "A camada de verificação para apps feitos por agentes de IA. O stillworks, o loop de verificação open source, roda na sua máquina; o Publishub Check e o Publishub Monitor rodam o mesmo motor no seu app no ar (páginas públicas). Fluxos com login automáticos estão em desenvolvimento.",
     footer: "Rodapé",
     links: { check: "Publishub Check (grátis)", guides: "Guias (em inglês)", open: "stillworks (open source)", privacy: "Privacidade", terms: "Termos", contact: "Contato" },
   },

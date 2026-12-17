@@ -19,8 +19,9 @@ import type { Locale } from "@/lib/i18n";
  * Os textos da home nos dois idiomas. A estrutura (seções, ícones, componentes) fica em components/home/HomePage.tsx;
  * aqui só o que se lê.
  *
- * Posicionamento (2026-12-17, docs/marca/posicionamento.md): "Saiba que seu app feito com IA quebrou antes dos seus
- * usuários." O teste grátis traz a pessoa; o Publishub Monitor (US$ 19/mês, automático) é o que ela compra.
+ * Posicionamento (2026-12-17, docs/marca/posicionamento.md): o stillworks vem na frente, como o loop de verificação open
+ * source para agentes de IA (Node.js/TypeScript). O Publishub Cloud (teste grátis, relatório de US$ 9 e Monitor de
+ * US$ 19/mês, automáticos) é a versão sem terminal para o app publicado; o Publishub Agent é planejado.
  *
  * Regra de honestidade: "disponível" só o que roda hoje neste repositório:
  *   - o teste grátis das páginas públicas (lib/check/run.ts), com o relatório para o agente e o "testar de novo";
@@ -37,70 +38,92 @@ const R = FOUNDING_TERMS.refundDays;
 
 const en = {
   meta: {
-    title: "Know your AI-built app broke before your users do",
+    title: "stillworks: the verification loop for AI coding agents",
     description:
-      "Publishub checks your AI-built app in a real browser and finds crashes, failed requests and broken pages. Free check in a minute; the Monitor checks every day and emails you when something new breaks.",
+      "stillworks is the open-source verification loop for Claude Code, Cursor and Codex: it finds your dev server, runs your user journeys in a real browser on every change and hands your agent a report it can fix. Publishub Cloud runs the same engine on your live app.",
     keywords: [
+      "stillworks",
+      "verification loop for AI coding agents",
       "test AI-built app",
+      "Claude Code testing",
+      "MCP server testing",
+      "Playwright user journeys",
+      "Node.js",
+      "TypeScript",
       "website monitoring for AI-built apps",
-      "daily website check",
-      "broken page alert",
-      "real browser testing",
-      "vibe coding testing",
-      "Claude Code",
       "Cursor",
       "Lovable",
-      "Bolt",
-      "Replit",
       "v0",
     ],
   },
   hero: {
-    tag: "For apps built with AI",
-    h1: "Know your app broke before your users do.",
+    tag: "Open source · Node.js and TypeScript",
+    h1: "Your agent writes the code. stillworks proves it still works.",
     // o trecho do h1 que ganha o marca-texto amarelo
-    h1Mark: "before your users do.",
-    sub: "Free summary in a minute. Full report for US$ 9, or daily monitoring for US$ 19/month.",
+    h1Mark: "proves it still works.",
+    sub: "The open-source verification loop for AI coding agents.",
     description:
-      "Publishub opens your app in a real browser, on desktop and phone, and shows crashes, failed requests and broken pages. The Monitor runs the same check every day and emails you only when something new breaks.",
+      "stillworks finds your dev server, runs signup, login and checkout in a real browser on every change, and hands Claude Code or Cursor a report it can fix. Your agent writes the journeys itself, through MCP.",
+    commandLabel: "Run it next to your dev server",
+    copy: "Copy",
+    copied: "Copied",
+    copyFailed: "Copy it from the box",
+    github: "Star stillworks on GitHub",
+    noTerminal: "No terminal? Check your deployed app in the browser:",
     ctaPrimary: "Check my app free",
     ctaSecondary: "See how it works",
-    liveLead: "Fully automatic:",
-    liveText: "no install, no access to your code, no calls.",
+    liveLead: "App already live?",
+    liveText: "Publishub Monitor checks it every day and emails you when something new breaks.",
     liveLink: "See the Monitor",
     builtFor: "Built for people who build with",
   },
-  // a tela do hero: uma ilustração do Monitor (não é um resultado real)
+  // a tela do hero: uma ilustração do `stillworks dev` (não é um resultado real)
   console: {
-    label: "Illustration of the Publishub Monitor checking an app",
-    caption: "Product illustration. The app and its results are a made-up example.",
-    window: "Publishub · Monitor",
-    project: "App",
-    host: "acme-app.vercel.app",
-    connected: "Monitored daily",
-    agentTitle: "Today's check",
-    agentState: "Running",
-    log: [
-      "Opened the app in Chromium (desktop and phone)",
-      "Visited 6 public pages and followed internal links",
-      "Compared with yesterday's check",
-      "Writing the alert…",
+    label: "Illustration of stillworks dev catching a bug an agent introduced",
+    caption: "Illustration. The app and its results are a made-up example.",
+    window: "terminal · stillworks dev",
+    lines: [
+      { kind: "found", text: "● http://localhost:3000 · Next.js" },
+      { kind: "pass", text: "✓ all 3 journeys passed · 2.4s" },
+      { kind: "muted", text: "watching for changes" },
+      { kind: "agent", text: "Claude Code edited app/api/signup/route.ts" },
+      { kind: "fail", text: "✗ 1 of 3 journeys failed · 10.6s" },
+      { kind: "detail", text: 'signup  failed at step 4/4: "See the welcome screen"' },
+      { kind: "detail", text: "POST /api/signup → 500" },
+      { kind: "report", text: "for your agent: verify-report/REPORT.md" },
+      { kind: "agent", text: "Claude Code read the report and fixed the route" },
+      { kind: "pass", text: "✓ all 3 journeys passed · 2.3s" },
+    ] as { kind: "found" | "pass" | "muted" | "agent" | "fail" | "detail" | "report"; text: string }[],
+  },
+  ecosystem: {
+    eyebrow: "One engine, three places",
+    title: "From your terminal to your live app.",
+    sub: "Same browser checks, same report written for your agent. Start free and open source; add the cloud when your app is live.",
+    cards: [
+      {
+        name: "stillworks",
+        status: "Open source · available",
+        text: "The loop on your machine: finds your dev server, runs your journeys on every change, and your agent writes new ones through MCP. CLI, Claude Code hook, MCP server and GitHub Action. MIT.",
+        cta: "Get it on GitHub",
+      },
+      {
+        name: "Publishub Cloud",
+        status: "Available for public pages",
+        text: "The same engine on your deployed app, with no terminal: a free summary in a minute, the full report for US$ 9, and the Monitor, which checks every day and emails you when something new breaks (US$ 19/month).",
+        cta: "Check my app free",
+      },
+      {
+        name: "Publishub Agent",
+        status: "Planned",
+        text: "Takes the report, fixes the bug in your repository and proves the fix with stillworks before you review it. Nothing is applied without you.",
+        cta: "",
+      },
     ],
-    progressTitle: "Daily check",
-    progressStep: "Comparing with yesterday · 6 of 6 pages",
-    issuesTitle: "New since yesterday",
-    issues: [
-      { level: "critical", text: "/pricing returns 500 after the last deploy" },
-      { level: "warning", text: "TypeError on /dashboard: plan is undefined" },
-    ] as { level: "critical" | "warning"; text: string }[],
-    reportTitle: "Email",
-    reportText: "2 new problems, with the failing request, screenshots and a prompt for your coding agent",
-    reportAction: "Copy for Claude Code",
   },
   how: {
-    eyebrow: "How it works",
+    eyebrow: "Publishub Cloud · no terminal",
     title: "From your URL to a daily check, in four steps.",
-    sub: "No SDK, no install and no access to your code. Publishub tests the app you deployed, the way a visitor uses it.",
+    sub: "No SDK, no install and no access to your code. Publishub Cloud runs the stillworks engine on the app you deployed, the way a visitor uses it.",
     steps: [
       {
         title: "Paste your URL",
@@ -158,7 +181,7 @@ const en = {
           "Sign-up test (beta): creates a real test account and reports pass, fail, unclear, blocked or not found, with the failing request and screenshots",
           "A free summary of every check; the full report with evidence, the agent prompt and re-checks for US$ 9, one-time",
           "Publishub Monitor: your public pages checked every day, with an email only when something new breaks (US$ 19/month)",
-          "stillworks: the open-source engine, as a CLI and an MCP server",
+          "stillworks, open source: the verification loop on your machine (watch mode, dev-server detection, Claude Code hook, GitHub Action) and an MCP server where your agent writes and runs journeys",
         ],
       },
       {
@@ -174,7 +197,7 @@ const en = {
         label: "Planned",
         items: [
           "Repository and GitHub integration",
-          "Suggested fixes, which you review before anything is applied",
+          "Publishub Agent: fixes the bug from the report and proves it with stillworks; you review before anything is applied",
         ],
       },
     ],
@@ -296,68 +319,90 @@ export type HomeCopy = typeof en;
 
 const pt: HomeCopy = {
   meta: {
-    title: "Saiba que seu app feito com IA quebrou antes dos seus usuários",
+    title: "stillworks: o loop de verificação para agentes de IA",
     description:
-      "A Publishub testa seu app feito com IA num navegador real e encontra erros, requisições com falha e páginas quebradas. Teste grátis em um minuto; o Monitor verifica todo dia e te avisa por e-mail quando algo novo quebra.",
+      "O stillworks é o loop de verificação open source para Claude Code, Cursor e Codex: encontra seu servidor de desenvolvimento, roda as jornadas dos seus usuários num navegador real a cada mudança e entrega ao agente um relatório que ele consegue corrigir. O Publishub Cloud roda o mesmo motor no seu app publicado.",
     keywords: [
+      "stillworks",
+      "loop de verificação para agentes de IA",
       "testar app feito com IA",
+      "testes com Claude Code",
+      "servidor MCP de testes",
+      "jornadas com Playwright",
+      "Node.js",
+      "TypeScript",
       "monitorar site feito com IA",
-      "verificação diária de site",
-      "alerta de página quebrada",
-      "teste em navegador real",
-      "vibe coding",
-      "Claude Code",
       "Cursor",
       "Lovable",
-      "Bolt",
-      "Replit",
       "v0",
     ],
   },
   hero: {
-    tag: "Para apps feitos com IA",
-    h1: "Saiba que seu app quebrou antes dos seus usuários.",
-    h1Mark: "antes dos seus usuários.",
-    sub: "Resumo grátis em um minuto. Relatório completo por US$ 9, ou monitor diário por US$ 19/mês.",
+    tag: "Open source · Node.js e TypeScript",
+    h1: "Seu agente escreve o código. O stillworks prova que ainda funciona.",
+    h1Mark: "prova que ainda funciona.",
+    sub: "O loop de verificação open source para agentes de IA.",
     description:
-      "A Publishub abre seu app num navegador real, no computador e no celular, e mostra erros, requisições com falha e páginas quebradas. O Monitor roda o mesmo teste todo dia e te avisa por e-mail só quando algo novo quebra.",
+      "O stillworks encontra seu servidor de desenvolvimento, roda cadastro, login e checkout num navegador real a cada mudança e entrega ao Claude Code ou ao Cursor um relatório que ele consegue corrigir. O próprio agente escreve as jornadas, pelo MCP.",
+    commandLabel: "Rode ao lado do seu servidor de desenvolvimento",
+    copy: "Copiar",
+    copied: "Copiado",
+    copyFailed: "Copie da caixa",
+    github: "Dar estrela no stillworks no GitHub",
+    noTerminal: "Sem terminal? Teste seu app publicado no navegador:",
     ctaPrimary: "Testar meu app grátis",
     ctaSecondary: "Veja como funciona",
-    liveLead: "Tudo automático:",
-    liveText: "sem instalar nada, sem acesso ao seu código, sem call.",
+    liveLead: "App já no ar?",
+    liveText: "O Publishub Monitor verifica todo dia e te avisa por e-mail quando algo novo quebra.",
     liveLink: "Conhecer o Monitor",
     builtFor: "Feito para quem constrói com",
   },
   console: {
-    label: "Ilustração do Publishub Monitor verificando um app",
-    caption: "Ilustração do produto. O app e os resultados são um exemplo inventado.",
-    window: "Publishub · Monitor",
-    project: "App",
-    host: "acme-app.vercel.app",
-    connected: "Monitorado todo dia",
-    agentTitle: "Verificação de hoje",
-    agentState: "Rodando",
-    log: [
-      "Abriu o app no Chromium (computador e celular)",
-      "Visitou 6 páginas públicas e seguiu os links internos",
-      "Comparou com a verificação de ontem",
-      "Escrevendo o alerta…",
+    label: "Ilustração do stillworks dev pegando um bug que o agente criou",
+    caption: "Ilustração. O app e os resultados são um exemplo inventado.",
+    window: "terminal · stillworks dev",
+    lines: [
+      { kind: "found", text: "● http://localhost:3000 · Next.js" },
+      { kind: "pass", text: "✓ all 3 journeys passed · 2.4s" },
+      { kind: "muted", text: "watching for changes" },
+      { kind: "agent", text: "O Claude Code editou app/api/signup/route.ts" },
+      { kind: "fail", text: "✗ 1 of 3 journeys failed · 10.6s" },
+      { kind: "detail", text: 'signup  failed at step 4/4: "See the welcome screen"' },
+      { kind: "detail", text: "POST /api/signup → 500" },
+      { kind: "report", text: "for your agent: verify-report/REPORT.md" },
+      { kind: "agent", text: "O Claude Code leu o relatório e corrigiu a rota" },
+      { kind: "pass", text: "✓ all 3 journeys passed · 2.3s" },
     ],
-    progressTitle: "Verificação diária",
-    progressStep: "Comparando com ontem · 6 de 6 páginas",
-    issuesTitle: "Novos desde ontem",
-    issues: [
-      { level: "critical", text: "/pricing responde 500 depois do último deploy" },
-      { level: "warning", text: "TypeError em /dashboard: plan is undefined" },
+  },
+  ecosystem: {
+    eyebrow: "Um motor, três lugares",
+    title: "Do seu terminal ao seu app no ar.",
+    sub: "Os mesmos testes no navegador, o mesmo relatório escrito para o seu agente. Comece grátis e open source; some a nuvem quando o app estiver no ar.",
+    cards: [
+      {
+        name: "stillworks",
+        status: "Open source · disponível",
+        text: "O loop na sua máquina: encontra seu servidor de desenvolvimento, roda suas jornadas a cada mudança, e seu agente escreve novas pelo MCP. CLI, hook do Claude Code, servidor MCP e GitHub Action. Licença MIT.",
+        cta: "Ver no GitHub",
+      },
+      {
+        name: "Publishub Cloud",
+        status: "Disponível para páginas públicas",
+        text: "O mesmo motor no seu app publicado, sem terminal: resumo grátis em um minuto, relatório completo por US$ 9 e o Monitor, que verifica todo dia e te avisa por e-mail quando algo novo quebra (US$ 19/mês).",
+        cta: "Testar meu app grátis",
+      },
+      {
+        name: "Publishub Agent",
+        status: "Planejado",
+        text: "Pega o relatório, corrige o bug no seu repositório e prova a correção com o stillworks antes de você revisar. Nada é aplicado sem você.",
+        cta: "",
+      },
     ],
-    reportTitle: "E-mail",
-    reportText: "2 problemas novos, com a requisição que falhou, prints e um prompt para o seu agente de código",
-    reportAction: "Copiar para o Claude Code",
   },
   how: {
-    eyebrow: "Como funciona",
+    eyebrow: "Publishub Cloud · sem terminal",
     title: "Da sua URL a uma verificação diária, em quatro passos.",
-    sub: "Sem SDK, sem instalar nada e sem acesso ao seu código. A Publishub testa o app publicado, do jeito que um visitante usa.",
+    sub: "Sem SDK, sem instalar nada e sem acesso ao seu código. O Publishub Cloud roda o motor do stillworks no app publicado, do jeito que um visitante usa.",
     steps: [
       {
         title: "Cole sua URL",
@@ -415,7 +460,7 @@ const pt: HomeCopy = {
           "Teste de cadastro (beta): cria uma conta de teste real e diz se passou, falhou, ficou inconclusivo, foi bloqueado ou não achou o formulário, com a requisição que falhou e prints",
           "Um resumo grátis de cada teste; o relatório completo com evidência, o prompt para o agente e o reteste por US$ 9, pagamento único",
           "Publishub Monitor: suas páginas públicas verificadas todo dia, com e-mail só quando algo novo quebrar (US$ 19/mês)",
-          "stillworks: o motor open source, como CLI e servidor MCP",
+          "stillworks, open source: o loop de verificação na sua máquina (modo watch, detecção do servidor, hook do Claude Code, GitHub Action) e um servidor MCP em que seu agente escreve e roda jornadas",
         ],
       },
       {
@@ -431,7 +476,7 @@ const pt: HomeCopy = {
         label: "Planejado",
         items: [
           "Integração com repositório e GitHub",
-          "Correções sugeridas, que você revisa antes de qualquer coisa ser aplicada",
+          "Publishub Agent: corrige o bug a partir do relatório e prova com o stillworks; você revisa antes de qualquer coisa ser aplicada",
         ],
       },
     ],

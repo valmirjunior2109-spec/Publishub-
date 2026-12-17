@@ -6,18 +6,20 @@ import {
   Check,
   Database,
   FileSearch,
-  Globe,
   KeyRound,
   Lock,
   MousePointerClick,
   Plug,
   ScanSearch,
   ShieldCheck,
-  TriangleAlert,
-  CircleAlert,
+  Cloud,
+  Github,
+  Terminal,
+  Wrench,
 } from "lucide-react";
 import type { CSSProperties } from "react";
 import { CheckForm } from "@/components/check/CheckForm";
+import { STILLWORKS_COMMAND, StillworksCommand } from "@/components/home/StillworksCommand";
 import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Reveal";
 import { buttonClasses } from "@/components/ui/Button";
@@ -28,25 +30,27 @@ import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutBu
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { HOME_COPY } from "@/content/home";
 import { cn } from "@/lib/cn";
-import { BILLING_PATH, FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, PRICING_ANCHOR } from "@/lib/founding";
+import { BILLING_PATH, FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, PRICING_ANCHOR, stillworksLink } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /**
  * A home nos dois idiomas: a estrutura é a mesma, os textos vêm de content/home.tsx.
  *
- * A história, na ordem: o hero (a promessa, com uma ilustração do Monitor), os quatro passos, privacidade, o que está
- * disponível, preços, dúvidas e o convite final (o Monitor e o teste grátis).
+ * A história, na ordem: o hero (o stillworks, com o terminal do loop), o ecossistema (stillworks, Publishub Cloud e
+ * Publishub Agent), os quatro passos do Cloud, privacidade, o que está disponível, preços, dúvidas e o convite final.
  *
- * Posicionamento (2026-12-17, docs/marca/posicionamento.md): saiba que seu app quebrou antes dos seus usuários. O hero
- * leva ao teste grátis (#start), que é a porta de entrada; o que se vende é o Publishub Monitor (US$ 19/mês,
- * automático), ligado no relatório do teste ou assinado em #pricing. As âncoras #how-it-works, #pricing, #faq e
+ * Posicionamento (2026-12-17, docs/marca/posicionamento.md): o stillworks vem na frente, o loop de verificação open
+ * source para agentes de IA. Quem não usa terminal testa o app publicado no formulário do hero (a porta do Cloud); o
+ * que se vende é o relatório completo (US$ 9) e o Publishub Monitor (US$ 19/mês, automático), em #pricing. As âncoras #how-it-works, #pricing, #faq e
  * #early-access continuam existindo: o cabeçalho e links antigos (README do stillworks, guias, posts) apontam para elas.
  */
 
 const START_ANCHOR = "start";
 const EARLY_ACCESS_ANCHOR = "early-access";
 const HOW_ANCHOR = "how-it-works";
+const ECOSYSTEM_ANCHOR = "ecosystem";
+const ECOSYSTEM_ICONS = [Terminal, Cloud, Wrench];
 const STEP_ICONS = [Plug, ScanSearch, MousePointerClick, FileSearch];
 const PRIVACY_ICONS = [KeyRound, ShieldCheck, Box, Database];
 const TOOLS = ["Claude Code", "Cursor", "Lovable", "Replit", "Bolt", "v0"];
@@ -105,16 +109,24 @@ function homeJsonLd(locale: Locale): string {
 const enter = (delay: number) => ({ "--enter-delay": `${delay}ms` }) as CSSProperties;
 
 const H2 = "mt-4 text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]";
-const PANEL_LABEL = "font-pixel text-[11px] font-bold uppercase tracking-[0.08em] text-muted";
 
 /**
- * A imagem do hero: uma tela escura do produto (projeto conectado, o agente trabalhando, o progresso do teste no
- * navegador, os problemas e o relatório). É uma ilustração com um app inventado, e a legenda diz isso.
- * Sempre escura (zone-blast), também no tema claro.
+ * A imagem do hero: um terminal com o `stillworks dev` pegando um bug que o agente criou, o relatório indo para o
+ * agente e as jornadas passando de novo. É uma ilustração com um app inventado, e a legenda diz isso.
+ * Sempre escura (zone-blast), também no tema claro. As linhas do terminal ficam em inglês, como a CLI.
  */
-function AgentConsole({ locale }: { locale: Locale }) {
+const LINE_STYLE = {
+  found: "text-success",
+  pass: "text-success font-semibold",
+  muted: "text-muted",
+  agent: "text-purple-text italic",
+  fail: "text-critical font-semibold",
+  detail: "pl-4 text-muted",
+  report: "pl-4 text-ink",
+} as const;
+
+function LoopTerminal({ locale }: { locale: Locale }) {
   const t = HOME_COPY[locale].console;
-  const last = t.log.length - 1;
   return (
     <figure aria-label={t.label} className="zone-blast w-full">
       <div className="overflow-hidden rounded-lg border border-line-strong bg-card text-left shadow-pixel-lg">
@@ -127,90 +139,17 @@ function AgentConsole({ locale }: { locale: Locale }) {
           </span>
           <span className="truncate font-mono text-xs text-muted">{t.window}</span>
         </div>
-
-        <div className="grid gap-3 p-3 sm:p-4">
-          {/* o projeto conectado */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-bg px-3 py-2.5">
-            <span className="flex min-w-0 items-center gap-2">
-              <Globe aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />
-              <span className="text-xs text-muted">{t.project}</span>
-              <span className="truncate font-mono text-[13px]">{t.host}</span>
-            </span>
-            <span className="flex items-center gap-1.5 text-xs font-semibold text-success">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-success" />
-              {t.connected}
-            </span>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-            {/* o agente trabalhando */}
-            <div className="rounded-md border border-line bg-bg p-3">
-              <div className="flex items-center justify-between gap-2">
-                <p className="flex items-center gap-2 text-sm font-bold">
-                  <Bot aria-hidden="true" className="h-4 w-4 text-purple-text" />
-                  {t.agentTitle}
-                </p>
-                <span className="flex items-center gap-1.5 text-xs text-accent">
-                  <span aria-hidden="true" className="console-pulse h-2 w-2 rounded-full bg-yellow" />
-                  {t.agentState}
-                </span>
-              </div>
-              <ol className="mt-3 grid gap-2 text-[13px] leading-snug">
-                {t.log.map((line, index) => (
-                  <li key={line} className={cn("flex items-start gap-2", index === last ? "text-ink" : "text-muted")}>
-                    {index === last ? (
-                      <span aria-hidden="true" className="console-spin mt-[3px] h-3 w-3 shrink-0 rounded-full border-2 border-yellow border-t-transparent" />
-                    ) : (
-                      <Check aria-hidden="true" className="mt-px h-3.5 w-3.5 shrink-0 text-success" />
-                    )}
-                    {line}
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="grid content-start gap-3">
-              {/* o progresso do teste no navegador */}
-              <div className="rounded-md border border-line bg-bg p-3">
-                <p className={PANEL_LABEL}>{t.progressTitle}</p>
-                <p className="mt-1.5 text-[13px]">{t.progressStep}</p>
-                <div aria-hidden="true" className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-surface-strong">
-                  <div className="console-progress h-full rounded-full bg-action" />
-                </div>
-              </div>
-              {/* os problemas encontrados */}
-              <div className="rounded-md border border-line bg-bg p-3">
-                <p className={PANEL_LABEL}>
-                  {t.issuesTitle} · <span className="text-critical">{t.issues.length}</span>
-                </p>
-                <ul className="mt-2 grid gap-2 text-[12.5px] leading-snug">
-                  {t.issues.map(({ level, text }) => (
-                    <li key={text} className="flex items-start gap-2">
-                      {level === "critical" ? (
-                        <CircleAlert aria-hidden="true" className="mt-px h-3.5 w-3.5 shrink-0 text-critical" />
-                      ) : (
-                        <TriangleAlert aria-hidden="true" className="mt-px h-3.5 w-3.5 shrink-0 text-warning" />
-                      )}
-                      <span className="font-mono">{text}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* o relatório */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-line bg-bg px-3 py-2.5">
-            <span className="flex min-w-0 items-start gap-2">
-              <FileSearch aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-              <span className="text-[13px]">
-                <strong>{t.reportTitle}:</strong> <span className="text-muted">{t.reportText}</span>
-              </span>
-            </span>
-            <span aria-hidden="true" className="rounded-full bg-yellow px-3 py-1 text-xs font-bold text-black">
-              {t.reportAction}
-            </span>
-          </div>
+        <div className="grid gap-1.5 p-4 font-mono text-[12.5px] leading-relaxed sm:p-5 sm:text-[13.5px]">
+          <p>
+            <span aria-hidden="true" className="text-muted">$ </span>
+            <span className="font-semibold">{STILLWORKS_COMMAND}</span>
+          </p>
+          {t.lines.map(({ kind, text }, index) => (
+            <p key={index} className={cn("flex items-start gap-2", LINE_STYLE[kind], kind === "agent" && "mt-2 font-sans not-italic")}>
+              {kind === "agent" && <Bot aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />}
+              <span className="min-w-0 break-words">{text}</span>
+            </p>
+          ))}
         </div>
       </div>
       <figcaption className="mt-3 text-center text-[13px] text-muted lg:text-left">{t.caption}</figcaption>
@@ -245,9 +184,21 @@ export function HomePage({ locale }: { locale: Locale }) {
             <p className="enter mx-auto mt-4 max-w-[58ch] text-lg text-muted lg:mx-0" style={enter(200)}>
               {t.hero.description}
             </p>
-            {/* o teste grátis direto no hero: a porta do funil, sem rolar até o fim da página */}
+            {/* o stillworks na frente: o comando e o GitHub; logo abaixo, o teste do app publicado (a porta do Cloud) */}
             <div className="enter mx-auto mt-8 max-w-xl text-left lg:mx-0" style={enter(260)}>
-              <CheckForm source="home_hero" locale={locale} submitLabel={t.hero.ctaPrimary} />
+              <StillworksCommand label={t.hero.commandLabel} copy={t.hero.copy} copied={t.hero.copied} failed={t.hero.copyFailed} />
+              <a
+                href={stillworksLink("home_hero")}
+                data-cta="hero_stillworks_github"
+                className={cn(buttonClasses("secondary"), "mt-3 w-full gap-2 sm:w-auto")}
+              >
+                <Github aria-hidden="true" className="h-4 w-4" />
+                {t.hero.github}
+              </a>
+              <p className="mt-8 text-[15px] font-semibold">{t.hero.noTerminal}</p>
+              <div className="mt-3">
+                <CheckForm source="home_hero" locale={locale} submitLabel={t.hero.ctaPrimary} />
+              </div>
               <a href={`#${HOW_ANCHOR}`} data-cta="hero_how_it_works" className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink">
                 {t.hero.ctaSecondary}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -262,7 +213,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
 
           <div className="enter" style={enter(200)}>
-            <AgentConsole locale={locale} />
+            <LoopTerminal locale={locale} />
           </div>
         </div>
 
@@ -275,6 +226,45 @@ export function HomePage({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* ---------- 2. o ecossistema: stillworks, Publishub Cloud e Publishub Agent ---------- */}
+      <section id={ECOSYSTEM_ANCHOR} aria-labelledby="ecosystem-heading" className="container-page scroll-mt-20 pt-20 sm:pt-28">
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow">{t.ecosystem.eyebrow}</p>
+          <h2 id="ecosystem-heading" className={H2}>
+            {t.ecosystem.title}
+          </h2>
+          <p className="mt-4 text-lg text-muted">{t.ecosystem.sub}</p>
+        </Reveal>
+        <ul className="mt-12 grid gap-4 lg:grid-cols-3">
+          {t.ecosystem.cards.map(({ name, status, text, cta }, index) => {
+            const Icon = ECOSYSTEM_ICONS[index];
+            const href = index === 0 ? stillworksLink("home_ecosystem") : startHref;
+            return (
+              <Reveal as="li" key={name} delay={index * 70} className={cn("flex flex-col rounded-md border bg-card p-5", index === 0 ? "border-accent" : "border-line")}>
+                <div className="flex items-center justify-between gap-3">
+                  <span aria-hidden="true" className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface">
+                    <Icon className="h-5 w-5 text-purple-text" />
+                  </span>
+                  <span className={cn("tag", index === 2 ? "" : "tag-purple")}>{status}</span>
+                </div>
+                <h3 className="mt-4 text-xl font-bold">{name}</h3>
+                <p className="mt-1.5 flex-1 text-[15px] text-muted">{text}</p>
+                {cta && (
+                  <a
+                    href={href}
+                    data-cta={index === 0 ? "ecosystem_stillworks" : "ecosystem_cloud"}
+                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent"
+                  >
+                    {cta}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                )}
+              </Reveal>
+            );
+          })}
+        </ul>
       </section>
 
       {/* ---------- 2. como funciona: os quatro passos ---------- */}

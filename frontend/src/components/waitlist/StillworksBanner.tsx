@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/i18n";
 
 /**
  * Quem chega pelo link do stillworks (CLI ou REPORT.md) já usa o motor grátis. Se veio de uma execução que falhou
- * (utm_source=gh_cli_fail / gh_report_fail), o bug acabou de ficar real: é o momento de oferecer o Founding.
+ * (utm_source=gh_cli_fail / gh_report_fail), o bug acabou de ficar real: é o momento de oferecer o Monitor para o app no ar.
  * Lê a URL só no navegador, para a home continuar estática.
  */
 type Source = "fail" | "pass" | null;
@@ -41,15 +41,15 @@ export function StillworksBanner({ locale = "en" }: { locale?: Locale }) {
               ? "Quer que isso rode sozinho todo dia no seu app publicado, com alerta por e-mail quando algo novo quebrar? É o Publishub Monitor."
               : "Want this running on its own every day against your live app, with an email when something new breaks? That's the Publishub Monitor."
             : pt
-              ? "Quer que rode sozinho, de hora em hora, com alertas? É isso que o Publishub está construindo."
-              : "Want it running on its own, every hour, with alerts? That's what Publishub is building."}
+              ? "Quando o app estiver no ar, o Publishub Monitor roda o mesmo motor todo dia e te avisa por e-mail quando algo novo quebra."
+              : "Once your app is live, the Publishub Monitor runs the same engine every day and emails you when something new breaks."}
         </p>
         <a
           href={`#${PRICING_ANCHOR}`}
           onClick={() => sendFunnelEvent("cta_click", fail ? "stillworks_banner_fail" : "stillworks_banner")}
           className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-semibold"
         >
-          {pt ? "Ver Founding Customers" : "See Founding Customers"}
+          {pt ? "Conhecer o Monitor" : "See the Monitor"}
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </a>
       </div>
