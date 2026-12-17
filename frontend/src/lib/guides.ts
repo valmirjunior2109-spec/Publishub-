@@ -62,7 +62,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Make it automatic",
         paragraphs: [
-          "Doing this by hand after every prompt eats the time the AI saved. Two free tools run the same kind of check for you: Publishub's free app check opens your deployed app in a real browser and lists crashes, failed requests and broken pages; stillworks, its open-source counterpart, lets Claude Code or Cursor run the check themselves after a change.",
+          "Doing this by hand after every prompt eats the time the AI saved. Two free tools run the same kind of check for you: Publishub's free app check opens your deployed app in a real browser and lists crashes, failed requests and broken pages; stillworks, its open-source counterpart, re-runs the check on your machine every time Claude Code or Cursor changes a file (npx stillworks dev).",
         ],
       },
     ],
@@ -208,7 +208,8 @@ with check (auth.uid() = user_id);`,
       {
         heading: "Make the agent check the running app",
         paragraphs: [
-          "The most reliable fix is to test what users see. stillworks is a free, open-source MCP server: after a change, the agent opens your app in a real browser, gets a report of broken pages, JavaScript errors and failed requests, and fixes them before reporting back.",
+          "The most reliable fix is to test what users see. stillworks is a free, open-source verification loop with an MCP server: after a change, the agent opens your app in a real browser, gets a report of broken pages, JavaScript errors and failed requests, and fixes them before reporting back.",
+          "It also lets the agent save a journey for each flow it builds (signup, login, checkout) with the save_journey tool. From then on those journeys run after every change, so a flow that worked can't break silently. To watch while you work, run npx stillworks dev in a second terminal: it finds your dev server and re-runs the journeys whenever a file changes.",
         ],
         steps: [
           { title: "Claude Code", text: "Add it as an MCP server once:", code: "claude mcp add stillworks -- npx -y stillworks mcp" },
@@ -221,7 +222,7 @@ with check (auth.uid() = user_id);`,
       { q: "Does this work with Codex, Windsurf or VS Code?", a: "Yes. Any MCP client can run stillworks with the command npx -y stillworks mcp." },
     ],
     source: "guide_regressions",
-    updated: "2026-11-25",
+    updated: "2026-12-17",
   },
   {
     slug: "how-to-test-a-vibe-coded-app",
@@ -249,7 +250,7 @@ with check (auth.uid() = user_id);`,
       {
         heading: "Step 3: automate the boring part",
         paragraphs: [
-          "Publishub's free app check opens your public URL in a real browser, visits your key pages and reports JavaScript crashes, failed requests, broken links and mobile layout problems in about a minute, with no setup. If you build in Claude Code or Cursor, stillworks (free, open source) lets the agent run that check itself after every change, and can run your signup and login flows once you describe them.",
+          "Publishub's free app check opens your public URL in a real browser, visits your key pages and reports JavaScript crashes, failed requests, broken links and mobile layout problems in about a minute, with no setup. If you build in Claude Code or Cursor, stillworks (free, open source) re-runs that check on your machine after every change, and your agent can write your signup and login flows as journeys for it.",
         ],
       },
     ],

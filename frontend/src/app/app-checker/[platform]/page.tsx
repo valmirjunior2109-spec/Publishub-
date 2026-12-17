@@ -95,8 +95,8 @@ export default async function PlatformCheckerPage({ params }: { params: Promise<
               Make {platform.name} check the app itself, after every change
             </h2>
             <p className="mt-3 max-w-2xl text-muted">
-              stillworks, our free and open-source tool, runs the same kind of check on your machine. Add it as an MCP server and your agent can open the app in a real browser and fix what it finds before saying
-              &ldquo;done&rdquo;:
+              stillworks, our free and open-source verification loop, runs the same kind of check on your machine. Add it as an MCP server and your agent can open the app in a real browser, fix what it finds
+              before saying &ldquo;done&rdquo;, and save a journey for each flow it builds, so that flow is checked again on every change:
             </p>
             <pre className="terminal mt-4 overflow-x-auto rounded-md p-4 font-mono text-[13px] leading-relaxed">
               <code>{platform.mcp}</code>

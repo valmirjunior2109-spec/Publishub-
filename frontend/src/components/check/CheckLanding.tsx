@@ -80,7 +80,7 @@ const en = {
     },
     {
       q: "Can I run this on my own machine?",
-      a: "Yes. stillworks, our free and open-source CLI, runs the same kind of check from your terminal (npx stillworks check http://localhost:3000) and can run your signup, login and checkout journeys after every change made by Claude Code or Cursor: github.com/valmirjunior2109-spec/stillworks.",
+      a: "Yes. stillworks, our free and open-source verification loop, runs on your machine: npx stillworks dev finds your dev server and re-runs your signup, login and checkout journeys on every change Claude Code or Cursor makes. Through MCP, the agent can write those journeys itself. npx stillworks check runs this same page check from your terminal: github.com/valmirjunior2109-spec/stillworks.",
     },
     {
       q: "Does it test flows behind a login?",
@@ -157,7 +157,7 @@ const pt: CheckCopy = {
     },
     {
       q: "Posso rodar isso na minha máquina?",
-      a: "Pode. O stillworks, nosso CLI grátis e open source, faz o mesmo tipo de teste no terminal (npx stillworks check http://localhost:3000) e pode rodar suas jornadas de cadastro, login e checkout depois de cada mudança feita pelo Claude Code ou Cursor: github.com/valmirjunior2109-spec/stillworks.",
+      a: "Pode. O stillworks, nosso loop de verificação grátis e open source, roda na sua máquina: npx stillworks dev encontra seu servidor de desenvolvimento e roda de novo suas jornadas de cadastro, login e checkout a cada mudança do Claude Code ou do Cursor. Pelo MCP, o próprio agente pode escrever essas jornadas. npx stillworks check faz este mesmo teste de páginas no terminal: github.com/valmirjunior2109-spec/stillworks.",
     },
     {
       q: "Ele testa fluxos com login?",
