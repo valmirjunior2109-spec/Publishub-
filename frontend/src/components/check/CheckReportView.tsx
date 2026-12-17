@@ -92,6 +92,10 @@ const COPY = {
     visitorSees: "What a visitor sees",
     desktopAlt: (h: string) => `Desktop screenshot of ${h}`,
     mobileAlt: (h: string) => `Mobile screenshot of ${h}`,
+    replayTitle: "Replay of the visit",
+    replayLead: "Every page we opened, in order. A red bar marks the page where something broke.",
+    replayAlt: (h: string) => `Animated replay of the pages we opened on ${h}`,
+    replayDownload: "Download the GIF",
     desktop: "Desktop, 1280 × 800",
     phone: "Phone, 390 px wide",
     pagesOpened: "Pages we opened in the browser",
@@ -168,6 +172,10 @@ const COPY = {
     visitorSees: "O que um visitante vê",
     desktopAlt: (h: string) => `Captura de tela no desktop de ${h}`,
     mobileAlt: (h: string) => `Captura de tela no celular de ${h}`,
+    replayTitle: "Replay da visita",
+    replayLead: "Cada página que abrimos, na ordem. A faixa vermelha marca a página onde algo quebrou.",
+    replayAlt: (h: string) => `Replay animado das páginas que abrimos em ${h}`,
+    replayDownload: "Baixar o GIF",
     desktop: "Desktop, 1280 × 800",
     phone: "Celular, 390 px de largura",
     pagesOpened: "Páginas que abrimos no navegador",
@@ -781,6 +789,24 @@ export function CheckReportView({ id, locale = "en", prevId, unlockSession }: { 
       <SignupBridge appUrl={result.finalUrl} locale={locale} />
 
       {!(win && win.fixed > 0) && <ShareReport summary={summary} appUrl={result.finalUrl} locale={locale} />}
+
+      {screenshots?.replay && (
+        <section aria-labelledby="replay-heading">
+          <h2 id="replay-heading" className="text-2xl font-bold">
+            {t.replayTitle}
+          </h2>
+          <p className="mt-2 text-muted">{t.replayLead}</p>
+          <figure className="mt-5 max-w-[640px]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- GIF animado em data URL, gerado no servidor */}
+            <img src={screenshots.replay} alt={t.replayAlt(host(result.finalUrl))} width={640} height={430} className="h-auto w-full rounded-md border border-line" />
+            <figcaption className="mt-2 text-sm">
+              <a href={screenshots.replay} download={`publishub-replay-${host(result.finalUrl)}.gif`} className="font-semibold text-accent underline underline-offset-4">
+                {t.replayDownload}
+              </a>
+            </figcaption>
+          </figure>
+        </section>
+      )}
 
       {(screenshots?.desktop || screenshots?.mobile) && (
         <section aria-labelledby="shots-heading">
