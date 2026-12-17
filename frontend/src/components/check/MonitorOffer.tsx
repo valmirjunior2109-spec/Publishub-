@@ -7,19 +7,19 @@ import { Input } from "@/components/ui/Input";
 import { PixelIcon, PixelLoader } from "@/components/ui/Pixel";
 import { track } from "@/lib/analytics";
 import { deleteTokenKey } from "@/lib/check/types";
-import { sendFunnelEvent } from "@/lib/funnel";
+import { attribution, sendFunnelEvent } from "@/lib/funnel";
 import { apiError, type Locale } from "@/lib/i18n";
 import { WAITLIST_EMAIL_RE } from "@/lib/waitlist";
 
 const COPY = {
   en: {
-    badge: "Publishub Monitor · Free during the beta",
+    badge: "Publishub Monitor · US$ 19/month",
     title: (host: string) => `Check ${host} every day`,
-    text: "Every day Publishub runs this same check on your public pages and emails you only when a NEW problem shows up, compared with the previous day. Nothing that was already broken gets repeated.",
-    scope: "Public pages only, read-only, like this check. Flows behind a login aren't covered yet.",
+    text: "Every day Publishub runs this same check on your public pages and emails you only when a NEW problem shows up, compared with the previous day. Nothing that was already broken gets repeated. Fully automatic.",
+    scope: "Public pages only, read-only, like this check. Flows behind a login aren't covered yet. US$ 19/month, card via Stripe, cancel yourself anytime at /billing. One subscription covers up to 3 apps monitored with this email.",
     email: "Email for the alerts",
-    submit: "Turn on daily check",
-    sending: "Turning on…",
+    submit: "Turn on daily check · US$ 19/mo",
+    sending: "Opening checkout…",
     badEmail: "Enter a valid email address, like you@company.com.",
     error: "We couldn't turn on the monitor. Please try again.",
     pending: (email: string) => `Almost there: confirm in the email we sent to ${email}.`,
@@ -28,13 +28,13 @@ const COPY = {
     active: "This app is already monitored for this email. You'll hear from us when something new breaks.",
   },
   pt: {
-    badge: "Publishub Monitor · Grátis durante o beta",
+    badge: "Publishub Monitor · US$ 19/mês",
     title: (host: string) => `Verificar ${host} todo dia`,
-    text: "Todo dia a Publishub roda este mesmo teste nas suas páginas públicas e te avisa por e-mail só quando aparece um problema NOVO, comparado com o dia anterior. O que já estava quebrado não se repete.",
-    scope: "Só páginas públicas, só leitura, como este teste. Fluxos com login ainda não entram.",
+    text: "Todo dia a Publishub roda este mesmo teste nas suas páginas públicas e te avisa por e-mail só quando aparece um problema NOVO, comparado com o dia anterior. O que já estava quebrado não se repete. Tudo automático.",
+    scope: "Só páginas públicas, só leitura, como este teste. Fluxos com login ainda não entram. US$ 19/mês no cartão pelo Stripe, cancele sozinho quando quiser em /billing. Uma assinatura cobre até 3 apps monitorados com este e-mail.",
     email: "E-mail para os alertas",
-    submit: "Ligar verificação diária",
-    sending: "Ligando…",
+    submit: "Ligar verificação diária · US$ 19/mês",
+    sending: "Abrindo o pagamento…",
     badEmail: "Digite um e-mail válido, como voce@empresa.com.",
     error: "Não conseguimos ligar o monitor. Tente de novo.",
     pending: (email: string) => `Quase lá: confirme no e-mail que enviamos para ${email}.`,
@@ -54,7 +54,8 @@ function hostOf(url: string): string {
 
 /**
  * O monitor contínuo, oferecido no relatório: só para quem criou o teste (o token de apagar está neste navegador),
- * porque o monitor usa este relatório como a primeira base de comparação. Liga depois da confirmação por e-mail.
+ * porque o monitor usa este relatório como a primeira base de comparação. Sem assinatura ativa, vai para o Checkout do Stripe
+ * (US$ 19/mês) e o webhook liga o monitor depois do pagamento; com assinatura, liga depois da confirmação por e-mail.
  */
 export function MonitorOffer({ checkId, appUrl, locale }: { checkId: string; appUrl: string; locale: Locale }) {
   const t = COPY[locale];
@@ -99,9 +100,15 @@ export function MonitorOffer({ checkId, appUrl, locale }: { checkId: string; app
       const response = await fetch("/api/monitors", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ checkId, token, email: email.trim(), locale, website, elapsedMs: Date.now() - mountedAt.current }),
+        body: JSON.stringify({ checkId, token, email: email.trim(), locale, website, utm: attribution().utm, elapsedMs: Date.now() - mountedAt.current }),
       });
-      const data = (await response.json().catch(() => ({}))) as { status?: string; emailed?: boolean; error?: { message?: string; code?: string } };
+      const data = (await response.json().catch(() => ({}))) as { status?: string; emailed?: boolean; url?: string; error?: { message?: string; code?: string } };
+      if (response.ok && data.status === "payment_required" && data.url) {
+        sendFunnelEvent("cta_click", "check_monitor_checkout");
+        track("monitor_checkout_started", {});
+        window.location.assign(data.url);
+        return;
+      }
       if (!response.ok || (data.status !== "pending" && data.status !== "active")) throw new Error(apiError(locale, data.error, t.error));
       sendFunnelEvent("cta_click", "check_monitor_on");
       track("monitor_requested", { status: data.status });

@@ -18,7 +18,6 @@ import { CheckIssues } from "./CheckIssues";
 import { MonitorOffer } from "./MonitorOffer";
 import { CopyButton } from "./CopyButton";
 import { ShareReport } from "./ShareReport";
-import { VerificationRequest } from "./VerificationRequest";
 
 /**
  * O relatório do teste grátis: consulta /api/check/[id] até terminar e mostra o resumo, os problemas por
@@ -96,15 +95,14 @@ const COPY = {
     didntLoad: "Didn't load",
     reloads: "Keeps reloading",
     notFound: 'Shows "not found"',
-    ctaEyebrow: "Publishub · in development",
+    ctaEyebrow: "Publishub Monitor · US$ 19/month",
     ctaTitle: "Don't let your next bug be found by a user.",
     ctaText: [
       "/check is a one-time check of your app's public pages.",
-      "Publishub is building continuous checks for the flows that can't break, like sign-up, login and checkout.",
-      `Want it done for you now? Founding Customers get their 5 critical flows checked by hand by the founder, starting this week. Only ${FOUNDING_TERMS.spots} spots.`,
+      "The Publishub Monitor runs this same check every day, automatically, and emails you only when something new breaks.",
     ],
-    founding: "Claim a founding spot",
-    foundingNote: `Charged from the day you subscribe. Cancel anytime; your first payment is refundable on request within ${FOUNDING_TERMS.refundDays} days.`,
+    founding: "See the Monitor",
+    foundingNote: `Charged from the day you subscribe. Cancel yourself anytime; your first payment is refundable on request within ${FOUNDING_TERMS.refundDays} days.`,
     terms: "Terms",
     stillworks: "See stillworks on GitHub",
     stillworksText: "Build with Claude Code or Cursor? stillworks is the free, open-source version you run yourself, on your machine.",
@@ -170,15 +168,14 @@ const COPY = {
     didntLoad: "Não carregou",
     reloads: "Recarrega sem parar",
     notFound: "Mostra “não encontrado”",
-    ctaEyebrow: "Publishub · em desenvolvimento",
+    ctaEyebrow: "Publishub Monitor · US$ 19/mês",
     ctaTitle: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
     ctaText: [
       "O /check faz uma verificação pontual das páginas públicas do seu app.",
-      "A Publishub está desenvolvendo a verificação contínua dos fluxos que não podem quebrar, como cadastro, login e checkout.",
-      `Quer isso feito para você agora? Founding Customers têm os 5 fluxos críticos verificados à mão pelo fundador, a partir desta semana. Só ${FOUNDING_TERMS.spots} vagas.`,
+      "O Publishub Monitor roda este mesmo teste todo dia, sozinho, e te avisa por e-mail só quando algo novo quebra.",
     ],
-    founding: "Quero uma vaga de fundador",
-    foundingNote: `Cobrado a partir do dia em que você assina. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${FOUNDING_TERMS.refundDays} dias.`,
+    founding: "Conhecer o Monitor",
+    foundingNote: `Cobrado a partir do dia em que você assina. Cancele sozinho quando quiser; a primeira mensalidade é reembolsável a pedido em até ${FOUNDING_TERMS.refundDays} dias.`,
     terms: "Termos (em inglês)",
     stillworks: "Ver o stillworks no GitHub",
     stillworksText: "Usa Claude Code ou Cursor? O stillworks é a versão grátis e open source que você roda sozinho, na sua máquina.",
@@ -741,9 +738,6 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
 
       {/* o monitor diário das páginas públicas: só para quem criou o teste (este relatório é a primeira base) */}
       <MonitorOffer checkId={report.id} appUrl={result.finalUrl} locale={locale} />
-
-      {/* o que o teste grátis não abre: o pedido de verificação manual ao fundador (o serviço feito à mão) */}
-      <VerificationRequest checkId={report.id} appUrl={result.finalUrl} clean={problems === 0} locale={locale} />
 
       {!(win && win.fixed > 0) && <ShareReport summary={summary} appUrl={result.finalUrl} locale={locale} />}
 

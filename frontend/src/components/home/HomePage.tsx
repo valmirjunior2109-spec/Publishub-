@@ -24,15 +24,14 @@ import { Reveal } from "@/components/Reveal";
 import { buttonClasses } from "@/components/ui/Button";
 import { PixelIcon } from "@/components/ui/Pixel";
 import { FoundingPriceAmount, FoundingPriceText } from "@/components/waitlist/FoundingPrice";
-import { FoundingSpots } from "@/components/waitlist/FoundingSpots";
 import { StillworksBanner } from "@/components/waitlist/StillworksBanner";
 import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutButton";
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { HOME_COPY } from "@/content/home";
 import { cn } from "@/lib/cn";
-import { FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, PRICING_ANCHOR } from "@/lib/founding";
+import { BILLING_PATH, FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, PRICING_ANCHOR } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
-import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /**
  * A home nos dois idiomas: a estrutura é a mesma, os textos vêm de content/home.tsx.
@@ -41,7 +40,7 @@ import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
  * Agent / Cloud / Workbench, privacidade, o que está disponível, preços, dúvidas e o convite final (a lista de acesso
  * pago e o teste grátis).
  *
- * Desde dezembro de 2026 não há lista de espera: a ação principal é o plano pago (Founding Customers), porque a
+ * Desde dezembro de 2026 não há lista de espera: a ação principal é o plano pago (Publishub Monitor, automático), porque a
  * validação é por cliente pagante. O teste grátis (#start) continua na página para quem quer usar o que já existe. As âncoras #how-it-works, #pricing, #faq e
  * #early-access continuam existindo: o cabeçalho e links antigos (README do stillworks, guias, posts) apontam para elas.
  */
@@ -488,13 +487,11 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.plans.founding.billingB}
             </p>
             <div className="mt-auto pt-7">
-              <FoundingSpots locale={locale} />
-              <p className="mt-1 text-sm text-muted">{t.plans.founding.spotsWhy}</p>
-              <div className="mt-4">
+              <div>
                 <FoundingCheckoutButton label={t.plans.founding.cta} locale={locale} />
               </div>
               <p className="mt-3 text-sm text-muted">
-                {t.plans.founding.secure} <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. <Link href={`/terms#${FOUNDING_TERMS_ANCHOR}`}>{t.plans.founding.terms}</Link>.
+                {t.plans.founding.secure} <Link href={to(BILLING_PATH)}>{BILLING_PATH}</Link>. <Link href={`/terms#${FOUNDING_TERMS_ANCHOR}`}>{t.plans.founding.terms}</Link>.
               </p>
               <Link href={to(FOUNDING_PATH)} data-cta="home_founding_details" className="mt-1 inline-flex min-h-11 items-center gap-1.5 font-semibold">
                 {t.plans.founding.details}

@@ -53,9 +53,9 @@ const en = {
     { title: "Private by link", text: "Your report has a long random address. It isn't listed anywhere, and search engines don't index it." },
     { title: "Delete it anytime", text: "From the browser you used, delete the report and its screenshots with one click." },
   ],
-  fullTitle: "Need sign-up, login or checkout tested too?",
-  fullText: `The free check covers your public pages. Automated tests of flows behind a login are in development. Until they launch, Founding Customers get those flows tested by hand by the founder of ${SITE_NAME}, every week (paid plan).`,
-  founding: "Get your flows checked every week",
+  fullTitle: "Want this check every day?",
+  fullText: `The free check runs once. The ${SITE_NAME} Monitor runs it every day on your live app, automatically, and emails you only when something new breaks. US$ 19/month, cancel yourself anytime.`,
+  founding: "See the Monitor",
   faqTitle: "Questions",
   faq: [
     {
@@ -80,7 +80,7 @@ const en = {
     },
     {
       q: "Does it test flows behind a login?",
-      a: "Not yet. Automated tests of sign-up, login and checkout, compared with the last version that worked, are in development. Until they launch, Founding Customers get those flows tested by hand by the founder, starting with a free first check. Join the launch list to hear when it ships.",
+      a: "Not yet. Automated tests of login and checkout, compared with the last version that worked, are in development. The sign-up test is in beta today.",
     },
     {
       q: "Do I need an account or an email?",
@@ -126,9 +126,9 @@ const pt: CheckCopy = {
     { title: "Privado pelo link", text: "Seu relatório tem um endereço longo e aleatório. Ele não aparece em lugar nenhum e não é indexado por buscadores." },
     { title: "Apague quando quiser", text: "No navegador que você usou, apague o relatório e as capturas de tela com um clique." },
   ],
-  fullTitle: "Precisa testar cadastro, login ou checkout também?",
-  fullText: `O teste grátis cobre as páginas públicas. O teste automático de fluxos com login está em desenvolvimento. Até ele lançar, Founding Customers têm esses fluxos testados à mão pelo fundador da ${SITE_NAME}, toda semana (plano pago).`,
-  founding: "Verificar meus fluxos toda semana",
+  fullTitle: "Quer este teste todo dia?",
+  fullText: `O teste grátis roda uma vez. O ${SITE_NAME} Monitor roda todo dia no seu app publicado, sozinho, e te avisa por e-mail só quando algo novo quebra. US$ 19/mês, cancele sozinho quando quiser.`,
+  founding: "Conhecer o Monitor",
   faqTitle: "Dúvidas",
   faq: [
     {
@@ -153,7 +153,7 @@ const pt: CheckCopy = {
     },
     {
       q: "Ele testa fluxos com login?",
-      a: "Ainda não. O teste automático de cadastro, login e checkout, comparado com a última versão que funcionava, está em desenvolvimento. Até lançar, Founding Customers têm esses fluxos testados à mão pelo fundador, começando por uma primeira verificação grátis. Entre na lista de lançamento para saber quando sair.",
+      a: "Ainda não. O teste automático de login e checkout, comparado com a última versão que funcionava, está em desenvolvimento. O teste de cadastro está em beta hoje.",
     },
     {
       q: "Preciso de conta ou de e-mail?",

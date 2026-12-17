@@ -36,7 +36,7 @@ const COPY = {
     scope: "A free /check opens public pages once, in a real browser. It doesn't log in or submit forms.",
     now: "Now check yours. Paste your app's URL: we open it in a real browser, visit your key pages and show JavaScript crashes, failed requests and broken pages, in about a minute.",
     test: "Check my app",
-    join: "Get your flows checked every week",
+    join: "Monitor my app every day",
     how: "How the check works",
   },
   pt: {
@@ -50,7 +50,7 @@ const COPY = {
     scope: "O /check grátis abre as páginas públicas uma vez, num navegador de verdade. Não faz login nem envia formulários.",
     now: "Agora teste o seu. Cole a URL do seu app: abrimos num navegador de verdade, visitamos as páginas importantes e mostramos crashes, requisições com falha e páginas quebradas, em cerca de um minuto.",
     test: "Testar meu app",
-    join: "Verificar meus fluxos toda semana",
+    join: "Monitorar meu app todo dia",
     how: "Como o teste funciona",
   },
 } satisfies Record<Locale, unknown>;

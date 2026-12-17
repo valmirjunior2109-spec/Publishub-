@@ -26,7 +26,7 @@ export function localePath(locale: Locale, path: string): string {
 
 /** As páginas que existem nos dois idiomas. */
 function hasTwin(path: string): boolean {
-  return path === "/" || path === "/check" || path === "/founding" || /^\/check\/[0-9a-f-]{36}$/i.test(path);
+  return path === "/" || path === "/check" || path === "/founding" || path === "/billing" || /^\/check\/[0-9a-f-]{36}$/i.test(path);
 }
 
 /** O idioma de um caminho e o mesmo caminho no outro idioma (sem par, vai para a home do outro idioma). */
@@ -67,6 +67,7 @@ const API_ERRORS_PT: Record<string, string> = {
   INVALID_FLOW: "Escolha o fluxo que você quer verificado.",
   VERIFICATION_ERROR: "Não conseguimos enviar seu pedido. Mande um e-mail para nós.",
   CONTEXT_ERROR: "Não conseguimos salvar suas respostas. Tente de novo mais tarde.",
+  BILLING_ERROR: "Não conseguimos enviar o link. Tente de novo.",
   FORBIDDEN: "Não permitido.",
   BAD_REQUEST: "Algo deu errado. Tente de novo.",
 };

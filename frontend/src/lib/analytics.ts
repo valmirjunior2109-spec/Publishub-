@@ -18,6 +18,7 @@ export type EventName =
   | "app_check_context_saved"
   | "verification_requested"
   | "monitor_requested"
+  | "monitor_checkout_started"
   | "monitor_confirmed"
   | "monitor_stopped"
   // a lista de espera (a home); a contagem confiável fica no banco (waitlist, waitlist_events)

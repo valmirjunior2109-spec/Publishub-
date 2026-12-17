@@ -38,8 +38,8 @@ export function StillworksBanner({ locale = "en" }: { locale?: Locale }) {
           <strong className="font-semibold">{fail ? (pt ? "O stillworks acabou de pegar um bug antes dos seus usuários." : "stillworks just caught a bug before your users did.") : pt ? "Obrigado por usar o stillworks." : "Thanks for using stillworks."}</strong>{" "}
           {fail
             ? pt
-              ? "Quer que eu verifique seus fluxos à mão toda semana e te avise quando algo quebrar? É o plano Founding Customers."
-              : "Want me to check your flows by hand every week and tell you when something breaks? That's the Founding Customers plan."
+              ? "Quer que isso rode sozinho todo dia no seu app publicado, com alerta por e-mail quando algo novo quebrar? É o Publishub Monitor."
+              : "Want this running on its own every day against your live app, with an email when something new breaks? That's the Publishub Monitor."
             : pt
               ? "Quer que rode sozinho, de hora em hora, com alertas? É isso que o Publishub está construindo."
               : "Want it running on its own, every hour, with alerts? That's what Publishub is building."}

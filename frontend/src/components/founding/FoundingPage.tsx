@@ -2,12 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Mail } from "lucide-react";
 import { FaqList } from "@/components/FaqList";
-import { SampleReport } from "@/components/founding/SampleReport";
 import { Reveal } from "@/components/Reveal";
 import { PixelIcon } from "@/components/ui/Pixel";
 import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutButton";
 import { FoundingPriceAmount, FoundingPriceText } from "@/components/waitlist/FoundingPrice";
-import { FoundingSpots } from "@/components/waitlist/FoundingSpots";
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { FOUNDING_COPY } from "@/content/founding";
 import { FOUNDING_TERMS_ANCHOR, FREE_CHECK_ANCHOR, PRICING_ANCHOR } from "@/lib/founding";
@@ -15,9 +13,9 @@ import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { Swoosh } from "@/components/ui/Swoosh";
 
 /**
- * A página do Founding Customers nos dois idiomas. Desde dezembro de 2026 o único pedido é a assinatura paga
- * (Stripe Checkout em modo assinatura): sem verificação grátis nem lista de espera, porque a validação é por cliente
- * pagante. O preço vem do Stripe e as vagas do banco: a página continua estática.
+ * A página do Publishub Monitor nos dois idiomas (no endereço antigo do Founding Customers). O pedido é a assinatura
+ * paga (Stripe Checkout em modo assinatura), entregue sem trabalho manual: o monitor liga pelo webhook e o cancelamento
+ * é pelo portal do Stripe. O preço vem do Stripe: a página continua estática.
  */
 export function FoundingPage({ locale }: { locale: Locale }) {
   const t = FOUNDING_COPY[locale];
@@ -47,7 +45,7 @@ export function FoundingPage({ locale }: { locale: Locale }) {
           </p>
           <p className="mt-6 text-[15px] text-muted">
             {t.hero.subscribeLead}{" "}
-            <Link href={`#${PRICING_ANCHOR}`} data-cta="founding_hero_plan">
+            <Link href={localePath(locale, "/check")} data-cta="founding_hero_check">
               {t.hero.subscribeLink}
             </Link>
           </p>
@@ -95,9 +93,6 @@ export function FoundingPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ---------- 4. o que chega na caixa de entrada ---------- */}
-      <SampleReport locale={locale} />
-
       {/* ---------- 5. o plano de fundador (pago, a partir do dia em que assina) ---------- */}
       <section id={PRICING_ANCHOR} aria-labelledby="plan-heading" className="scroll-mt-20 border-y border-line bg-surface">
         <div className="container-page py-16 sm:py-24">
@@ -105,7 +100,6 @@ export function FoundingPage({ locale }: { locale: Locale }) {
             {t.plan.title}
           </h2>
           <p className="mt-3 max-w-2xl text-lg text-muted">{t.plan.lead}</p>
-          <FoundingSpots locale={locale} className="mt-4" />
           <div className="mt-8 grid gap-8 lg:grid-cols-2">
             <div>
               <h3 className="text-xl font-bold text-accent">{t.plan.nowTitle}</h3>
@@ -148,7 +142,7 @@ export function FoundingPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ---------- 6. quem faz as verificações e para quem é ---------- */}
+      {/* ---------- 6. quem construiu e para quem é ---------- */}
       <section className="container-page grid gap-12 py-16 sm:py-24 lg:grid-cols-2">
         <div className="grid content-start gap-6 rounded-md border border-line-strong bg-card p-6 sm:grid-cols-[auto_1fr] sm:p-8">
           <Image src="/founder/valmir.jpg" alt={t.founder.photoAlt} width={112} height={112} className="h-24 w-24 rounded-md border border-line-strong object-cover sm:h-28 sm:w-28" />

@@ -1,7 +1,7 @@
 /**
  * Os guias (getpublishub.com/guides/<slug>): respostas completas às perguntas que quem constrói com IA faz
  * ao Google e ao ChatGPT. Cada um começa pela resposta direta (é o trecho que os assistentes citam), segue
- * com passos concretos e termina no teste grátis e no plano pago (Founding Customers). Só fatos gerais e verificáveis:
+ * com passos concretos e termina no teste grátis e no plano pago (Publishub Monitor). Só fatos gerais e verificáveis:
  * nada de estatística inventada, nada de promessa do produto que ainda não existe.
  */
 
@@ -853,7 +853,7 @@ const url2 = import.meta.env.SUPABASE_URL;`,
         heading: "Confirm it works",
         paragraphs: [
           "Open the live URL in a private window, so no old session or cache helps you. Load the home page, sign up with a new account, save something and reload to see it is still there. Then check the console and the Network tab one more time: no red errors means the live site matches the preview.",
-          "Publishub tests web apps, not social media posts. Its free Publishub Check looks at public pages of your live site, Publishub Monitor (beta) keeps checking them, and Founding Customers get a manual verification of their app. Automated tests of logged-in flows are still in development.",
+          "Publishub tests web apps, not social media posts. Its free Publishub Check looks at public pages of your live site, and Publishub Monitor (paid) keeps checking them every day. Automated tests of logged-in flows are still in development.",
         ],
       },
     ],
