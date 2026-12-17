@@ -44,6 +44,8 @@ export interface CheckResult {
 export interface CheckScreenshots {
   desktop?: string;
   mobile?: string;
+  /** O replay da visita em GIF animado (data URL): só no relatório completo. */
+  replay?: string;
 }
 
 /** O que GET /api/check/[id] devolve. */

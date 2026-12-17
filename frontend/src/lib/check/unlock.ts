@@ -58,6 +58,8 @@ export function lockReport(report: CheckReport, locale: Locale): CheckReport {
   return {
     ...report,
     locked: true,
+    // o replay em GIF é do relatório completo; as capturas do desktop e do celular continuam grátis
+    screenshots: report.screenshots ? { desktop: report.screenshots.desktop, mobile: report.screenshots.mobile } : null,
     preview: { counts: countIssues(issues), example, hidden: hidden.map(({ kind, severity }) => ({ kind, severity })) },
     result: {
       ...report.result,

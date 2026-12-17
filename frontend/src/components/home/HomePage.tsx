@@ -23,6 +23,7 @@ import {
 import type { CSSProperties } from "react";
 import { CheckForm } from "@/components/check/CheckForm";
 import { STILLWORKS_COMMAND, StillworksCommand } from "@/components/home/StillworksCommand";
+import { TerminalPlayback } from "@/components/home/TerminalPlayback";
 import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Reveal";
 import { buttonClasses } from "@/components/ui/Button";
@@ -144,18 +145,30 @@ function LoopTerminal({ locale }: { locale: Locale }) {
           </span>
           <span className="truncate font-mono text-xs text-muted">{t.window}</span>
         </div>
-        <div className="grid gap-1.5 p-4 font-mono text-[12.5px] leading-relaxed sm:p-5 sm:text-[13.5px]">
-          <p>
-            <span aria-hidden="true" className="text-muted">$ </span>
-            <span className="font-semibold">{STILLWORKS_COMMAND}</span>
-          </p>
-          {t.lines.map(({ kind, text }, index) => (
-            <p key={index} className={cn("flex items-start gap-2", LINE_STYLE[kind], kind === "agent" && "mt-2 font-sans not-italic")}>
-              {kind === "agent" && <Bot aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />}
-              <span className="min-w-0 break-words">{text}</span>
-            </p>
-          ))}
-        </div>
+        <TerminalPlayback
+          className="grid gap-1.5 p-4 font-mono text-[12.5px] leading-relaxed sm:p-5 sm:text-[13.5px]"
+          lines={[
+            {
+              key: "command",
+              content: (
+                <>
+                  <span aria-hidden="true" className="text-muted">$ </span>
+                  <span className="font-semibold">{STILLWORKS_COMMAND}</span>
+                </>
+              ),
+            },
+            ...t.lines.map(({ kind, text }, index) => ({
+              key: index,
+              className: cn("flex items-start gap-2", LINE_STYLE[kind], kind === "agent" && "mt-2 font-sans not-italic"),
+              content: (
+                <>
+                  {kind === "agent" && <Bot aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />}
+                  <span className="min-w-0 break-words">{text}</span>
+                </>
+              ),
+            })),
+          ]}
+        />
       </div>
       <figcaption className="mt-3 text-center text-[13px] text-muted lg:text-left">{t.caption}</figcaption>
     </figure>

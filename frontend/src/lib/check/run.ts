@@ -2,6 +2,7 @@ import type { Browser, HTTPRequest, Page } from "puppeteer-core";
 import type { Locale } from "../i18n";
 import { CHECK_TEXT } from "./text";
 import { launchBrowser } from "./browser";
+import { buildReplay, type ReplayFrame } from "./replay";
 import { isHydrationError, isNotFoundScreen } from "./page";
 import type { CheckItem, CheckResult, CheckScreenshots, VisitedPage } from "./types";
 import { assertPublicHost, isBlockedRequestHost } from "./url";
@@ -352,9 +353,9 @@ async function readScreens(browser: Browser, origin: string, links: LinkResult[]
   return seen;
 }
 
-export async function screenshot(page: Page): Promise<string | undefined> {
+export async function screenshot(page: Page, quality = 55): Promise<string | undefined> {
   try {
-    const data = await withTimeout(page.screenshot({ type: "jpeg", quality: 55, encoding: "base64" }), 8000, "screenshot");
+    const data = await withTimeout(page.screenshot({ type: "jpeg", quality, encoding: "base64" }), 8000, "screenshot");
     return `data:image/jpeg;base64,${data}`;
   } catch {
     return undefined;
@@ -384,6 +385,8 @@ export async function runCheck(target: URL, options: CheckOptions): Promise<Chec
   let mobileOverflow: boolean | null = null;
   let linkResults: LinkResult[] = [];
   let linksSeen = 0;
+  // as telas da visita, para o replay em GIF (relatório completo): a página colada e as páginas internas
+  const replayShots: { url: string; image: string }[] = [];
 
   try {
     // 1. a página colada, no desktop
@@ -442,7 +445,19 @@ export async function runCheck(target: URL, options: CheckOptions): Promise<Chec
       entry.jsErrors = crashes(visit.log).length;
       if (visit.log.reloading) entry.reloading = true;
       pages.push(entry);
+      if (remaining() > 9000) {
+        const shot = await screenshot(visit.page, 40);
+        if (shot) replayShots.push({ url: link.url, image: shot });
+      }
       await visit.page.close().catch(() => undefined);
+    }
+
+    // 4b. o replay: um GIF com as telas na ordem da visita, antes da leitura dos links (que usa o prazo todo).
+    // É um extra: nunca derruba o teste.
+    if (screenshots.desktop && replayShots.length && remaining() > 4000) {
+      const frames = replayFrames(pages, [{ url: pages[0].url, image: screenshots.desktop }, ...replayShots], options.locale);
+      const replay = await withTimeout(buildReplay(browser, frames), Math.min(8000, remaining() - 1000), "replay").catch(() => undefined);
+      if (replay) screenshots.replay = replay;
     }
 
     linkResults = await withTimeout(linkCheck, Math.max(1000, remaining()), "link check").catch(() => []);
@@ -457,6 +472,32 @@ export async function runCheck(target: URL, options: CheckOptions): Promise<Chec
 
   const result = buildResult({ target, finalUrl, facts, pages, logs, startStatus, startLoadMs, startError, mobileOverflow, linkResults, linksSeen, durationMs: Date.now() - started, locale: options.locale });
   return { result, screenshots };
+}
+
+/** As telas do replay com a faixa de cada página: "2/4 ✓ /pricing" ou "3/4 ✗ /signup · 404". */
+export function replayFrames(pages: VisitedPage[], shots: { url: string; image: string }[], locale: Locale = "en"): ReplayFrame[] {
+  const byUrl = new Map(pages.map((page) => [page.url, page]));
+  return shots.map((shot, i) => {
+    const page = byUrl.get(shot.url);
+    const problem = page && pageProblem(page, locale);
+    let path = shot.url;
+    try {
+      const url = new URL(shot.url);
+      path = url.pathname + url.search;
+    } catch {}
+    return { image: shot.image, caption: `${i + 1}/${shots.length} ${problem ? "✗" : "✓"} ${path}${problem ? ` · ${problem}` : ""}`, failed: Boolean(problem) };
+  });
+}
+
+/** O problema de uma página visitada, em poucas palavras (a faixa do replay), ou undefined se ela abriu bem. */
+function pageProblem(page: VisitedPage, locale: Locale): string | undefined {
+  const pt = locale === "pt";
+  if (page.error) return pt ? "não carregou" : "didn't load";
+  if (page.status !== null && page.status >= 400) return `HTTP ${page.status}`;
+  if (page.notFound) return pt ? "mostra um 404" : "shows a 404";
+  if (page.jsErrors > 0) return pt ? `${page.jsErrors} ${page.jsErrors === 1 ? "erro" : "erros"} de JavaScript` : `${page.jsErrors} JavaScript ${page.jsErrors === 1 ? "error" : "errors"}`;
+  if (page.reloading) return pt ? "recarrega sem parar" : "reloads nonstop";
+  return undefined;
 }
 
 interface BuildInput {
