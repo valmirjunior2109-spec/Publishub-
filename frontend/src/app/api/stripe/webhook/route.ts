@@ -1,5 +1,4 @@
 import type Stripe from "stripe";
-import { applyFixEvent } from "@/lib/server/fix";
 import { applyFoundingEvent } from "@/lib/server/founding";
 import { applyLegacyReservationEvent } from "@/lib/server/legacy-reservations";
 import { stripe } from "@/lib/server/stripe";
@@ -8,8 +7,6 @@ export const runtime = "nodejs";
 
 /**
  * O webhook do Stripe da Publishub (um endpoint, com o próprio segredo). Separado pelo metadata:
- * - Publishub Fix (pagamento único): checkout.session.completed/expired e charge.refunded → public.fix_orders
- *   (lib/server/fix.ts). Vem antes do registro histórico, que trata qualquer charge.refunded como seu;
  * - Founding Customers (assinatura): checkout.session.completed, customer.subscription.created/updated/deleted,
  *   invoice.paid e invoice.payment_failed → public.founding_subscriptions (lib/server/founding.ts);
  * - registro histórico da reserva de US$ 49 do produto descontinuado (lib/server/legacy-reservations.ts):
@@ -31,7 +28,6 @@ export async function POST(request: Request) {
   try {
     // a assinatura Founding Customers primeiro: se o evento for dela, já foi gravado
     if (await applyFoundingEvent(event)) return Response.json({ received: true });
-    if (await applyFixEvent(event)) return Response.json({ received: true });
     if (await applyLegacyReservationEvent(event)) return Response.json({ received: true });
   } catch (error) {
     console.error("stripe webhook failed", event.type, error);

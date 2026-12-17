@@ -1,7 +1,7 @@
 /**
  * Os dois idiomas do site. O inglês fica nos endereços de sempre (/, /check), porque o CLI do stillworks,
  * os posts e o Google já apontam para eles; o português vive em /pt (/pt, /pt/check, /pt/check/[id]).
- * Só a home, o teste grátis, o Founding Customers e o Fix têm versão em português; guias, termos e privacidade continuam em inglês.
+ * Só a home, o teste grátis e o Founding Customers têm versão em português; guias, termos e privacidade continuam em inglês.
  */
 
 export const LOCALES = ["en", "pt"] as const;
@@ -26,7 +26,7 @@ export function localePath(locale: Locale, path: string): string {
 
 /** As páginas que existem nos dois idiomas. */
 function hasTwin(path: string): boolean {
-  return path === "/" || path === "/check" || path === "/founding" || path === "/fix" || path === "/fix/success" || /^\/check\/[0-9a-f-]{36}$/i.test(path);
+  return path === "/" || path === "/check" || path === "/founding" || /^\/check\/[0-9a-f-]{36}$/i.test(path);
 }
 
 /** O idioma de um caminho e o mesmo caminho no outro idioma (sem par, vai para a home do outro idioma). */
@@ -65,7 +65,6 @@ const API_ERRORS_PT: Record<string, string> = {
   MONITOR_ERROR: "Não conseguimos ligar o monitor. Tente de novo.",
   NOT_FOUND: "Não encontrado.",
   INVALID_FLOW: "Escolha o fluxo que você quer verificado.",
-  INVALID_PROBLEM: "Conte o que quebrou em uma ou duas frases.",
   VERIFICATION_ERROR: "Não conseguimos enviar seu pedido. Mande um e-mail para nós.",
   CONTEXT_ERROR: "Não conseguimos salvar suas respostas. Tente de novo mais tarde.",
   FORBIDDEN: "Não permitido.",

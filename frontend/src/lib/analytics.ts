@@ -9,8 +9,6 @@ import type { CaptureResult, PostHog } from "posthog-js";
 export type EventName =
   // o botão do Founding Customers (abre o Stripe Checkout)
   | "checkout_started"
-  // o Publishub Fix (pagamento único, abre o Stripe Checkout); o "pago" sai do servidor (fix_paid)
-  | "fix_checkout_started"
   // o teste grátis (/check); app_check_completed sai do servidor
   | "app_check_started"
   | "app_check_viewed"
