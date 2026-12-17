@@ -1,7 +1,20 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { FaqItem } from "@/components/FaqList";
-import { BILLING_PATH, FOUNDING_HOW_STEPS, FOUNDING_HOW_STEPS_PT, FOUNDING_PERKS_LAUNCH, FOUNDING_PERKS_LAUNCH_PT, FOUNDING_PERKS_NOW, FOUNDING_PERKS_NOW_PT, FOUNDING_TERMS } from "@/lib/founding";
+import {
+  BILLING_PATH,
+  FOUNDING_HOW_STEPS,
+  FOUNDING_HOW_STEPS_PT,
+  FOUNDING_PERKS_LAUNCH,
+  FOUNDING_PERKS_LAUNCH_PT,
+  FOUNDING_PERKS_NOW,
+  FOUNDING_PERKS_NOW_PT,
+  FOUNDING_PRICE_WHY,
+  FOUNDING_PRICE_WHY_PT,
+  FOUNDING_PRICE_WHY_TITLE,
+  FOUNDING_PRICE_WHY_TITLE_PT,
+  FOUNDING_TERMS,
+} from "@/lib/founding";
 import type { Locale } from "@/lib/i18n";
 import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
@@ -46,6 +59,8 @@ const en = {
     title: "The plan.",
     lead: "One price, up to 3 apps monitored with the same email. You pay from the day you subscribe.",
     nowTitle: "From the day you subscribe",
+    whyTitle: FOUNDING_PRICE_WHY_TITLE,
+    why: [...FOUNDING_PRICE_WHY] as string[],
     nowItems: [...FOUNDING_PERKS_NOW] as string[],
     launchTitle: "In development, same price",
     launchItems: [...FOUNDING_PERKS_LAUNCH] as string[],
@@ -86,6 +101,10 @@ const en = {
     { q: "Is there a free trial?", a: `The check itself is free: run it and you'll see exactly what the monitor looks at. The monitor is paid, and your first payment is refundable on request within ${R} days.` },
     { q: "Do I need to talk to anyone?", a: "No. You run the check, turn on the monitor, pay by card and you're done. Alerts arrive by email." },
     { q: "What does it check?", a: "Your public pages, read-only: pages that fail to load, HTTPS, JavaScript and console errors, failed requests, broken links, the mobile layout and speed. Every day it compares the result with the day before and emails you only about what's new." },
+    {
+      q: "Why pay US$ 19 if Publishub is still early?",
+      a: `Today it already replaces opening every page on desktop and phone after each deploy, for up to 3 apps (under US$ 6.50 each). Subscribing now locks your price: it stays US$ 19 while you stay subscribed, including login flows and more frequent checks when they launch. If it isn't worth it, your first payment is refundable on request within ${R} days.`,
+    },
     { q: "When am I charged?", a: `On the day you subscribe, then monthly. Cancel yourself anytime at ${BILLING_PATH}; your first payment is refundable on request within ${R} days.` },
     { q: "How do I cancel?", a: `Go to ${BILLING_PATH}, enter your email and open the link we send you. Cancel in two clicks. Your monitors keep running until the end of the period you paid for.` },
     {
@@ -139,6 +158,8 @@ const pt: FoundingCopy = {
     title: "O plano.",
     lead: "Um preço, até 3 apps monitorados com o mesmo e-mail. Você paga a partir do dia em que assina.",
     nowTitle: "A partir do dia em que você assina",
+    whyTitle: FOUNDING_PRICE_WHY_TITLE_PT,
+    why: [...FOUNDING_PRICE_WHY_PT] as string[],
     nowItems: [...FOUNDING_PERKS_NOW_PT] as string[],
     launchTitle: "Em desenvolvimento, mesmo preço",
     launchItems: [...FOUNDING_PERKS_LAUNCH_PT] as string[],
@@ -179,6 +200,10 @@ const pt: FoundingCopy = {
     { q: "Tem período grátis?", a: `O teste em si é grátis: faça e veja exatamente o que o monitor olha. O monitor é pago, e a primeira mensalidade é reembolsável a pedido em até ${R} dias.` },
     { q: "Preciso falar com alguém?", a: "Não. Você faz o teste, liga o monitor, paga no cartão e pronto. Os alertas chegam por e-mail." },
     { q: "O que ele verifica?", a: "Suas páginas públicas, só leitura: páginas que não carregam, HTTPS, erros de JavaScript e do console, requisições que falham, links quebrados, o layout no celular e a velocidade. Todo dia ele compara com o dia anterior e te avisa só do que é novo." },
+    {
+      q: "Por que pagar US$ 19 se a Publishub ainda está no começo?",
+      a: `Hoje ela já substitui abrir cada página no computador e no celular depois de cada deploy, para até 3 apps (menos de US$ 6,50 cada). Quem assina agora trava o preço: fica em US$ 19 enquanto seguir assinando, inclusive quando entrarem os fluxos com login e as verificações mais frequentes. Se não valer a pena, a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+    },
     { q: "Quando eu sou cobrado?", a: `No dia em que você assina, e depois todo mês. Cancele sozinho quando quiser em ${BILLING_PATH}; a primeira mensalidade é reembolsável a pedido em até ${R} dias.` },
     { q: "Como eu cancelo?", a: `Entre em ${BILLING_PATH}, digite seu e-mail e abra o link que mandamos. Cancela em dois cliques. Os monitores seguem até o fim do período já pago.` },
     {

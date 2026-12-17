@@ -14,6 +14,8 @@ A visão de longo prazo é uma plataforma de qualidade e confiabilidade para app
 
 > *Know your AI-built app broke before your users do. Free check in a minute; daily monitoring for US$ 19/month.*
 
+**Por que US$ 19 com o produto ainda no começo** (a mesma lista do site, em `frontend/src/lib/founding.ts`, `FOUNDING_PRICE_WHY`): menos de US$ 6,50 por app (até 3 apps); substitui abrir cada página no computador e no celular depois de cada deploy; o preço fica travado enquanto a assinatura seguir ativa, inclusive quando entrarem os fluxos com login; a primeira mensalidade é reembolsável em até 14 dias. Assinaturas ativas nunca migram para um preço novo do Stripe.
+
 ## 2. O nome e a frase da marca
 
 "Publishub", sozinho, não diz o que o produto faz: lembra "publicar conteúdo". Por isso **o nome nunca aparece sozinho onde a pessoa ainda não conhece a marca** (rodapé, prévias de link, perfis, posts de lançamento, README). Ele vem sempre com a frase:
@@ -34,7 +36,7 @@ Um nome por coisa que a pessoa usa. Todos levam "Publishub", menos o motor open 
 | Nome | O que é | Estado |
 | --- | --- | --- |
 | **Publishub Check** | O teste grátis (`/check`): abre as páginas públicas num navegador real e lista crashes, requisições que falham e páginas quebradas. Só leitura. A porta de entrada. | Disponível, grátis |
-| **Publishub Monitor** | O que se vende: repete o Check todo dia e manda e-mail só quando aparece um problema novo. Ligado no relatório do Check; o Stripe cobra, o webhook liga o monitor e o cliente cancela sozinho em `/billing`. Até 3 apps por e-mail. | Disponível, US$ 19/mês |
+| **Publishub Monitor** | O que se vende: repete o Check todo dia e manda e-mail só quando aparece um problema novo. Ligado no relatório do Check; o Stripe cobra, o webhook liga o monitor e o cliente cancela sozinho em `/billing`. Até 3 apps por e-mail. | Disponível, US$ 19/mês (preço travado enquanto a assinatura seguir ativa) |
 | **stillworks** | O motor open source (MIT) por trás da Publishub: CLI e servidor MCP que o próprio dev roda, no terminal ou pelo agente. | Disponível |
 
 Em código (`PRODUCT_NAMES` em `site.ts`). Regras de escrita:

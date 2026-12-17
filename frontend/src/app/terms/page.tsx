@@ -47,7 +47,8 @@ export default function TermsPage() {
           <strong>Stopping alerts.</strong> Every alert email has a link to stop that monitor. Stopping a monitor doesn&apos;t cancel the subscription; cancel it at {BILLING_PATH}.
         </li>
         <li>
-          <strong>Changes.</strong> We may change the price for new subscribers. If we change it for existing subscribers, we will email you at least {FOUNDING_TERMS.noticeDays} days before, and you can cancel before then.
+          <strong>Price lock.</strong> The monthly price you subscribe at stays the same for as long as your subscription stays active, including features added to the Monitor later (such as checks of flows
+          behind a login and more frequent checks). We may change the price for new subscribers. If you cancel and subscribe again later, the price at that time applies.
         </li>
         <li>
           <strong>Earlier Founding Customers subscriptions and reservations.</strong> Subscriptions and reservations made under earlier models keep the terms in effect when they were made. If you reserved a spot (card

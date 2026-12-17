@@ -105,6 +105,12 @@ Quem testou e o app passou ("tudo verde, preciso do Monitor?"):
 
 > O teste roda uma vez, quando você lembra. O Monitor roda todo dia depois dos seus deploys e só te avisa quando algo NOVO quebra, para você saber pela Publishub e não por um usuário.
 
+"Por que US$ 19 se ainda está no começo?":
+
+> Today it already replaces opening every page on desktop and phone after each deploy, for up to 3 apps (under $6.50 each). Subscribing now locks the price at $19 while you stay subscribed, login flows included when they launch. First payment refundable within 14 days.
+
+> Hoje ela já substitui abrir cada página no computador e no celular depois de cada deploy, para até 3 apps (menos de US$ 6,50 cada). Quem assina agora trava o preço em US$ 19 enquanto seguir assinando, com os fluxos de login inclusos quando entrarem. Primeira mensalidade reembolsável em até 14 dias.
+
 "Testa login/checkout?":
 
 > Not yet. Today it covers public pages, read-only. Flows behind a login are in development and will be included in the Monitor at the same price.

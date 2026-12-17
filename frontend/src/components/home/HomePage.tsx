@@ -416,6 +416,16 @@ export function HomePage({ locale }: { locale: Locale }) {
               <FoundingPriceAmount locale={locale} />
             </p>
             <p className="mt-4 border-l-4 border-success bg-accent-soft px-4 py-3 text-[15px]">{t.plans.founding.first}</p>
+            {/* o produto ainda está no começo: o card diz por que o preço vale hoje, logo abaixo do preço */}
+            <p className="mt-5 font-semibold">{t.plans.founding.whyTitle}</p>
+            <ul className="mt-3 grid gap-2.5 text-[15px]">
+              {t.plans.founding.why.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-success" />
+                  {item}
+                </li>
+              ))}
+            </ul>
             <p className="mt-5 font-semibold">{t.plans.founding.perksTitle}</p>
             <ul className="mt-3 grid gap-2.5 text-[15px]">
               {t.plans.founding.perks.map((item) => (

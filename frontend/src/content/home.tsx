@@ -1,7 +1,18 @@
 import Link from "next/link";
 import type { FaqItem } from "@/components/FaqList";
 import { CHECK_LIMIT_PER_HOUR } from "@/lib/check/types";
-import { FOUNDING_PERKS_LAUNCH, FOUNDING_PERKS_LAUNCH_PT, FOUNDING_PERKS_NOW, FOUNDING_PERKS_NOW_PT, FOUNDING_TERMS, STILLWORKS_URL } from "@/lib/founding";
+import {
+  FOUNDING_PERKS_LAUNCH,
+  FOUNDING_PERKS_LAUNCH_PT,
+  FOUNDING_PERKS_NOW,
+  FOUNDING_PERKS_NOW_PT,
+  FOUNDING_PRICE_WHY,
+  FOUNDING_PRICE_WHY_PT,
+  FOUNDING_PRICE_WHY_TITLE,
+  FOUNDING_PRICE_WHY_TITLE_PT,
+  FOUNDING_TERMS,
+  STILLWORKS_URL,
+} from "@/lib/founding";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -193,6 +204,8 @@ const en = {
       tagline: "For apps that can't break without you knowing.",
       first: `Run the free check, then turn on the monitor from the report. Your first payment is refundable on request within ${R} days.`,
       perksTitle: "If you subscribe, from day one:",
+      whyTitle: FOUNDING_PRICE_WHY_TITLE,
+      why: [...FOUNDING_PRICE_WHY] as string[],
       perks: [...FOUNDING_PERKS_NOW] as string[],
       launchTitle: "Included at the same price when they launch (in development, no date yet):",
       launchPerks: [...FOUNDING_PERKS_LAUNCH] as string[],
@@ -259,6 +272,10 @@ const en = {
     {
       q: "What does it cost?",
       a: `The public-page check and the sign-up test (beta) are free. The Publishub Monitor, which checks your public pages every day and emails you when something new breaks, is US$ 19/month, charged in US dollars from the day you subscribe. Cancel yourself anytime at /billing; your first payment is refundable on request within ${R} days.`,
+    },
+    {
+      q: "Why pay US$ 19 if Publishub is still early?",
+      a: `Because what it does today already saves you the daily routine of opening every page on desktop and phone after a deploy, for up to 3 apps (under US$ 6.50 each). Subscribing now locks your price: it stays US$ 19 while you stay subscribed, including login flows and more frequent checks when they launch. And if it isn't worth it, your first payment is refundable on request within ${R} days.`,
     },
   ] as FaqItem[],
   final: {
@@ -442,6 +459,8 @@ const pt: HomeCopy = {
       tagline: "Para apps que não podem quebrar sem você saber.",
       first: `Faça o teste grátis e ligue o monitor no relatório. A primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
       perksTitle: "Se você assinar, desde o primeiro dia:",
+      whyTitle: FOUNDING_PRICE_WHY_TITLE_PT,
+      why: [...FOUNDING_PRICE_WHY_PT] as string[],
       perks: [...FOUNDING_PERKS_NOW_PT] as string[],
       launchTitle: "Incluído no mesmo preço quando lançar (em desenvolvimento, sem data):",
       launchPerks: [...FOUNDING_PERKS_LAUNCH_PT] as string[],
@@ -508,6 +527,10 @@ const pt: HomeCopy = {
     {
       q: "Quanto custa?",
       a: `O teste das páginas públicas e o teste de cadastro (beta) são grátis. O Publishub Monitor, que verifica suas páginas públicas todo dia e te avisa por e-mail quando algo novo quebra, custa US$ 19/mês, cobrado em dólar a partir do dia em que você assina. Cancele sozinho quando quiser em /pt/billing; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+    },
+    {
+      q: "Por que pagar US$ 19 se a Publishub ainda está no começo?",
+      a: `Porque o que ela faz hoje já tira de você a rotina de abrir cada página no computador e no celular depois de cada deploy, para até 3 apps (menos de US$ 6,50 cada). Quem assina agora trava o preço: fica em US$ 19 enquanto seguir assinando, inclusive quando entrarem os fluxos com login e as verificações mais frequentes. E se não valer a pena, a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
     },
   ] as FaqItem[],
   final: {
