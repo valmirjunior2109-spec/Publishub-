@@ -6,6 +6,7 @@ Publishub is an AI application testing tool for apps built with AI coding tools.
 
 | Name | What it is | Status |
 |---|---|---|
+| **Publishub Fix** | An AI-built app broken in production, fixed by the founder within 48 hours for a fixed price per problem (`/fix`), full refund if not fixed. The December 2026 pivot: validation only by paying customers | Available |
 | **Publishub Check** | Free check of an app's public pages in a real browser (`/check`), no sign-up, email optional | Available |
 | **Publishub Monitor** | The same check every day, with an email only when a new problem shows up | Beta, free |
 | **Founding Customers** | Critical flows tested by hand by the founder every week: a paid monthly plan, first payment refundable | Available (10 spots) |

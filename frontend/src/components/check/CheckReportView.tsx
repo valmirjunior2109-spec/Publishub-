@@ -12,7 +12,8 @@ import { sendFunnelEvent } from "@/lib/funnel";
 import { agentPrompt, buildIssues, compareIssues, countIssues, fixedProblemCount, formatWhen, problemCount, publicSummary, summaryParts, type CheckIssue } from "@/lib/check/issues";
 import { displayUrl, redact } from "@/lib/check/redact";
 import { deleteTokenKey, type CheckItem, type CheckReport, type Verdict } from "@/lib/check/types";
-import { FOUNDING_PATH, FOUNDING_TERMS, FOUNDING_TERMS_ANCHOR, STILLWORKS_URL } from "@/lib/founding";
+import { FIX_PATH, FIX_TERMS, formatFixPrice } from "@/lib/fix";
+import { STILLWORKS_URL } from "@/lib/founding";
 import { apiError, localePath, type Locale } from "@/lib/i18n";
 import { CheckIssues } from "./CheckIssues";
 import { MonitorOffer } from "./MonitorOffer";
@@ -96,16 +97,14 @@ const COPY = {
     didntLoad: "Didn't load",
     reloads: "Keeps reloading",
     notFound: 'Shows "not found"',
-    ctaEyebrow: "Publishub · in development",
-    ctaTitle: "Don't let your next bug be found by a user.",
+    ctaEyebrow: "Publishub Fix",
+    ctaTitle: "Something broken? I'll fix it for you.",
     ctaText: [
-      "/check is a one-time check of your app's public pages.",
-      "Publishub is building continuous checks for the flows that can't break, like sign-up, login and checkout.",
-      `Want it done for you now? Founding Customers get their 5 critical flows checked by hand by the founder, starting this week. Only ${FOUNDING_TERMS.spots} spots.`,
+      "This check only sees your public pages. If something is broken here, or in your sign-up, login or checkout, send it to me.",
+      `I fix it within ${FIX_TERMS.hours} hours for ${formatFixPrice("en")}, as a pull request or exact steps. If I can't fix it, you get a full refund.`,
     ],
-    founding: "Claim a founding spot",
-    foundingNote: `Charged from the day you subscribe. Cancel anytime; your first payment is refundable on request within ${FOUNDING_TERMS.refundDays} days.`,
-    terms: "Terms",
+    founding: "Fix my app",
+    foundingNote: "One problem per order. You pay on Stripe's secure checkout.",
     stillworks: "See stillworks on GitHub",
     stillworksText: "Build with Claude Code or Cursor? stillworks is the free, open-source version you run yourself, on your machine.",
     newTab: " (opens in a new tab)",
@@ -170,16 +169,14 @@ const COPY = {
     didntLoad: "Não carregou",
     reloads: "Recarrega sem parar",
     notFound: "Mostra “não encontrado”",
-    ctaEyebrow: "Publishub · em desenvolvimento",
-    ctaTitle: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
+    ctaEyebrow: "Publishub Fix",
+    ctaTitle: "Algo quebrado? Eu conserto para você.",
     ctaText: [
-      "O /check faz uma verificação pontual das páginas públicas do seu app.",
-      "A Publishub está desenvolvendo a verificação contínua dos fluxos que não podem quebrar, como cadastro, login e checkout.",
-      `Quer isso feito para você agora? Founding Customers têm os 5 fluxos críticos verificados à mão pelo fundador, a partir desta semana. Só ${FOUNDING_TERMS.spots} vagas.`,
+      "Este teste só vê as suas páginas públicas. Se algo está quebrado aqui, ou no seu cadastro, login ou checkout, me mande.",
+      `Eu conserto em até ${FIX_TERMS.hours} horas por ${formatFixPrice("pt")}, como pull request ou passos exatos. Se eu não resolver, você recebe tudo de volta.`,
     ],
-    founding: "Quero uma vaga de fundador",
-    foundingNote: `Cobrado a partir do dia em que você assina. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${FOUNDING_TERMS.refundDays} dias.`,
-    terms: "Termos (em inglês)",
+    founding: "Consertar meu app",
+    foundingNote: "Um problema por pedido. Você paga no checkout seguro do Stripe.",
     stillworks: "Ver o stillworks no GitHub",
     stillworksText: "Usa Claude Code ou Cursor? O stillworks é a versão grátis e open source que você roda sozinho, na sua máquina.",
     newTab: " (abre em nova aba)",
@@ -444,10 +441,12 @@ function ReportLinks({ id, t, locale }: { id: string; t: Copy; locale: Locale })
 }
 
 /**
- * O fim do relatório: o que o /check é (pontual, páginas públicas), o que a Publishub está construindo
- * (em desenvolvimento) e os dois caminhos: o plano pago (Founding Customer) e o stillworks. Sem lista de espera.
+ * O caminho pago depois do relatório (o pivô de dezembro de 2026): o conserto (Publishub Fix, /fix), com a URL e o
+ * relatório já preenchidos no formulário, e o stillworks para quem prefere fazer sozinho. Com problemas no relatório,
+ * aparece logo depois da lista; sem problemas, no fim.
  */
-function NextSteps({ t, locale }: { t: Copy; locale: Locale }) {
+function NextSteps({ t, locale, appUrl, checkId }: { t: Copy; locale: Locale; appUrl: string; checkId: string }) {
+  const fixHref = `${localePath(locale, FIX_PATH)}?${new URLSearchParams({ url: appUrl, check: checkId, from: "check_report" })}`;
   return (
     <section aria-labelledby="next-heading" className="rounded-md border border-line-strong bg-surface p-5 sm:p-8">
       <p className="eyebrow">{t.ctaEyebrow}</p>
@@ -462,15 +461,15 @@ function NextSteps({ t, locale }: { t: Copy; locale: Locale }) {
 
       <div className="mt-6 max-w-xl border-l-4 border-action bg-accent-soft px-4 py-3">
         <Link
-          href={localePath(locale, FOUNDING_PATH)}
-          onClick={() => sendFunnelEvent("cta_click", "check_report_founding")}
+          href={fixHref}
+          onClick={() => sendFunnelEvent("cta_click", "check_report_fix")}
           className={buttonClasses("primary", "md", "w-full whitespace-normal text-center sm:w-auto")}
         >
           {t.founding}
           <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
         </Link>
         <p className="mt-2 text-sm">
-          {t.foundingNote} <Link href={`/terms#${FOUNDING_TERMS_ANCHOR}`}>{t.terms}</Link>
+          {t.foundingNote}
         </p>
       </div>
 
@@ -745,6 +744,9 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
       {/* o que o teste grátis não abre: o pedido de verificação manual ao fundador (o serviço feito à mão) */}
       <VerificationRequest checkId={report.id} appUrl={result.finalUrl} clean={problems === 0} locale={locale} />
 
+      {/* com problemas, a oferta de conserto vem logo aqui, perto do que quebrou */}
+      {problems > 0 && <NextSteps t={t} locale={locale} appUrl={result.finalUrl} checkId={report.id} />}
+
       {!(win && win.fixed > 0) && <ShareReport summary={summary} appUrl={result.finalUrl} locale={locale} />}
 
       {(screenshots?.desktop || screenshots?.mobile) && (
@@ -802,7 +804,7 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
         </section>
       )}
 
-      <NextSteps t={t} locale={locale} />
+      {problems === 0 && <NextSteps t={t} locale={locale} appUrl={result.finalUrl} checkId={report.id} />}
     </div>
   );
 }

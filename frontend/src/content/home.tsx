@@ -45,14 +45,15 @@ const en = {
     ],
   },
   hero: {
-    tag: "AI software quality agent",
-    h1: "Build with AI. Ship with confidence.",
+    // dezembro de 2026, o pivô: a promessa é o conserto pago (Publishub Fix, /fix); o resto da home continua como era
+    tag: "Publishub Fix",
+    h1: "Your AI-built app broke in production? I'll fix it.",
     // o trecho do h1 que ganha o marca-texto amarelo
-    h1Mark: "Ship with confidence.",
-    sub: "Meet your autonomous software quality agent.",
+    h1Mark: "I'll fix it.",
+    sub: "Fixed within 48 hours, for a fixed price. Or your money back.",
     description:
-      "Publishub helps you test, validate and monitor your applications through autonomous AI agents that execute real user journeys, detect failures and investigate software quality issues.",
-    ctaPrimary: "Get weekly checks",
+      "Blank screen after deploy, login or checkout broken, works on localhost but not live. Built with Lovable, Bolt, v0, Cursor or Claude Code: tell me what broke, and I fix it.",
+    ctaPrimary: "Fix my app",
     ctaSecondary: "See How It Works",
     liveLead: "Live today:",
     liveText: "a free real-browser check of your public pages, and a sign-up test (beta).",
@@ -330,13 +331,13 @@ const pt: HomeCopy = {
     ],
   },
   hero: {
-    tag: "Agente de qualidade de software",
-    h1: "Construa com IA. Publique com confiança.",
-    h1Mark: "Publique com confiança.",
-    sub: "Conheça seu agente autônomo de qualidade de software.",
+    tag: "Publishub Fix",
+    h1: "Seu app feito com IA quebrou em produção? Eu conserto.",
+    h1Mark: "Eu conserto.",
+    sub: "Consertado em até 48 horas, por preço fixo. Ou devolvo o seu dinheiro.",
     description:
-      "A Publishub ajuda você a testar, validar e monitorar seus aplicativos com agentes de IA autônomos que executam jornadas reais de usuário, detectam falhas e investigam problemas de qualidade de software.",
-    ctaPrimary: "Quero a verificação semanal",
+      "Tela branca depois do deploy, login ou checkout quebrado, funciona no localhost e não em produção. Feito com Lovable, Bolt, v0, Cursor ou Claude Code: me conte o que quebrou, e eu conserto.",
+    ctaPrimary: "Consertar meu app",
     ctaSecondary: "Veja como funciona",
     liveLead: "No ar hoje:",
     liveText: "um teste grátis das suas páginas públicas num navegador real, e um teste de cadastro (beta).",

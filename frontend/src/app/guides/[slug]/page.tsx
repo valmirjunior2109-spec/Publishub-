@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FOUNDING_PATH } from "@/lib/founding";
+import { FIX_PATH, FIX_TERMS, formatFixPrice } from "@/lib/fix";
 import { notFound } from "next/navigation";
 import { CheckForm } from "@/components/check/CheckForm";
 import { FaqList } from "@/components/FaqList";
@@ -123,17 +123,17 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </div>
         </section>
 
-        <section aria-labelledby="next-heading" className="mt-14 rounded-md border border-line-strong bg-surface p-6 sm:p-8">
+        {/* o pivô de dezembro de 2026: quem lê um guia está com o app quebrado agora; a saída paga é o conserto (/fix) */}
+        <section aria-labelledby="next-heading" className="mt-14 rounded-md border-2 border-action bg-card p-6 sm:p-8">
           <h2 id="next-heading" className="text-2xl font-bold">
-            Stop checking by hand after every AI change
+            Still broken? I&apos;ll fix it for you
           </h2>
           <p className="mt-3 text-muted">
-            {SITE_NAME} is building the full version: your sign-up, login and checkout journeys, run in a real browser after every deploy and compared with the last version that worked. It&apos;s in
-            development. Until it launches, Founding Customers get those flows checked by hand every week (paid plan).
+            Send me your app&apos;s URL and what&apos;s broken. I fix it within {FIX_TERMS.hours} hours for {formatFixPrice()}, as a pull request or exact steps. If I can&apos;t fix it, you get a full refund.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={FOUNDING_PATH} data-cta={`${guide.source}_founding`} className={buttonClasses("primary", "lg")}>
-              Get your flows checked every week
+            <Link href={`${FIX_PATH}?from=${guide.source}`} data-cta={`${guide.source}_fix`} className={buttonClasses("primary", "lg")}>
+              Fix my app
             </Link>
           </div>
         </section>

@@ -8,7 +8,7 @@ import type { NextConfig } from "next";
  * Os relatórios do scanner (/scan/...) e a página de sucesso da reserva dele (/reserve/success)
  * NÃO redirecionam: não existe substituto, então respondem 404.
  */
-// o português voltou em /pt (a home, o teste grátis e o Founding Customers): fica fora desta lista e tem regra própria abaixo
+// o português voltou em /pt (a home, o teste grátis, o Founding Customers e o Fix): fica fora desta lista e tem regra própria abaixo
 const LOCALES = "es|fr|de|it|hi|id|tr|ja|ko|en";
 const OLD_ROUTES = [
   "/try",
@@ -53,8 +53,8 @@ async function redirects() {
     // /es/terms → /terms: esses idiomas não existem mais
     { source: `/:locale(${LOCALES})`, destination: "/", permanent: true },
     { source: `/:locale(${LOCALES})/:path*`, destination: "/:path*", permanent: true },
-    // /pt, /pt/check (e os relatórios em /pt/check/...) e /pt/founding existem; os outros endereços antigos em /pt vão para a versão sem /pt
-    { source: "/pt/:path((?!check(?:/|$)|founding$).+)", destination: "/:path", permanent: true },
+    // /pt, /pt/check (e os relatórios em /pt/check/...), /pt/founding e /pt/fix (e /pt/fix/success) existem; os outros endereços antigos em /pt vão para a versão sem /pt
+    { source: "/pt/:path((?!check(?:/|$)|founding$|fix(?:/success)?$).+)", destination: "/:path", permanent: true },
     { source: "/pricing", destination: "/#pricing", permanent: true },
     // a lista de espera morou em /verify antes de virar a home (temporário: o endereço pode voltar a ser usado)
     { source: "/verify", destination: "/", permanent: false },
