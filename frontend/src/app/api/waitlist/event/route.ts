@@ -4,7 +4,7 @@ import { cleanUtm, crossSite, readJson, referrerHost } from "@/lib/server/waitli
 
 export const runtime = "nodejs";
 
-const EVENTS = new Set(["page_view", "cta_click", "share_click"]);
+const EVENTS = new Set(["page_view", "cta_click", "share_click", "offer_view"]);
 
 /**
  * POST { event, detail?, utm, referrer } → 204. O funil da home (visitas, cliques, compartilhamentos).
