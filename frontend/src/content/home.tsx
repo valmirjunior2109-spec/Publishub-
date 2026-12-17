@@ -38,9 +38,9 @@ const R = FOUNDING_TERMS.refundDays;
 
 const en = {
   meta: {
-    title: "stillworks: the verification loop for AI coding agents",
+    title: "Know your AI-built app still works",
     description:
-      "stillworks is the open-source verification loop for Claude Code, Cursor and Codex: it finds your dev server, runs your user journeys in a real browser on every change and hands your agent a report it can fix. Publishub Cloud runs the same engine on your live app.",
+      "Publishub checks apps built with AI in a real browser and finds crashes, failed requests and broken pages. stillworks (open source) checks every change on your machine; Publishub Cloud checks your live app every day and emails you when something new breaks.",
     keywords: [
       "stillworks",
       "verification loop for AI coding agents",
@@ -57,19 +57,19 @@ const en = {
     ],
   },
   hero: {
-    tag: "Open source · Node.js and TypeScript",
-    h1: "Your agent writes the code. stillworks proves it still works.",
+    tag: "For apps built with AI agents",
+    h1: "Know your AI-built app still works.",
     // o trecho do h1 que ganha o marca-texto amarelo
-    h1Mark: "proves it still works.",
-    sub: "The open-source verification loop for AI coding agents.",
+    h1Mark: "still works.",
+    sub: "While you build, with stillworks. After you ship, with Publishub Cloud.",
     description:
-      "stillworks finds your dev server, runs signup, login and checkout in a real browser on every change, and hands Claude Code or Cursor a report it can fix. Your agent writes the journeys itself, through MCP.",
-    commandLabel: "Run it next to your dev server",
+      "Publishub opens your app in a real browser and finds what broke: crashes, failed requests, broken pages and flows. On your machine, stillworks checks every change your agent makes. On your live app, Publishub Cloud checks every day and emails you when something new breaks.",
+    commandLabel: "While you build · stillworks, free and open source",
     copy: "Copy",
     copied: "Copied",
     copyFailed: "Copy it from the box",
     github: "Star stillworks on GitHub",
-    noTerminal: "No terminal? Check your deployed app in the browser:",
+    noTerminal: "Already live · Publishub Cloud: check your deployed app, free",
     ctaPrimary: "Check my app free",
     ctaSecondary: "See how it works",
     liveLead: "App already live?",
@@ -94,6 +94,33 @@ const en = {
       { kind: "agent", text: "Claude Code read the report and fixed the route" },
       { kind: "pass", text: "✓ all 3 journeys passed · 2.3s" },
     ] as { kind: "found" | "pass" | "muted" | "agent" | "fail" | "detail" | "report"; text: string }[],
+  },
+  // a tela do Monitor, na seção do Cloud: uma ilustração (não é um resultado real)
+  monitor: {
+    label: "Illustration of the Publishub Monitor checking an app",
+    caption: "Product illustration. The app and its results are a made-up example.",
+    window: "Publishub · Monitor",
+    project: "App",
+    host: "acme-app.vercel.app",
+    connected: "Monitored daily",
+    agentTitle: "Today's check",
+    agentState: "Running",
+    log: [
+      "Opened the app in Chromium (desktop and phone)",
+      "Visited 6 public pages and followed internal links",
+      "Compared with yesterday's check",
+      "Writing the alert…",
+    ],
+    progressTitle: "Daily check",
+    progressStep: "Comparing with yesterday · 6 of 6 pages",
+    issuesTitle: "New since yesterday",
+    issues: [
+      { level: "critical", text: "/pricing returns 500 after the last deploy" },
+      { level: "warning", text: "TypeError on /dashboard: plan is undefined" },
+    ] as { level: "critical" | "warning"; text: string }[],
+    reportTitle: "Email",
+    reportText: "2 new problems, with the failing request, screenshots and a prompt for your coding agent",
+    reportAction: "Copy for Claude Code",
   },
   ecosystem: {
     eyebrow: "One engine, three places",
@@ -319,9 +346,9 @@ export type HomeCopy = typeof en;
 
 const pt: HomeCopy = {
   meta: {
-    title: "stillworks: o loop de verificação para agentes de IA",
+    title: "Saiba que seu app feito com IA ainda funciona",
     description:
-      "O stillworks é o loop de verificação open source para Claude Code, Cursor e Codex: encontra seu servidor de desenvolvimento, roda as jornadas dos seus usuários num navegador real a cada mudança e entrega ao agente um relatório que ele consegue corrigir. O Publishub Cloud roda o mesmo motor no seu app publicado.",
+      "A Publishub testa apps feitos com IA num navegador real e encontra erros, requisições com falha e páginas quebradas. O stillworks (open source) testa cada mudança na sua máquina; o Publishub Cloud verifica seu app publicado todo dia e te avisa por e-mail quando algo novo quebra.",
     keywords: [
       "stillworks",
       "loop de verificação para agentes de IA",
@@ -338,18 +365,18 @@ const pt: HomeCopy = {
     ],
   },
   hero: {
-    tag: "Open source · Node.js e TypeScript",
-    h1: "Seu agente escreve o código. O stillworks prova que ainda funciona.",
-    h1Mark: "prova que ainda funciona.",
-    sub: "O loop de verificação open source para agentes de IA.",
+    tag: "Para apps feitos com agentes de IA",
+    h1: "Saiba que seu app feito com IA ainda funciona.",
+    h1Mark: "ainda funciona.",
+    sub: "Enquanto você constrói, com o stillworks. Depois do deploy, com o Publishub Cloud.",
     description:
-      "O stillworks encontra seu servidor de desenvolvimento, roda cadastro, login e checkout num navegador real a cada mudança e entrega ao Claude Code ou ao Cursor um relatório que ele consegue corrigir. O próprio agente escreve as jornadas, pelo MCP.",
-    commandLabel: "Rode ao lado do seu servidor de desenvolvimento",
+      "A Publishub abre seu app num navegador real e encontra o que quebrou: erros, requisições com falha, páginas e fluxos quebrados. Na sua máquina, o stillworks testa cada mudança do seu agente. No app publicado, o Publishub Cloud verifica todo dia e te avisa por e-mail quando algo novo quebra.",
+    commandLabel: "Enquanto você constrói · stillworks, grátis e open source",
     copy: "Copiar",
     copied: "Copiado",
     copyFailed: "Copie da caixa",
     github: "Dar estrela no stillworks no GitHub",
-    noTerminal: "Sem terminal? Teste seu app publicado no navegador:",
+    noTerminal: "App no ar · Publishub Cloud: teste seu app publicado, grátis",
     ctaPrimary: "Testar meu app grátis",
     ctaSecondary: "Veja como funciona",
     liveLead: "App já no ar?",
@@ -373,6 +400,32 @@ const pt: HomeCopy = {
       { kind: "agent", text: "O Claude Code leu o relatório e corrigiu a rota" },
       { kind: "pass", text: "✓ all 3 journeys passed · 2.3s" },
     ],
+  },
+  monitor: {
+    label: "Ilustração do Publishub Monitor verificando um app",
+    caption: "Ilustração do produto. O app e os resultados são um exemplo inventado.",
+    window: "Publishub · Monitor",
+    project: "App",
+    host: "acme-app.vercel.app",
+    connected: "Monitorado todo dia",
+    agentTitle: "Verificação de hoje",
+    agentState: "Rodando",
+    log: [
+      "Abriu o app no Chromium (computador e celular)",
+      "Visitou 6 páginas públicas e seguiu os links internos",
+      "Comparou com a verificação de ontem",
+      "Escrevendo o alerta…",
+    ],
+    progressTitle: "Verificação diária",
+    progressStep: "Comparando com ontem · 6 de 6 páginas",
+    issuesTitle: "Novos desde ontem",
+    issues: [
+      { level: "critical", text: "/pricing responde 500 depois do último deploy" },
+      { level: "warning", text: "TypeError em /dashboard: plan is undefined" },
+    ],
+    reportTitle: "E-mail",
+    reportText: "2 problemas novos, com a requisição que falhou, prints e um prompt para o seu agente de código",
+    reportAction: "Copiar para o Claude Code",
   },
   ecosystem: {
     eyebrow: "Um motor, três lugares",

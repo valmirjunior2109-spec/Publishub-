@@ -12,8 +12,11 @@ import {
   Plug,
   ScanSearch,
   ShieldCheck,
+  CircleAlert,
   Cloud,
   Github,
+  Globe,
+  TriangleAlert,
   Terminal,
   Wrench,
 } from "lucide-react";
@@ -37,12 +40,13 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 /**
  * A home nos dois idiomas: a estrutura é a mesma, os textos vêm de content/home.tsx.
  *
- * A história, na ordem: o hero (o stillworks, com o terminal do loop), o ecossistema (stillworks, Publishub Cloud e
- * Publishub Agent), os quatro passos do Cloud, privacidade, o que está disponível, preços, dúvidas e o convite final.
+ * A história, na ordem: o hero (a promessa da Publishub e os dois caminhos: o stillworks enquanto constrói, o
+ * Publishub Cloud depois do deploy), o ecossistema (stillworks, Publishub Cloud e Publishub Agent), o Cloud com a tela
+ * do Monitor e os quatro passos, privacidade, o que está disponível, preços, dúvidas e o convite final.
  *
- * Posicionamento (2026-12-17, docs/marca/posicionamento.md): o stillworks vem na frente, o loop de verificação open
- * source para agentes de IA. Quem não usa terminal testa o app publicado no formulário do hero (a porta do Cloud); o
- * que se vende é o relatório completo (US$ 9) e o Publishub Monitor (US$ 19/mês, automático), em #pricing. As âncoras #how-it-works, #pricing, #faq e
+ * Posicionamento (2026-12-17, docs/marca/posicionamento.md): a Publishub é a marca; o stillworks (open source) é a
+ * porta para quem usa terminal e agente, o formulário do hero é a porta do Cloud. O que se vende é o relatório
+ * completo (US$ 9) e o Publishub Monitor (US$ 19/mês, automático), em #pricing. As âncoras #how-it-works, #pricing, #faq e
  * #early-access continuam existindo: o cabeçalho e links antigos (README do stillworks, guias, posts) apontam para elas.
  */
 
@@ -109,6 +113,7 @@ function homeJsonLd(locale: Locale): string {
 const enter = (delay: number) => ({ "--enter-delay": `${delay}ms` }) as CSSProperties;
 
 const H2 = "mt-4 text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]";
+const PANEL_LABEL = "font-pixel text-[11px] font-bold uppercase tracking-[0.08em] text-muted";
 
 /**
  * A imagem do hero: um terminal com o `stillworks dev` pegando um bug que o agente criou, o relatório indo para o
@@ -150,6 +155,117 @@ function LoopTerminal({ locale }: { locale: Locale }) {
               <span className="min-w-0 break-words">{text}</span>
             </p>
           ))}
+        </div>
+      </div>
+      <figcaption className="mt-3 text-center text-[13px] text-muted lg:text-left">{t.caption}</figcaption>
+    </figure>
+  );
+}
+
+/**
+ * A tela do Publishub Monitor, na seção do Cloud: uma tela escura do produto (o app monitorado, a verificação do dia,
+ * o progresso, os problemas novos e o e-mail). É uma ilustração com um app inventado, e a legenda diz isso.
+ * Sempre escura (zone-blast), também no tema claro.
+ */
+function MonitorConsole({ locale }: { locale: Locale }) {
+  const t = HOME_COPY[locale].monitor;
+  const last = t.log.length - 1;
+  return (
+    <figure aria-label={t.label} className="zone-blast w-full">
+      <div className="overflow-hidden rounded-lg border border-line-strong bg-card text-left shadow-pixel-lg">
+        {/* a barra da janela */}
+        <div className="flex items-center gap-3 border-b border-line bg-bg px-4 py-2.5">
+          <span className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+          </span>
+          <span className="truncate font-mono text-xs text-muted">{t.window}</span>
+        </div>
+
+        <div className="grid gap-3 p-3 sm:p-4">
+          {/* o projeto conectado */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-bg px-3 py-2.5">
+            <span className="flex min-w-0 items-center gap-2">
+              <Globe aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />
+              <span className="text-xs text-muted">{t.project}</span>
+              <span className="truncate font-mono text-[13px]">{t.host}</span>
+            </span>
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-success">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-success" />
+              {t.connected}
+            </span>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            {/* o agente trabalhando */}
+            <div className="rounded-md border border-line bg-bg p-3">
+              <div className="flex items-center justify-between gap-2">
+                <p className="flex items-center gap-2 text-sm font-bold">
+                  <Bot aria-hidden="true" className="h-4 w-4 text-purple-text" />
+                  {t.agentTitle}
+                </p>
+                <span className="flex items-center gap-1.5 text-xs text-accent">
+                  <span aria-hidden="true" className="console-pulse h-2 w-2 rounded-full bg-yellow" />
+                  {t.agentState}
+                </span>
+              </div>
+              <ol className="mt-3 grid gap-2 text-[13px] leading-snug">
+                {t.log.map((line, index) => (
+                  <li key={line} className={cn("flex items-start gap-2", index === last ? "text-ink" : "text-muted")}>
+                    {index === last ? (
+                      <span aria-hidden="true" className="console-spin mt-[3px] h-3 w-3 shrink-0 rounded-full border-2 border-yellow border-t-transparent" />
+                    ) : (
+                      <Check aria-hidden="true" className="mt-px h-3.5 w-3.5 shrink-0 text-success" />
+                    )}
+                    {line}
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="grid content-start gap-3">
+              {/* o progresso do teste no navegador */}
+              <div className="rounded-md border border-line bg-bg p-3">
+                <p className={PANEL_LABEL}>{t.progressTitle}</p>
+                <p className="mt-1.5 text-[13px]">{t.progressStep}</p>
+                <div aria-hidden="true" className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-surface-strong">
+                  <div className="console-progress h-full rounded-full bg-action" />
+                </div>
+              </div>
+              {/* os problemas encontrados */}
+              <div className="rounded-md border border-line bg-bg p-3">
+                <p className={PANEL_LABEL}>
+                  {t.issuesTitle} · <span className="text-critical">{t.issues.length}</span>
+                </p>
+                <ul className="mt-2 grid gap-2 text-[12.5px] leading-snug">
+                  {t.issues.map(({ level, text }) => (
+                    <li key={text} className="flex items-start gap-2">
+                      {level === "critical" ? (
+                        <CircleAlert aria-hidden="true" className="mt-px h-3.5 w-3.5 shrink-0 text-critical" />
+                      ) : (
+                        <TriangleAlert aria-hidden="true" className="mt-px h-3.5 w-3.5 shrink-0 text-warning" />
+                      )}
+                      <span className="font-mono">{text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* o relatório */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-line bg-bg px-3 py-2.5">
+            <span className="flex min-w-0 items-start gap-2">
+              <FileSearch aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <span className="text-[13px]">
+                <strong>{t.reportTitle}:</strong> <span className="text-muted">{t.reportText}</span>
+              </span>
+            </span>
+            <span aria-hidden="true" className="rounded-full bg-yellow px-3 py-1 text-xs font-bold text-black">
+              {t.reportAction}
+            </span>
+          </div>
         </div>
       </div>
       <figcaption className="mt-3 text-center text-[13px] text-muted lg:text-left">{t.caption}</figcaption>
@@ -267,15 +383,20 @@ export function HomePage({ locale }: { locale: Locale }) {
         </ul>
       </section>
 
-      {/* ---------- 2. como funciona: os quatro passos ---------- */}
+      {/* ---------- 3. o Publishub Cloud: a tela do Monitor e os quatro passos ---------- */}
       <section id={HOW_ANCHOR} aria-labelledby="how-heading" className="container-page scroll-mt-20 py-20 sm:py-28">
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow">{t.how.eyebrow}</p>
-          <h2 id="how-heading" className={H2}>
-            {t.how.title}
-          </h2>
-          <p className="mt-4 text-lg text-muted">{t.how.sub}</p>
-        </Reveal>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow">{t.how.eyebrow}</p>
+            <h2 id="how-heading" className={H2}>
+              {t.how.title}
+            </h2>
+            <p className="mt-4 text-lg text-muted">{t.how.sub}</p>
+          </Reveal>
+          <Reveal delay={120}>
+            <MonitorConsole locale={locale} />
+          </Reveal>
+        </div>
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.how.steps.map(({ title, text }, index) => {
             const Icon = STEP_ICONS[index];

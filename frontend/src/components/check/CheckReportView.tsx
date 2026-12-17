@@ -110,7 +110,7 @@ const COPY = {
     foundingNote: `Charged from the day you subscribe. Cancel yourself anytime; your first payment is refundable on request within ${FOUNDING_TERMS.refundDays} days.`,
     terms: "Terms",
     stillworks: "See stillworks on GitHub",
-    stillworksText: "Build with Claude Code or Cursor? stillworks is the free, open-source version you run yourself, on your machine.",
+    stillworksText: "Build with Claude Code or Cursor? stillworks, free and open source, checks every change on your machine before you deploy (npx stillworks dev), and your agent can write the journeys itself.",
     newTab: " (opens in a new tab)",
   },
   pt: {
@@ -186,7 +186,7 @@ const COPY = {
     foundingNote: `Cobrado a partir do dia em que você assina. Cancele sozinho quando quiser; a primeira mensalidade é reembolsável a pedido em até ${FOUNDING_TERMS.refundDays} dias.`,
     terms: "Termos (em inglês)",
     stillworks: "Ver o stillworks no GitHub",
-    stillworksText: "Usa Claude Code ou Cursor? O stillworks é a versão grátis e open source que você roda sozinho, na sua máquina.",
+    stillworksText: "Usa Claude Code ou Cursor? O stillworks, grátis e open source, testa cada mudança na sua máquina antes do deploy (npx stillworks dev), e o próprio agente pode escrever as jornadas.",
     newTab: " (abre em nova aba)",
   },
 };
