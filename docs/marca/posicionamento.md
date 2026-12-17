@@ -2,7 +2,9 @@
 
 O documento de referência da marca: o que a Publishub é, para quem, como os nomes se organizam e como ela fala. Vale para o site, o produto, os e-mails, o README do stillworks e as redes.
 
-*Atualizado em 2026-12-17: a proposta é **saber que o app feito com IA quebrou antes dos usuários**. O Publishub Check (grátis) é a porta de entrada; o que se vende é o Publishub Monitor (US$ 19/mês), o mesmo teste todo dia, com e-mail quando algo novo quebra. Tudo é entregue pelo produto, sem trabalho manual: não existe mais serviço feito à mão pelo fundador. O produto e o MVP estão em [`../produto/proposta-de-valor-e-mvp.md`](../produto/proposta-de-valor-e-mvp.md).*
+*Atualizado em 2026-12-17 (fim do dia): **o stillworks vem na frente.** Ele é o loop de verificação open source para agentes de IA, no ecossistema Node.js/TypeScript: `npx stillworks dev` encontra o servidor de desenvolvimento, roda as jornadas a cada mudança e devolve o relatório ao agente, e o próprio agente escreve as jornadas pelo MCP (`save_journey`). A Publishub constrói o ecossistema em volta dele: **stillworks** (open source, na máquina do dev), **Publishub Cloud** (o mesmo motor no app publicado, sem terminal: o Check grátis, o relatório completo de US$ 9 e o Monitor de US$ 19/mês) e **Publishub Agent** (planejado: corrige o bug a partir do relatório e prova a correção com o stillworks). A home abre com o stillworks; o formulário do Check continua no hero, para quem não usa terminal. O texto abaixo continua valendo para o Cloud.*
+
+*Antes, ainda em 2026-12-17: a proposta era **saber que o app feito com IA quebrou antes dos usuários**. O Publishub Check (grátis) é a porta de entrada; o que se vende é o Publishub Monitor (US$ 19/mês), o mesmo teste todo dia, com e-mail quando algo novo quebra. Tudo é entregue pelo produto, sem trabalho manual: não existe mais serviço feito à mão pelo fundador. O produto e o MVP estão em [`../produto/proposta-de-valor-e-mvp.md`](../produto/proposta-de-valor-e-mvp.md).*
 
 ---
 
@@ -37,11 +39,13 @@ Um nome por coisa que a pessoa usa. Todos levam "Publishub", menos o motor open 
 | --- | --- | --- |
 | **Publishub Check** | O teste grátis (`/check`): abre as páginas públicas num navegador real e lista crashes, requisições que falham e páginas quebradas. Só leitura. A porta de entrada. | Disponível, grátis |
 | **Publishub Monitor** | O que se vende: repete o Check todo dia e manda e-mail só quando aparece um problema novo. Ligado no relatório do Check; o Stripe cobra, o webhook liga o monitor e o cliente cancela sozinho em `/billing`. Até 3 apps por e-mail. | Disponível, US$ 19/mês (preço travado enquanto a assinatura seguir ativa) |
-| **stillworks** | O motor open source (MIT) por trás da Publishub: CLI e servidor MCP que o próprio dev roda, no terminal ou pelo agente. | Disponível |
+| **stillworks** | O loop de verificação open source (MIT) para agentes de IA: `stillworks dev` (modo watch, detecção do servidor), jornadas em `journeys/*.journey.ts`, servidor MCP em que o agente escreve e roda jornadas, hook do Claude Code e GitHub Action. É o produto que vem na frente no site. | Disponível |
+| **Publishub Cloud** | O nome do conjunto que roda o motor no app publicado, sem terminal: hoje, o Check e o Monitor. | Disponível para páginas públicas |
+| **Publishub Agent** | Corrige o bug a partir do relatório e prova a correção com o stillworks; a pessoa revisa antes de aplicar. | Planejado |
 
 Em código (`PRODUCT_NAMES` em `site.ts`). Regras de escrita:
 - **Publishub** com P maiúsculo e o resto em minúsculas, nunca "PublisHub" ou "PUBLISHUB".
-- **stillworks** sempre em minúsculas, como o pacote no npm. Para apresentar: *"stillworks, o motor open source da Publishub"*.
+- **stillworks** sempre em minúsculas, como o pacote no npm. Para apresentar: *"stillworks, o loop de verificação open source para agentes de IA"* (em inglês: *"the open-source verification loop for AI coding agents"*).
 - Em português, "a Publishub" (a marca, a plataforma). "O Publishub Check" e "o Publishub Monitor" (as ferramentas).
 
 ## 4. O problema
@@ -72,11 +76,11 @@ E tem o que a IA nem tenta fazer: a segurança. Chave secreta no JavaScript, ban
 
 | Disponível hoje | Em desenvolvimento | Roadmap |
 | --- | --- | --- |
-| Publishub Check (páginas públicas, só leitura, e-mail opcional) | Teste automático de fluxos com login (cadastro, login, checkout) | Correção no chat: envia o arquivo, recebe ele corrigido |
+| Publishub Check (páginas públicas, só leitura, e-mail opcional) | Teste automático de fluxos com login (cadastro, login, checkout) | Publishub Agent: corrige o bug a partir do relatório e prova com o stillworks |
 | Publishub Monitor (diário, páginas públicas, US$ 19/mês) | Comparação com a última versão que funcionava | Acesso sem login: paga, recebe uma chave e usa |
 | Relatório para o agente de IA e "testar de novo" com comparação | Verificação frequente desses fluxos, com alerta só depois de falha repetida | Fluxos mais amplos de qualidade e confiabilidade |
 | Teste de cadastro (beta, grátis) | Verificação das falhas de segurança mais comuns (não é auditoria) | Painel do cliente |
-| stillworks (open source) | | |
+| stillworks (open source): `dev` com detecção do servidor, jornadas por arquivo, MCP com `save_journey` | | |
 
 **Regra:** nunca escreva como se o que está nas colunas "Em desenvolvimento" e "Roadmap" já existisse. Use "em desenvolvimento" ou "no roadmap". A home tem uma seção com essas três colunas (`frontend/src/content/home.tsx`, `status`); mantenha as duas em sincronia.
 
