@@ -13,7 +13,7 @@ export const STILLWORKS_COMMAND = "npx stillworks dev";
 export function StillworksCommand({ label, copy, copied, failed }: { label: string; copy: string; copied: string; failed: string }) {
   return (
     <div>
-      <p className="text-[13px] font-semibold text-muted">{label}</p>
+      <p className="text-[15px] font-semibold">{label}</p>
       <div className="mt-2 flex items-center gap-2 rounded-md border border-line-strong bg-card py-1.5 pl-4 pr-1.5 shadow-pixel">
         <code className="min-w-0 flex-1 truncate font-mono text-[15px] sm:text-base">
           <span aria-hidden="true" className="select-none text-muted">$ </span>
