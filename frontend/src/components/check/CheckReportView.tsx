@@ -733,11 +733,11 @@ export function CheckReportView({ id, locale = "en", prevId }: { id: string; loc
         </details>
       </section>
 
+      {/* o monitor diário (o que se vende), logo depois dos problemas: só para quem criou o teste (este relatório é a primeira base) */}
+      <MonitorOffer checkId={report.id} appUrl={result.finalUrl} locale={locale} problems={problems} />
+
       {/* o que o teste grátis não abre: o cadastro, que o teste de cadastro (beta) cobre */}
       <SignupBridge appUrl={result.finalUrl} locale={locale} />
-
-      {/* o monitor diário das páginas públicas: só para quem criou o teste (este relatório é a primeira base) */}
-      <MonitorOffer checkId={report.id} appUrl={result.finalUrl} locale={locale} />
 
       {!(win && win.fixed > 0) && <ShareReport summary={summary} appUrl={result.finalUrl} locale={locale} />}
 

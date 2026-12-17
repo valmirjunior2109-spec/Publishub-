@@ -15,6 +15,10 @@ const COPY = {
   en: {
     badge: "Publishub Monitor · US$ 19/month",
     title: (host: string) => `Check ${host} every day`,
+    lead: (problems: number) =>
+      problems === 0
+        ? "Everything passed today. The next deploy can change that: get an email the day something breaks."
+        : `Fix ${problems === 1 ? "this problem" : `these ${problems} problems`}, then know right away if ${problems === 1 ? "it comes" : "they come"} back or something new breaks.`,
     text: "Every day Publishub runs this same check on your public pages and emails you only when a NEW problem shows up, compared with the previous day. Nothing that was already broken gets repeated. Fully automatic.",
     scope: "Public pages only, read-only, like this check. Flows behind a login aren't covered yet. US$ 19/month, card via Stripe, cancel yourself anytime at /billing. One subscription covers up to 3 apps monitored with this email.",
     email: "Email for the alerts",
@@ -30,6 +34,10 @@ const COPY = {
   pt: {
     badge: "Publishub Monitor · US$ 19/mês",
     title: (host: string) => `Verificar ${host} todo dia`,
+    lead: (problems: number) =>
+      problems === 0
+        ? "Tudo passou hoje. O próximo deploy pode mudar isso: receba um e-mail no dia em que algo quebrar."
+        : `Corrija ${problems === 1 ? "este problema" : `estes ${problems} problemas`} e saiba na hora se ${problems === 1 ? "ele voltar" : "eles voltarem"} ou se algo novo quebrar.`,
     text: "Todo dia a Publishub roda este mesmo teste nas suas páginas públicas e te avisa por e-mail só quando aparece um problema NOVO, comparado com o dia anterior. O que já estava quebrado não se repete. Tudo automático.",
     scope: "Só páginas públicas, só leitura, como este teste. Fluxos com login ainda não entram. US$ 19/mês no cartão pelo Stripe, cancele sozinho quando quiser em /billing. Uma assinatura cobre até 3 apps monitorados com este e-mail.",
     email: "E-mail para os alertas",
@@ -57,7 +65,7 @@ function hostOf(url: string): string {
  * porque o monitor usa este relatório como a primeira base de comparação. Sem assinatura ativa, vai para o Checkout do Stripe
  * (US$ 19/mês) e o webhook liga o monitor depois do pagamento; com assinatura, liga depois da confirmação por e-mail.
  */
-export function MonitorOffer({ checkId, appUrl, locale }: { checkId: string; appUrl: string; locale: Locale }) {
+export function MonitorOffer({ checkId, appUrl, locale, problems }: { checkId: string; appUrl: string; locale: Locale; problems: number }) {
   const t = COPY[locale];
   const ids = { email: useId(), error: useId(), honeypot: useId() };
   const [token, setToken] = useState<string | null>(null);
@@ -73,13 +81,16 @@ export function MonitorOffer({ checkId, appUrl, locale }: { checkId: string; app
     mountedAt.current = Date.now();
     const timer = setTimeout(() => {
       try {
-        setToken(window.localStorage.getItem(deleteTokenKey(checkId)));
+        const stored = window.localStorage.getItem(deleteTokenKey(checkId));
+        setToken(stored);
+        // quem viu a oferta: o topo do funil pago (o clique no pagamento é o cta_click check_monitor_checkout)
+        if (stored) sendFunnelEvent("offer_view", problems === 0 ? "monitor_clean" : "monitor_problems");
       } catch {
         setToken(null);
       }
     }, 0);
     return () => clearTimeout(timer);
-  }, [checkId]);
+  }, [checkId, problems]);
 
   useEffect(() => {
     if (state === "pending" || state === "active") statusRef.current?.focus();
@@ -131,7 +142,8 @@ export function MonitorOffer({ checkId, appUrl, locale }: { checkId: string; app
       <h2 id={`${ids.email}-title`} className="mt-2 break-words text-2xl font-bold sm:text-3xl">
         {t.title(hostOf(appUrl))}
       </h2>
-      <p className="mt-3 max-w-2xl text-lg text-muted">{t.text}</p>
+      <p className="mt-3 max-w-2xl text-lg font-semibold">{t.lead(problems)}</p>
+      <p className="mt-2 max-w-2xl text-lg text-muted">{t.text}</p>
       <p className="mt-2 max-w-2xl text-sm text-muted">{t.scope}</p>
 
       {state === "pending" || state === "active" ? (

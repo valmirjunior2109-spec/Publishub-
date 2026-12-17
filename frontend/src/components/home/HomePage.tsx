@@ -244,13 +244,12 @@ export function HomePage({ locale }: { locale: Locale }) {
             <p className="enter mx-auto mt-4 max-w-[58ch] text-lg text-muted lg:mx-0" style={enter(200)}>
               {t.hero.description}
             </p>
-            <div className="enter mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start" style={enter(260)}>
-              <a href={startHref} data-cta="hero_free_check" className={buttonClasses("primary", "lg")}>
-                {t.hero.ctaPrimary}
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </a>
-              <a href={`#${HOW_ANCHOR}`} data-cta="hero_how_it_works" className={buttonClasses("ghost", "lg", "!border-line-strong text-ink hover:text-ink")}>
+            {/* o teste grátis direto no hero: a porta do funil, sem rolar até o fim da página */}
+            <div className="enter mx-auto mt-8 max-w-xl text-left lg:mx-0" style={enter(260)}>
+              <CheckForm source="home_hero" locale={locale} submitLabel={t.hero.ctaPrimary} />
+              <a href={`#${HOW_ANCHOR}`} data-cta="hero_how_it_works" className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink">
                 {t.hero.ctaSecondary}
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </a>
             </div>
             <p className="enter mt-6 text-[15px] text-muted" style={enter(320)}>

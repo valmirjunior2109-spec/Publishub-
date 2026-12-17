@@ -68,7 +68,7 @@ export function attribution(): Attribution {
   return cached;
 }
 
-export type FunnelEvent = "page_view" | "cta_click" | "share_click";
+export type FunnelEvent = "page_view" | "cta_click" | "share_click" | "offer_view";
 
 const POSTHOG_NAME: Partial<Record<FunnelEvent, "waitlist_cta_clicked" | "waitlist_share_clicked">> = {
   cta_click: "waitlist_cta_clicked",
