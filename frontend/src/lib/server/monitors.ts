@@ -6,6 +6,7 @@ import { checkUrlForOwner, createCheck, getCheck, runQueuedCheck } from "./check
 import { db } from "./db";
 import { escapeHtml, ownerEmail, sendEmail } from "./notify";
 import { sign, verifySignature } from "./request";
+import { emailPattern, hasActiveSubscription } from "./subscription";
 
 /**
  * O monitor contínuo das páginas públicas (public.monitors): a pessoa ativa no relatório, confirma pelo e-mail e,
@@ -13,6 +14,11 @@ import { sign, verifySignature } from "./request";
  * sai quando aparece um problema NOVO (crash, requisição ou página quebrada); o que já estava quebrado não repete.
  *
  * Os links de confirmar e parar levam uma assinatura HMAC do id: nada de token guardado no banco.
+ *
+ * Desde dezembro de 2026 o monitor é pago (Publishub Monitor, a assinatura de lib/server/subscription.ts):
+ * sem assinatura, o monitor nasce 'pending' e a pessoa vai para o Stripe Checkout; o webhook liga o monitor quando o
+ * pagamento conclui (activatePaidMonitor) e para todos os monitores do e-mail quando a assinatura acaba
+ * (stopMonitorsForEmail). Com a assinatura já ativa, o monitor novo segue a confirmação por e-mail de sempre.
  */
 
 const LABEL = "monitor";
@@ -137,7 +143,10 @@ export function newProblems(previous: CheckResult, current: CheckResult, locale:
 
 // ---------------------------------------------------------------- criar, confirmar, parar
 
-export type CreateResult = { status: "pending" | "active"; emailed: boolean } | { status: "forbidden" | "limit" | "rate_limited" };
+export type CreateResult =
+  | { status: "pending" | "active"; emailed: boolean }
+  | { status: "payment_required"; monitorId: string }
+  | { status: "forbidden" | "limit" | "rate_limited" };
 
 /**
  * Cria o monitor a partir de um relatório. Só quem criou o teste (o token de apagar está no navegador dessa
@@ -157,6 +166,8 @@ export async function createMonitor(input: { checkId: string; deleteToken: strin
     .maybeSingle();
   if (findError) throw findError;
   if (existing?.status === "active") return { status: "active", emailed: false };
+  const subscribed = await hasActiveSubscription(input.email);
+  if (existing && !subscribed) return { status: "payment_required", monitorId: existing.id as string };
   if (existing) return { status: "pending", emailed: await sendConfirmation(existing as MonitorRow) };
 
   const since = new Date(Date.now() - 86400_000).toISOString();
@@ -174,7 +185,32 @@ export async function createMonitor(input: { checkId: string; deleteToken: strin
     .select("id, url, email, locale")
     .single();
   if (error) throw error;
+  // sem assinatura: o monitor espera o pagamento (o webhook liga); com assinatura: a confirmação por e-mail de sempre
+  if (!subscribed) return { status: "payment_required", monitorId: data.id as string };
   return { status: "pending", emailed: await sendConfirmation(data as MonitorRow) };
+}
+
+/**
+ * O pagamento concluiu (webhook): liga o monitor que abriu o Checkout. O e-mail do Checkout era o do monitor
+ * (travado), então pagar vale como a confirmação. Devolve false se o monitor não existe ou é de outro e-mail.
+ */
+export async function activatePaidMonitor(monitorId: string, email: string | null): Promise<boolean> {
+  const { data: monitor, error } = await db().from("monitors").select("id, email, status").eq("id", monitorId).maybeSingle();
+  if (error) throw error;
+  if (!monitor || (email && (monitor.email as string).toLowerCase() !== email.toLowerCase())) return false;
+  if (monitor.status === "active") return true;
+  const now = new Date().toISOString();
+  // a primeira execução fica para o próximo agendamento: o relatório de hoje já é a base
+  const { error: updateError } = await db().from("monitors").update({ status: "active", confirmed_at: now, stopped_at: null, next_run_at: now }).eq("id", monitorId);
+  if (updateError) throw updateError;
+  return true;
+}
+
+/** A assinatura acabou (cancelada ou sem pagamento): para todos os monitores desse e-mail. */
+export async function stopMonitorsForEmail(email: string): Promise<number> {
+  const { data, error } = await db().from("monitors").update({ status: "stopped", stopped_at: new Date().toISOString() }).ilike("email", emailPattern(email)).neq("status", "stopped").select("id");
+  if (error) throw error;
+  return data?.length ?? 0;
 }
 
 /** Confirma (liga) ou para o monitor. Devolve o estado novo, ou null se não existe. */

@@ -1,0 +1,108 @@
+import type Stripe from "stripe";
+import { FOUNDING_CUSTOMERS_PRODUCT, PAYMENT_SUCCESS_PATH, formatFoundingPrice } from "@/lib/founding";
+import type { Locale } from "@/lib/i18n";
+import type { Utm } from "@/lib/waitlist";
+import { SITE_URL } from "@/lib/site";
+import { db } from "./db";
+import { foundingCustomersPriceId, stripe } from "./stripe";
+
+/**
+ * A assinatura paga da Publishub: o Publishub Monitor, US$ 19/mês (dezembro de 2026). Tudo automático: o
+ * Checkout cobra, o webhook liga os monitores e o portal do Stripe cancela. O metadata continua
+ * "founding_customers" (FOUNDING_CUSTOMERS_PRODUCT) para o webhook e a tabela founding_subscriptions seguirem iguais.
+ */
+
+/** Status do Stripe que mantêm o monitor ligado. past_due ainda tenta cobrar: o monitor segue até virar unpaid/canceled. */
+const LIVE_STATUSES = ["active", "trialing", "past_due"];
+/** Status em que a assinatura acabou: os monitores desse e-mail param. */
+export const ENDED_STATUSES = ["canceled", "unpaid", "incomplete_expired"];
+
+/**
+ * O e-mail como padrão de ILIKE que só casa com ele mesmo (sem diferença de maiúsculas): `_` e `%` são válidos num
+ * e-mail, mas no ILIKE são curingas, e "v_ctim@x.com" casaria com "victim@x.com".
+ */
+export function emailPattern(email: string): string {
+  return email.replace(/[\\%_]/g, (c) => `\\${c}`);
+}
+
+/** true quando o e-mail tem uma assinatura valendo (ou que acabou de concluir e ainda não recebeu o status). */
+export async function hasActiveSubscription(email: string): Promise<boolean> {
+  const { data, error } = await db()
+    .from("founding_subscriptions")
+    .select("status")
+    .ilike("email", emailPattern(email))
+    .or(`status.in.(${LIVE_STATUSES.join(",")}),status.is.null`)
+    .limit(1);
+  if (error) throw error;
+  return (data?.length ?? 0) > 0;
+}
+
+/**
+ * Abre o Stripe Checkout da assinatura. Com monitorId, o webhook liga esse monitor assim que o pagamento conclui
+ * (o e-mail do Checkout fica travado no e-mail do monitor). Sem monitorId, a pessoa liga o monitor depois, pelo
+ * relatório do /check, com o mesmo e-mail.
+ */
+export async function createSubscriptionCheckout(input: { email?: string; locale: Locale; utm?: Utm; monitorId?: string; cancelUrl: string }): Promise<string> {
+  const priceId = foundingCustomersPriceId();
+  const price = await stripe().prices.retrieve(priceId);
+  if (price.type !== "recurring" || !price.active || !price.recurring || price.unit_amount === null) throw new Error(`price ${priceId} is not an active recurring price`);
+  const pt = input.locale === "pt";
+  const { amount, per } = formatFoundingPrice({ amount: price.unit_amount, currency: price.currency, interval: price.recurring.interval, intervalCount: price.recurring.interval_count }, input.locale);
+
+  const metadata: Stripe.MetadataParam = { product: FOUNDING_CUSTOMERS_PRODUCT, price_id: priceId, ...(input.monitorId ? { monitor_id: input.monitorId } : {}), ...(input.utm ?? {}) };
+  const session = await stripe().checkout.sessions.create({
+    mode: "subscription",
+    line_items: [{ price: priceId, quantity: 1 }],
+    customer_email: input.email,
+    metadata,
+    subscription_data: { metadata, description: "Publishub Monitor: daily automated check of your app, with an email when something new breaks" },
+    locale: pt ? "pt-BR" : "auto",
+    custom_text: {
+      submit: {
+        message: pt
+          ? `Publishub Monitor: ${amount}${per}. ${input.monitorId ? "O monitor liga assim que o pagamento concluir." : "Depois, ligue o monitor no relatório do teste grátis, com este e-mail."} Cancele quando quiser, sozinho, em getpublishub.com/billing.`
+          : `Publishub Monitor: ${amount}${per}. ${input.monitorId ? "Your monitor turns on as soon as the payment goes through." : "Then turn on the monitor from your free check's report, with this email."} Cancel anytime yourself at getpublishub.com/billing.`,
+      },
+    },
+    success_url: `${SITE_URL}${PAYMENT_SUCCESS_PATH}?session_id={CHECKOUT_SESSION_ID}${pt ? "&l=pt" : ""}`,
+    cancel_url: input.cancelUrl,
+  });
+  if (!session.url) throw new Error("checkout session without url");
+  return session.url;
+}
+
+/**
+ * O link do portal do Stripe (cancelar, trocar cartão, ver faturas) para o cliente desse e-mail, ou null se o e-mail
+ * não tem assinatura. Cria a configuração do portal na primeira vez (a conta ainda não tinha uma).
+ */
+export async function billingPortalUrl(email: string, returnUrl: string): Promise<string | null> {
+  const { data, error } = await db().from("founding_subscriptions").select("stripe_customer_id").ilike("email", emailPattern(email)).not("stripe_customer_id", "is", null).order("created_at", { ascending: false }).limit(1);
+  if (error) throw error;
+  const customer = data?.[0]?.stripe_customer_id as string | undefined;
+  if (!customer) return null;
+  const configuration = await portalConfiguration();
+  const session = await stripe().billingPortal.sessions.create({ customer, return_url: returnUrl, configuration });
+  return session.url;
+}
+
+let configurationId: string | null = null;
+
+async function portalConfiguration(): Promise<string> {
+  if (configurationId) return configurationId;
+  const existing = await stripe().billingPortal.configurations.list({ active: true, limit: 10 });
+  const ours = existing.data.find((c) => c.metadata?.product === FOUNDING_CUSTOMERS_PRODUCT) ?? existing.data.find((c) => c.is_default);
+  if (ours) return (configurationId = ours.id);
+  const created = await stripe().billingPortal.configurations.create({
+    name: "Publishub Monitor",
+    metadata: { product: FOUNDING_CUSTOMERS_PRODUCT },
+    business_profile: { headline: "Publishub Monitor", privacy_policy_url: `${SITE_URL}/privacy`, terms_of_service_url: `${SITE_URL}/terms` },
+    default_return_url: SITE_URL,
+    features: {
+      subscription_cancel: { enabled: true, mode: "at_period_end", cancellation_reason: { enabled: true, options: ["too_expensive", "missing_features", "unused", "low_quality", "switched_service", "other"] } },
+      payment_method_update: { enabled: true },
+      invoice_history: { enabled: true },
+      customer_update: { enabled: true, allowed_updates: ["name"] },
+    },
+  });
+  return (configurationId = created.id);
+}

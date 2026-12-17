@@ -1,7 +1,9 @@
 import type Stripe from "stripe";
-import { FOUNDING_CUSTOMERS_PRODUCT, FOUNDING_TERMS } from "@/lib/founding";
+import { FOUNDING_CUSTOMERS_PRODUCT } from "@/lib/founding";
 import { db } from "./db";
+import { activatePaidMonitor, stopMonitorsForEmail } from "./monitors";
 import { captureServer } from "./posthog";
+import { ENDED_STATUSES, hasActiveSubscription } from "./subscription";
 
 /**
  * Os eventos do Stripe do Founding Customers. Antes do lançamento, só a reserva (checkout em modo "setup")
@@ -55,7 +57,11 @@ export async function applyFoundingEvent(event: Stripe.Event): Promise<boolean> 
         checkout_session_id: session.id,
         email,
       });
+      // a assinatura aberta pelo relatório do /check: liga o monitor que esperava o pagamento
+      const monitorId = session.metadata?.monitor_id;
+      if (monitorId) await activatePaidMonitor(monitorId, email);
       await captureServer("founding_subscription_started", email ?? subscriptionId, {
+        monitor: Boolean(monitorId),
         amount: session.amount_total,
         currency: session.currency,
         utm_source: session.metadata?.utm_source,
@@ -80,6 +86,12 @@ export async function applyFoundingEvent(event: Stripe.Event): Promise<boolean> 
         cancel_at_period_end: sub.cancel_at_period_end,
         canceled_at: sub.canceled_at,
       });
+      // a assinatura acabou: os monitores do e-mail param (a não ser que o mesmo e-mail tenha outra assinatura valendo)
+      if (ENDED_STATUSES.includes(sub.status)) {
+        const { data } = await db().from("founding_subscriptions").select("email").eq("stripe_subscription_id", sub.id).maybeSingle();
+        const email = data?.email as string | undefined;
+        if (email && !(await hasActiveSubscription(email))) await stopMonitorsForEmail(email);
+      }
       return true;
     }
     case "invoice.paid":
@@ -104,6 +116,12 @@ export async function applyFoundingEvent(event: Stripe.Event): Promise<boolean> 
   }
 }
 
+/**
+ * O limite de vagas do modelo antigo (verificação feita à mão). O Monitor automático não tem limite: só a sequência
+ * antiga de e-mails da lista de espera (desligada, sem agendamento) ainda lê este número.
+ */
+export const LEGACY_FOUNDING_SPOTS = 10;
+
 export interface FoundingSpots {
   limit: number;
   taken: number;
@@ -111,7 +129,7 @@ export interface FoundingSpots {
 }
 
 /**
- * Quantas das FOUNDING_TERMS.spots vagas estão ocupadas: assinaturas que estão valendo (active, trialing, past_due ou ainda sem status)
+ * Quantas das LEGACY_FOUNDING_SPOTS vagas estão ocupadas: assinaturas que estão valendo (active, trialing, past_due ou ainda sem status)
  * mais as reservas do modelo anterior que ainda não viraram assinatura. Canceladas liberam a vaga.
  * null quando o banco não responde: aí o site mostra só o limite, e o checkout não bloqueia ninguém por causa disso.
  */
@@ -124,7 +142,7 @@ export async function foundingSpots(): Promise<FoundingSpots | null> {
     ]);
     if (subscriptions.error || reservations.error || typeof subscriptions.count !== "number" || typeof reservations.count !== "number") return null;
     const taken = subscriptions.count + reservations.count;
-    return { limit: FOUNDING_TERMS.spots, taken, left: Math.max(0, FOUNDING_TERMS.spots - taken) };
+    return { limit: LEGACY_FOUNDING_SPOTS, taken, left: Math.max(0, LEGACY_FOUNDING_SPOTS - taken) };
   } catch {
     return null;
   }

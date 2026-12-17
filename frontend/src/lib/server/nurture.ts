@@ -1,11 +1,11 @@
 import { buildIssues, countIssues, problemCount } from "@/lib/check/issues";
-import { FREE_CHECK_ANCHOR, FOUNDING_TERMS } from "@/lib/founding";
+import { FREE_CHECK_ANCHOR } from "@/lib/founding";
 import type { Locale } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import { shareUrl } from "@/lib/waitlist";
 import { getCheck } from "./checks";
 import { db } from "./db";
-import { foundingSpots } from "./founding";
+import { foundingSpots, LEGACY_FOUNDING_SPOTS } from "./founding";
 import { escapeHtml, ownerEmail, sendEmail } from "./notify";
 import { NURTURE_MAIL, type Block, type FollowupContext, type Mail, type MailContext } from "./nurture-copy";
 import { sign, verifySignature } from "./request";
@@ -90,7 +90,7 @@ function context(row: NurtureRow, locale: Locale, kind: SendKind, spots: { left:
     referralUrl: row.ref_code ? shareUrl("copy", row.ref_code, pt) : null,
     flow: row.priority_flow,
     spotsLeft: spots.left,
-    spotsTotal: FOUNDING_TERMS.spots,
+    spotsTotal: LEGACY_FOUNDING_SPOTS,
   };
 }
 

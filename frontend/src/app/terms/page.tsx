@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
-import { FOUNDING_TERMS, FOUNDING_TERMS_ANCHOR } from "@/lib/founding";
-import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
+import Link from "next/link";
+import { BILLING_PATH, FOUNDING_TERMS, FOUNDING_TERMS_ANCHOR } from "@/lib/founding";
+import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Terms of service", alternates: { canonical: "/terms" } };
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of service" updated="December 11, 2026">
+    <LegalPage title="Terms of service" updated="December 17, 2026">
       <p>By using {SITE_NAME} you agree to these terms.</p>
       <h2>The service</h2>
       <p>
         {SITE_NAME} is building a verification product for applications built with AI coding tools: it is planned to run real user journeys in a browser and report broken flows and regressions. That product is in development
-        and not available yet. Today getpublishub.com offers Publishub Check (a free app check), Publishub Monitor (a daily check of public pages, in beta) and the Founding Customers plan described below.
+        and not available yet. Today getpublishub.com offers Publishub Check (a free app check) and Publishub Monitor (a paid, automated daily check of public pages), described below.
       </p>
       <h2>Acceptable use</h2>
       <ul>
@@ -25,43 +26,39 @@ export default function TermsPage() {
         The free app check opens the public pages of the URL you enter in an automated browser and reports what it observes. It doesn&apos;t log in, submit forms or test pages behind a login, so it can&apos;t find every
         problem, and a clean report doesn&apos;t guarantee that your app works. Results are provided &ldquo;as is&rdquo;.
       </p>
-      <h2>Publishub Monitor (beta)</h2>
+      <h2 id={FOUNDING_TERMS_ANCHOR}>Publishub Monitor (paid subscription)</h2>
       <p>
-        Publishub Monitor repeats the free app check on the same public pages about once a day, after you confirm by email, and emails you when a new problem shows up compared with the previous run. It has the
-        same limits as the free app check, it&apos;s free while in beta, and we may change or end the beta. Every email has a link to stop it, and you can stop it at any time.
+        Publishub Monitor repeats the free app check on the same public pages about once a day and emails you when a new problem shows up compared with the previous run. It is fully automated and has the same limits as
+        the free app check: public pages only, read-only, no login and no forms. It is a best-effort service, not a guarantee that your app works or that every problem is found.
       </p>
+      <ul>
+        <li>
+          <strong>Price and billing.</strong> If you subscribe, you are charged the price shown on our site and in checkout on the day you subscribe, and then monthly. Stripe, our payment processor, handles the payment. One
+          subscription covers up to 3 apps monitored with the same email.
+        </li>
+        <li>
+          <strong>Turning it on.</strong> If you subscribe from a check report, the monitor for that app turns on after payment. To add another app, run the free check and turn on the monitor with the same email.
+        </li>
+        <li>
+          <strong>Cancel anytime.</strong> Cancel yourself at <Link href={BILLING_PATH}>{SITE_URL.replace(/^https?:\/\//, "")}{BILLING_PATH}</Link>: we email you a secure link to the Stripe billing portal. Cancellation takes effect at the
+          end of the current billing period, and your monitors stop when the subscription ends. Your first payment is refundable on request within {FOUNDING_TERMS.refundDays} days of the charge.
+        </li>
+        <li>
+          <strong>Stopping alerts.</strong> Every alert email has a link to stop that monitor. Stopping a monitor doesn&apos;t cancel the subscription; cancel it at {BILLING_PATH}.
+        </li>
+        <li>
+          <strong>Changes.</strong> We may change the price for new subscribers. If we change it for existing subscribers, we will email you at least {FOUNDING_TERMS.noticeDays} days before, and you can cancel before then.
+        </li>
+        <li>
+          <strong>Earlier Founding Customers subscriptions and reservations.</strong> Subscriptions and reservations made under earlier models keep the terms in effect when they were made. If you reserved a spot (card
+          stored, $0 charged), you are charged nothing before we email you at least {FOUNDING_TERMS.noticeDays} days before a first charge, and you can cancel before then at no cost.
+        </li>
+      </ul>
       <h2>Waitlist (closed)</h2>
       <p>
         The early-access waitlist closed in December 2026. We no longer add people to it or send emails to it. If you joined, we keep your entry as described in the privacy policy, and you can ask us to delete it
         at any time.
       </p>
-      <h2 id={FOUNDING_TERMS_ANCHOR}>Founding Customers (Publishub for AI-generated code)</h2>
-      <p>
-        {SITE_NAME}&apos;s automated verification product for AI-generated code is in development and not available yet. Until it launches, Founding Customers get manual checks done by the founder, under these terms:
-      </p>
-      <ul>
-        <li>
-          <strong>The founding plan.</strong> If you subscribe, you are charged the founding price shown on our site and in checkout on the day you subscribe, and then monthly. Stripe, our payment processor, handles the payment.
-        </li>
-        <li>
-          <strong>What the plan includes before launch.</strong> The founder checks up to 5 flows of your app by hand, about once a week and after deploys you tell us about, on production or a preview URL, and emails you when
-          something breaks. These checks are best effort and read-only unless you give us a test account. They are not a guaranteed monitoring service. There are {FOUNDING_TERMS.spots} Founding Customer spots.
-        </li>
-        <li>
-          <strong>No immediate access to the automated product.</strong> We haven&apos;t set a launch date. When the automated product launches, it is included in your founding plan at the same price.
-        </li>
-        <li>
-          <strong>Cancel anytime.</strong> Cancel by emailing <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>; cancellation takes effect at the end of the current billing period. Your first payment is refundable on request
-          within {FOUNDING_TERMS.refundDays} days of the charge. If we ever stop doing the manual checks before the automated product launches, we will tell you and cancel your subscription.
-        </li>
-        <li>
-          <strong>Founding price.</strong> The founding price stays the same for as long as your Founding Customers subscription stays active. If you cancel and come back later, current prices apply.
-        </li>
-        <li>
-          <strong>Reservations made before December 2026.</strong> If you reserved a spot under the earlier model (card stored, $0 charged), nothing changes for you: you are charged nothing before launch, we email you at least{" "}
-          {FOUNDING_TERMS.noticeDays} days before your first charge, and you can cancel before then at no cost.
-        </li>
-      </ul>
       <h2>Discontinued accessibility scanner and its $49 reservation</h2>
       <p>
         {SITE_NAME} previously offered an accessibility scanner for online stores and a one-time $49 &ldquo;Founding plan&rdquo; reservation for it. That product has been discontinued and the reservation is no longer sold.

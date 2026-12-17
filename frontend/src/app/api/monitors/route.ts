@@ -1,7 +1,9 @@
 import { ConfigError, UUID_RE } from "@/lib/server/db";
 import { createMonitor } from "@/lib/server/monitors";
 import { clientIp, EMAIL_RE, errorJson, hashIp, json } from "@/lib/server/request";
-import { cleanText, crossSite, readJson } from "@/lib/server/waitlist";
+import { createSubscriptionCheckout } from "@/lib/server/subscription";
+import { SITE_URL } from "@/lib/site";
+import { cleanText, cleanUtm, crossSite, readJson } from "@/lib/server/waitlist";
 
 export const runtime = "nodejs";
 
@@ -9,9 +11,10 @@ export const runtime = "nodejs";
 const MIN_FILL_MS = 1200;
 
 /**
- * POST { checkId, token, email, locale?, elapsedMs, website } → { status: "pending" | "active", emailed }.
+ * POST { checkId, token, email, locale?, utm?, elapsedMs, website }
+ *   → { status: "payment_required", url } (sem assinatura: o Stripe Checkout; o webhook liga o monitor quando pagar)
+ *   → { status: "pending" | "active", emailed } (com a assinatura já ativa: confirma pelo link do e-mail).
  * Liga o monitor diário a partir de um relatório. Só do navegador que criou o teste (token = o de apagar o relatório).
- * Fica "pending" até a pessoa confirmar pelo link do e-mail.
  * Erros: 400, 403, 409 (limite de monitores), 429, 503, 500.
  */
 export async function POST(request: Request) {
@@ -33,6 +36,11 @@ export async function POST(request: Request) {
     if (result.status === "forbidden") return errorJson("You can only monitor an app from the browser that ran its check.", 403, "FORBIDDEN");
     if (result.status === "limit") return errorJson("This email already monitors 3 apps. Stop one to add another.", 409, "MONITOR_LIMIT");
     if (result.status === "rate_limited") return errorJson("Too many monitors from this network today. Please try again tomorrow.", 429, "RATE_LIMITED");
+    if (result.status === "payment_required") {
+      const utm = cleanUtm(body.utm);
+      const url = await createSubscriptionCheckout({ email, locale, utm, monitorId: result.monitorId, cancelUrl: `${SITE_URL}${locale === "pt" ? "/pt" : ""}/check/${checkId}` });
+      return json({ status: "payment_required", url }, 201);
+    }
     return json(result, result.status === "pending" ? 201 : 200);
   } catch (error) {
     if (error instanceof ConfigError) return errorJson("The monitor isn't available right now.", 503, "NOT_CONFIGURED");

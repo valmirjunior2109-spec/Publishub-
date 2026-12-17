@@ -1,60 +1,58 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { FaqItem } from "@/components/FaqList";
-import { FOUNDING_HOW_STEPS, FOUNDING_HOW_STEPS_PT, FOUNDING_PERKS_LAUNCH, FOUNDING_PERKS_LAUNCH_PT, FOUNDING_PERKS_NOW, FOUNDING_PERKS_NOW_PT, FOUNDING_TERMS } from "@/lib/founding";
+import { BILLING_PATH, FOUNDING_HOW_STEPS, FOUNDING_HOW_STEPS_PT, FOUNDING_PERKS_LAUNCH, FOUNDING_PERKS_LAUNCH_PT, FOUNDING_PERKS_NOW, FOUNDING_PERKS_NOW_PT, FOUNDING_TERMS } from "@/lib/founding";
 import type { Locale } from "@/lib/i18n";
 import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
 /**
- * Os textos da página do Founding Customers (/founding e /pt/founding). Desde dezembro de 2026 a validação é só
- * por cliente pagante: não há verificação grátis nem lista de espera.
- *   1. a pessoa assina (cobrada no dia; a primeira mensalidade é reembolsável a pedido);
- *   2. em até 48 horas o fundador combina os fluxos por e-mail e faz as verificações à mão, toda semana;
- *   3. o produto automático entra na mesma assinatura quando lançar, sem mudar o preço.
- * O produto automático ainda não existe e não tem data: a página diz isso, sem esconder.
+ * Os textos da página do Publishub Monitor (/founding e /pt/founding; o endereço ficou o mesmo dos Founding Customers).
+ * Desde 2026-12-17 a assinatura é 100% automática:
+ *   1. a pessoa faz o teste grátis e liga o monitor no relatório (ou assina aqui e liga depois, com o mesmo e-mail);
+ *   2. o Stripe cobra, o webhook liga o monitor, o agendamento diário roda o teste e manda e-mail quando algo novo quebra;
+ *   3. a pessoa cancela sozinha pelo portal do Stripe (/billing). Ninguém faz nada à mão.
  */
 
 const R = FOUNDING_TERMS.refundDays;
-const S = FOUNDING_TERMS.spots;
 
 const en = {
   meta: {
-    title: "Founding Customers: your critical flows checked by hand, every week",
-    description: `Know your sign-up broke before your users do. Your sign-up, login and checkout tested by hand every week, with a report and screenshots. ${S} founding spots.`,
+    title: "Publishub Monitor: your app checked every day, automatically",
+    description: "Know your app broke before your users do. Publishub checks your public pages every day and emails you only when something new breaks. US$ 19/month, cancel anytime.",
   },
   hero: {
-    eyebrow: "Founding Customers · Pre-launch",
-    title: "Know your sign-up broke before your users do.",
-    sub: "I test the flows that matter (sign-up, login, checkout) by hand every week and email you a report with screenshots when something breaks.",
-    primary: "Start weekly checks",
-    terms: ` starting today. Cancel anytime; your first payment is refundable on request within ${R} days.`,
-    subscribeLead: "Want to see what's included first?",
-    subscribeLink: "See the founding plan",
+    eyebrow: "Publishub Monitor",
+    title: "Know your app broke before your users do.",
+    sub: "Publishub checks your app's public pages every day and emails you only when something NEW breaks. Fully automatic: no calls, no setup, no terminal.",
+    primary: "Turn on daily monitoring",
+    terms: ` starting today. Cancel yourself anytime; your first payment is refundable on request within ${R} days.`,
+    subscribeLead: "Not sure yet?",
+    subscribeLink: "Run the free check first",
   },
   problem: {
     title: "The problem isn't writing code. It's knowing it still works.",
-    p1: "AI tools make building apps fast. But a change can compile, pass lint and tests, and still break sign-up, login, a form or checkout.",
-    p2: "For solo founders and small teams, there's no QA team to click through every journey after every change.",
+    p1: "AI tools make building apps fast. But a change can compile, pass lint and tests, and still break a page, a script or a link.",
+    p2: "For solo founders and small teams, there's no QA team to look at every page after every change.",
     p3: "In the end, the person who finds the problem is your user.",
   },
   how: {
     title: "How it works.",
     steps: [...FOUNDING_HOW_STEPS] as string[],
     questionsTitle: "Questions before you subscribe?",
-    questionsText: "Email me. I'll tell you honestly whether the plan fits your app.",
+    questionsText: "Email us and we'll answer.",
     email: SUPPORT_EMAIL,
   },
   plan: {
-    title: "The founding plan.",
-    lead: `For ${S} founding customers. You pay from the day you subscribe, and I keep checking every week until the automated product is ready.`,
-    nowTitle: "From the day you subscribe, done by me",
+    title: "The plan.",
+    lead: "One price, up to 3 apps monitored with the same email. You pay from the day you subscribe.",
+    nowTitle: "From the day you subscribe",
     nowItems: [...FOUNDING_PERKS_NOW] as string[],
-    launchTitle: `When ${SITE_NAME} launches, automated, same price`,
+    launchTitle: "In development, same price",
     launchItems: [...FOUNDING_PERKS_LAUNCH] as string[],
     per: "starting today",
-    subscribe: "Start weekly checks",
-    note: `Cancel anytime. Your first payment is refundable on request within ${R} days.`,
-    notYet: `The automated product is still in development, with no launch date yet. Until it's ready, I do the checks by hand. That's why there are only ${S} spots.`,
+    subscribe: "Turn on daily monitoring",
+    note: `Cancel yourself anytime at ${BILLING_PATH}. Your first payment is refundable on request within ${R} days.`,
+    notYet: "What it covers today: public pages, read-only, like the free check. Flows behind a login aren't covered yet, so the free check tells you exactly what the monitor will see.",
   },
   who: {
     title: "Who it's for.",
@@ -62,50 +60,49 @@ const en = {
   },
   founder: {
     photoAlt: `Valmir, founder of ${SITE_NAME}`,
-    title: "Who does the checks: me.",
+    title: "Who built it.",
     p1: "I'm Valmir, a solo founder in Salvador, Brazil. I build with the same AI tools you do, and I learned the hard way that “done” doesn't always mean “working”.",
-    p2: `Until ${SITE_NAME} is automated, I open your app, run your flows and tell you what broke. It doesn't scale, and that's the point: it's how I'll learn what the product needs to catch.`,
+    p2: `${SITE_NAME} runs on its own: the check, the daily runs, the alerts and the billing. You don't wait for anyone.`,
     sign: `Valmir, founder of ${SITE_NAME}`,
   },
   terms: {
     title: "The details",
     step1: (
       <>
-        <strong>Within 48 hours of subscribing</strong>, I email you to set up your flows: the URL, the flows that matter and a test login if needed. A call is optional.
+        <strong>The monitor turns on by itself</strong> after payment when you subscribe from a report. If you subscribe here, run the free check and turn on the monitor with the same email.
       </>
     ) as ReactNode,
     step2a: "The plan:",
-    step2b: ", charged today and then every month. Checks are done by hand until the automated product launches, then it's included at the same price.",
+    step2b: ", charged today and then every month, for up to 3 apps monitored with the same email.",
     step3: (
       <>
-        <strong>Cancel anytime</strong> by email. Your first payment is refundable on request within {R} days.
+        <strong>Cancel yourself anytime</strong> at <Link href={BILLING_PATH}>{BILLING_PATH}</Link>. Your first payment is refundable on request within {R} days.
       </>
     ) as ReactNode,
     full: "Full terms",
   },
   faqTitle: "Questions",
   faq: [
-    { q: "Is there a free trial?", a: `No. Your first payment is refundable on request within ${R} days, so you can try it without risk. For a free look at your public pages, run the automated check.` },
-    { q: "Do I need to book a call?", a: "No. Email is enough: after you subscribe, I'll ask for the URL, the flows and a test login if I need one. If you'd rather talk it through, reply and we'll book 20 minutes." },
-    { q: "Can you check a preview URL instead of production?", a: "Yes. For many AI-built apps the preview deploy is the only staging there is. Tell me which URL is current; if it's protected, a share link or bypass token is enough." },
-    { q: "When am I charged?", a: `On the day you subscribe, then monthly. Cancel anytime; your first payment is refundable on request within ${R} days.` },
-    { q: `Why only ${S} spots?`, a: `Because the weekly checks are manual until launch, and I do them myself. ${S} is how many apps I can check well every week.` },
+    { q: "Is there a free trial?", a: `The check itself is free: run it and you'll see exactly what the monitor looks at. The monitor is paid, and your first payment is refundable on request within ${R} days.` },
+    { q: "Do I need to talk to anyone?", a: "No. You run the check, turn on the monitor, pay by card and you're done. Alerts arrive by email." },
+    { q: "What does it check?", a: "Your public pages, read-only: pages that fail to load, HTTPS, JavaScript and console errors, failed requests, broken links, the mobile layout and speed. Every day it compares the result with the day before and emails you only about what's new." },
+    { q: "When am I charged?", a: `On the day you subscribe, then monthly. Cancel yourself anytime at ${BILLING_PATH}; your first payment is refundable on request within ${R} days.` },
+    { q: "How do I cancel?", a: `Go to ${BILLING_PATH}, enter your email and open the link we send you. Cancel in two clicks. Your monitors keep running until the end of the period you paid for.` },
     {
-      q: "When will the automated checks be available?",
+      q: "Does it check sign-up, login or checkout?",
       a: (
         <>
-          We&apos;re still building them, and there&apos;s no launch date yet. Founding customers get them at the same price when they launch. For public pages, something is available now: run a{" "}
-          <Link href="/check">free automated check</Link>.
+          Not yet. Flows behind a login are in development and will be included at the same price. Today the monitor covers what the <Link href="/check">free check</Link> covers.
         </>
       ),
     },
-    { q: "Does Publishub fix code?", a: "Not yet. Today it shows what broke, with steps to reproduce, and you or your agent fix it. Fixes in a chat (upload the file, get it back with only the broken part changed) are on the roadmap." },
-    { q: "Does Publishub check security?", a: "Not yet. Security checks for the most common problems in AI-built apps (exposed keys, databases anyone can read, unprotected routes) are in development, only for apps whose owner verifies them. It won't be a full security audit." },
+    { q: "Does Publishub fix code?", a: "No. It shows what broke, with the details to reproduce it, and you or your agent fix it." },
+    { q: "Does Publishub check security?", a: "Not yet. It won't be a full security audit." },
   ] as FaqItem[],
   final: {
     title: "Ship with more confidence.",
-    primary: "Start weekly checks",
-    check: "Or run the automated check of your public pages",
+    primary: "Turn on daily monitoring",
+    check: "Or run the free check of your public pages",
   },
 };
 
@@ -113,42 +110,42 @@ export type FoundingCopy = typeof en;
 
 const pt: FoundingCopy = {
   meta: {
-    title: "Founding Customers: seus fluxos críticos verificados à mão, toda semana",
-    description: `Saiba que seu cadastro quebrou antes dos seus usuários. Cadastro, login e checkout testados à mão toda semana, com relatório e prints. ${S} vagas de fundador.`,
+    title: "Publishub Monitor: seu app verificado todo dia, automaticamente",
+    description: "Saiba que seu app quebrou antes dos seus usuários. A Publishub verifica suas páginas públicas todo dia e te avisa por e-mail só quando algo novo quebra. US$ 19/mês, cancele quando quiser.",
   },
   hero: {
-    eyebrow: "Founding Customers · Pré-lançamento",
-    title: "Saiba que seu cadastro quebrou antes dos seus usuários.",
-    sub: "Eu testo à mão, toda semana, os fluxos que importam (cadastro, login, checkout) e te mando um relatório com prints quando algo quebra.",
-    primary: "Começar a verificação semanal",
-    terms: ` a partir de hoje. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
-    subscribeLead: "Quer ver o que está incluído antes?",
-    subscribeLink: "Ver o plano de fundador",
+    eyebrow: "Publishub Monitor",
+    title: "Saiba que seu app quebrou antes dos seus usuários.",
+    sub: "A Publishub verifica as páginas públicas do seu app todo dia e te avisa por e-mail só quando algo NOVO quebra. Tudo automático: sem call, sem configuração, sem terminal.",
+    primary: "Ligar o monitor diário",
+    terms: ` a partir de hoje. Cancele sozinho quando quiser; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+    subscribeLead: "Ainda em dúvida?",
+    subscribeLink: "Faça o teste grátis antes",
   },
   problem: {
     title: "O problema não é escrever código. É saber se ele continua funcionando.",
-    p1: "Ferramentas de IA aceleram a criação de apps. Mas uma mudança pode compilar, passar no lint e nos testes, e ainda quebrar cadastro, login, formulário ou checkout.",
-    p2: "Para fundadores solo e times pequenos, não existe um time de QA para clicar em todas as jornadas depois de cada mudança.",
+    p1: "Ferramentas de IA aceleram a criação de apps. Mas uma mudança pode compilar, passar no lint e nos testes, e ainda quebrar uma página, um script ou um link.",
+    p2: "Para fundadores solo e times pequenos, não existe um time de QA para olhar cada página depois de cada mudança.",
     p3: "No fim, quem descobre o problema é o usuário.",
   },
   how: {
     title: "Como funciona.",
     steps: [...FOUNDING_HOW_STEPS_PT] as string[],
     questionsTitle: "Dúvidas antes de assinar?",
-    questionsText: "Me mande um e-mail. Eu digo com sinceridade se o plano serve para o seu app.",
+    questionsText: "Mande um e-mail que a gente responde.",
     email: SUPPORT_EMAIL,
   },
   plan: {
-    title: "O plano de fundador.",
-    lead: `Para ${S} founding customers. Você paga a partir do dia em que assina, e eu continuo verificando toda semana até o produto automático ficar pronto.`,
-    nowTitle: "A partir do dia em que você assina, feito por mim",
+    title: "O plano.",
+    lead: "Um preço, até 3 apps monitorados com o mesmo e-mail. Você paga a partir do dia em que assina.",
+    nowTitle: "A partir do dia em que você assina",
     nowItems: [...FOUNDING_PERKS_NOW_PT] as string[],
-    launchTitle: `Quando a ${SITE_NAME} lançar, automático, mesmo preço`,
+    launchTitle: "Em desenvolvimento, mesmo preço",
     launchItems: [...FOUNDING_PERKS_LAUNCH_PT] as string[],
     per: "a partir de hoje",
-    subscribe: "Começar a verificação semanal",
-    note: `Cancele quando quiser. A primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
-    notYet: `O produto automático ainda está em desenvolvimento, sem data de lançamento. Até ele ficar pronto, eu faço as verificações à mão. Por isso são só ${S} vagas.`,
+    subscribe: "Ligar o monitor diário",
+    note: `Cancele sozinho quando quiser em ${BILLING_PATH}. A primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+    notYet: "O que cobre hoje: páginas públicas, só leitura, como o teste grátis. Fluxos com login ainda não entram, então o teste grátis mostra exatamente o que o monitor vai ver.",
   },
   who: {
     title: "Para quem é.",
@@ -156,50 +153,49 @@ const pt: FoundingCopy = {
   },
   founder: {
     photoAlt: `Valmir, fundador da ${SITE_NAME}`,
-    title: "Quem faz as verificações: eu.",
+    title: "Quem construiu.",
     p1: "Sou o Valmir, fundador solo em Salvador. Construo com as mesmas ferramentas de IA que você e aprendi do jeito difícil que “pronto” nem sempre quer dizer “funcionando”.",
-    p2: `Até a ${SITE_NAME} ser automática, eu abro seu app, rodo seus fluxos e te conto o que quebrou. Não escala, e é de propósito: é assim que vou aprender o que o produto precisa pegar.`,
+    p2: `A ${SITE_NAME} roda sozinha: o teste, as verificações diárias, os alertas e a cobrança. Você não espera ninguém.`,
     sign: `Valmir, fundador da ${SITE_NAME}`,
   },
   terms: {
     title: "Os detalhes",
     step1: (
       <>
-        <strong>Em até 48 horas depois de assinar</strong>, eu te mando um e-mail para combinar seus fluxos: a URL, os fluxos que importam e um login de teste, se precisar. A call é opcional.
+        <strong>O monitor liga sozinho</strong> depois do pagamento quando você assina a partir de um relatório. Se assinar aqui, faça o teste grátis e ligue o monitor com o mesmo e-mail.
       </>
     ) as ReactNode,
     step2a: "O plano:",
-    step2b: ", cobrado hoje e depois todo mês. As verificações são feitas à mão até o produto automático lançar; depois, ele entra no mesmo preço.",
+    step2b: ", cobrado hoje e depois todo mês, para até 3 apps monitorados com o mesmo e-mail.",
     step3: (
       <>
-        <strong>Cancele quando quiser</strong> por e-mail. A primeira mensalidade é reembolsável a pedido em até {R} dias.
+        <strong>Cancele sozinho quando quiser</strong> em <Link href={`/pt${BILLING_PATH}`}>{BILLING_PATH}</Link>. A primeira mensalidade é reembolsável a pedido em até {R} dias.
       </>
     ) as ReactNode,
     full: "Termos completos (em inglês)",
   },
   faqTitle: "Dúvidas",
   faq: [
-    { q: "Tem período grátis?", a: `Não. A primeira mensalidade é reembolsável a pedido em até ${R} dias, então dá para experimentar sem risco. Para olhar suas páginas públicas de graça, faça o teste automático.` },
-    { q: "Preciso marcar uma call?", a: "Não. E-mail basta: depois que você assina, eu peço a URL, os fluxos e um login de teste, se precisar. Se preferir conversar, responda e marcamos 20 minutos." },
-    { q: "Dá para verificar uma URL de preview em vez da produção?", a: "Dá. Para muitos apps feitos com IA, o preview é o único staging que existe. Me diga qual URL está valendo; se ela for protegida, um link de compartilhamento ou token de acesso basta." },
-    { q: "Quando eu sou cobrado?", a: `No dia em que você assina, e depois todo mês. Cancele quando quiser; a primeira mensalidade é reembolsável a pedido em até ${R} dias.` },
-    { q: `Por que só ${S} vagas?`, a: `Porque as verificações semanais são manuais até o lançamento, e sou eu que faço. ${S} é quantos apps consigo verificar bem toda semana.` },
+    { q: "Tem período grátis?", a: `O teste em si é grátis: faça e veja exatamente o que o monitor olha. O monitor é pago, e a primeira mensalidade é reembolsável a pedido em até ${R} dias.` },
+    { q: "Preciso falar com alguém?", a: "Não. Você faz o teste, liga o monitor, paga no cartão e pronto. Os alertas chegam por e-mail." },
+    { q: "O que ele verifica?", a: "Suas páginas públicas, só leitura: páginas que não carregam, HTTPS, erros de JavaScript e do console, requisições que falham, links quebrados, o layout no celular e a velocidade. Todo dia ele compara com o dia anterior e te avisa só do que é novo." },
+    { q: "Quando eu sou cobrado?", a: `No dia em que você assina, e depois todo mês. Cancele sozinho quando quiser em ${BILLING_PATH}; a primeira mensalidade é reembolsável a pedido em até ${R} dias.` },
+    { q: "Como eu cancelo?", a: `Entre em ${BILLING_PATH}, digite seu e-mail e abra o link que mandamos. Cancela em dois cliques. Os monitores seguem até o fim do período já pago.` },
     {
-      q: "Quando a verificação automática estará disponível?",
+      q: "Ele verifica cadastro, login ou checkout?",
       a: (
         <>
-          Ainda estamos construindo, e não há data de lançamento. Founding customers recebem no mesmo preço quando lançar. Para as páginas públicas, já existe algo hoje: faça um{" "}
-          <Link href="/pt/check">teste automático grátis</Link>.
+          Ainda não. Fluxos com login estão em desenvolvimento e entram no mesmo preço. Hoje o monitor cobre o que o <Link href="/pt/check">teste grátis</Link> cobre.
         </>
       ),
     },
-    { q: "A Publishub corrige código?", a: "Ainda não. Hoje ela mostra o que quebrou, com os passos para reproduzir, e quem corrige é você ou seu agente. A correção no chat (você envia o arquivo e recebe ele de volta só com a parte quebrada alterada) está no roadmap." },
-    { q: "A Publishub verifica segurança?", a: "Ainda não. A verificação dos problemas de segurança mais comuns em apps feitos com IA (chaves expostas, banco que qualquer pessoa lê, rotas sem proteção) está em desenvolvimento, só para apps verificados pelo dono. Não vai ser uma auditoria completa de segurança." },
+    { q: "A Publishub corrige código?", a: "Não. Ela mostra o que quebrou, com os detalhes para reproduzir, e quem corrige é você ou seu agente." },
+    { q: "A Publishub verifica segurança?", a: "Ainda não. Não vai ser uma auditoria completa de segurança." },
   ],
   final: {
     title: "Publique com mais confiança.",
-    primary: "Começar a verificação semanal",
-    check: "Ou faça o teste automático das suas páginas públicas",
+    primary: "Ligar o monitor diário",
+    check: "Ou faça o teste grátis das suas páginas públicas",
   },
 };
 

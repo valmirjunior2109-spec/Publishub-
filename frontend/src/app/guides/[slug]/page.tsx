@@ -128,12 +128,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             Stop checking by hand after every AI change
           </h2>
           <p className="mt-3 text-muted">
-            {SITE_NAME} is building the full version: your sign-up, login and checkout journeys, run in a real browser after every deploy and compared with the last version that worked. It&apos;s in
-            development. Until it launches, Founding Customers get those flows checked by hand every week (paid plan).
+            The {SITE_NAME} Monitor checks your app&apos;s public pages every day in a real browser, automatically, and emails you only when something new breaks. US$ 19/month, cancel yourself
+            anytime.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={FOUNDING_PATH} data-cta={`${guide.source}_founding`} className={buttonClasses("primary", "lg")}>
-              Get your flows checked every week
+              See the Monitor
             </Link>
           </div>
         </section>

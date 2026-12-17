@@ -10,64 +10,61 @@ export const FOUNDING_CUSTOMERS_PRODUCT = "founding_customers";
 export const DEFAULT_FOUNDING_CUSTOMERS_PRICE_ID = "price_1UaLsA2cdYlX3v8aM3XWVcLT";
 
 /**
- * Os termos do Founding Customers, num lugar só (o card, o Checkout, a página de sucesso e /terms leem daqui).
- * Desde dezembro de 2026: sem verificação grátis nem lista de espera. Quem assina paga a mensalidade a partir do dia
- * em que assina, e a primeira mensalidade pode ser reembolsada a pedido em até REFUND_DAYS dias.
- * noticeDays vale só para as reservas do modelo anterior (cartão guardado, US$ 0 até o lançamento): elas são
- * avisadas pelo menos NOTICE_DAYS dias antes da primeira cobrança.
- *
- * spots: quantas vagas de Founding Customer existem. O serviço é manual até o produto automático lançar, então o
- * limite é real: /api/founding/spots conta assinaturas ativas (e reservas antigas) e o checkout recusa quando acabam.
+ * Os termos da assinatura (o card, o Checkout, a página de sucesso e /terms leem daqui).
+ * Desde 2026-12-17 a assinatura é o Publishub Monitor: verificação diária automática das páginas públicas, com alerta
+ * por e-mail quando algo novo quebra. Nada é feito à mão, então não há limite de vagas. Cobrada no dia em que assina;
+ * a primeira mensalidade é reembolsável em até refundDays dias, pedindo pelo portal ou por e-mail.
+ * noticeDays vale só para as reservas do modelo anterior (cartão guardado, US$ 0 até o lançamento).
  */
-export const FOUNDING_TERMS = { noticeDays: 7, refundDays: 14, spots: 10 } as const;
+export const FOUNDING_TERMS = { noticeDays: 7, refundDays: 14 } as const;
 export const FOUNDING_TERMS_ANCHOR = "founding-customers";
 
+/** Onde o assinante cancela, troca o cartão e vê as faturas sozinho (portal do Stripe, link por e-mail). */
+export const BILLING_PATH = "/billing";
+
 /**
- * O funil do Founding Customers, em três partes (dezembro de 2026, depois dos comentários no Indie Hackers):
- *   1. FOUNDING_HOW_STEPS: o que acontece depois de assinar. O fundador combina os fluxos por e-mail em até
- *      48 horas e manda o primeiro relatório com prints; depois, toda semana.
- *   2. FOUNDING_PERKS_NOW: o que a assinatura dá a partir do dia em que a pessoa assina (cobrada já, não "no lançamento").
- *   3. FOUNDING_PERKS_LAUNCH: o produto automático, que entra na mesma assinatura quando lançar.
+ * O funil do Monitor, em três partes:
+ *   1. FOUNDING_HOW_STEPS: do teste grátis ao monitor ligado, sem ninguém no meio.
+ *   2. FOUNDING_PERKS_NOW: o que a assinatura dá a partir do dia em que a pessoa assina.
+ *   3. FOUNDING_PERKS_LAUNCH: o que está em desenvolvimento e entra no mesmo preço (sem data).
  * O card da home e a página /founding leem daqui.
  */
 export const FOUNDING_HOW_STEPS = [
-  "You subscribe. Within 48 hours I email you to set up the flows that matter most. A call is optional.",
-  "I test those flows by hand on your live app, or on a preview URL if you prefer.",
-  "You get a report with screenshots of every step, then a new check every week and an email whenever something breaks.",
+  "Run the free check on your app's URL. It takes about a minute and gives you a report.",
+  "On the report, turn on the daily monitor with your email and pay by card through Stripe.",
+  "Every day Publishub re-runs the check and emails you only when something NEW breaks.",
 ] as const;
 
 export const FOUNDING_HOW_STEPS_PT = [
-  "Você assina. Em até 48 horas eu te mando um e-mail para combinar os fluxos que mais importam. A call é opcional.",
-  "Eu testo esses fluxos à mão no seu app em produção, ou numa URL de preview, se preferir.",
-  "Você recebe um relatório com prints de cada passo, depois uma nova verificação toda semana e um e-mail sempre que algo quebrar.",
+  "Faça o teste grátis na URL do seu app. Leva cerca de um minuto e gera um relatório.",
+  "No relatório, ligue o monitor diário com seu e-mail e pague no cartão pelo Stripe.",
+  "Todo dia a Publishub roda o teste de novo e te avisa por e-mail só quando algo NOVO quebra.",
 ] as const;
 
 export const FOUNDING_PERKS_NOW = [
-  "Up to 5 critical flows re-checked by hand every week, on production or a preview URL",
-  "A re-check after any deploy you tell me about",
-  "An email from me when something breaks, with screenshots and steps to reproduce",
-  "The founding price, locked for as long as you stay",
+  "Your public pages checked automatically every day: pages that fail, broken links, JavaScript errors and failed requests",
+  "An email only when a NEW problem shows up, compared with the previous day",
+  "Up to 3 apps monitored with the same email, on one subscription",
+  "Cancel yourself anytime, in two clicks, from the billing page",
 ] as const;
 
 export const FOUNDING_PERKS_NOW_PT = [
-  "Até 5 fluxos críticos verificados à mão toda semana, em produção ou numa URL de preview",
-  "Uma nova verificação depois de cada deploy que você me avisar",
-  "Um e-mail meu quando algo quebrar, com prints e os passos para reproduzir",
-  "O preço de fundador, travado enquanto você continuar",
+  "Suas páginas públicas verificadas automaticamente todo dia: páginas que falham, links quebrados, erros de JavaScript e requisições que falham",
+  "Um e-mail só quando aparece um problema NOVO, comparado com o dia anterior",
+  "Até 3 apps monitorados com o mesmo e-mail, numa assinatura só",
+  "Cancele sozinho quando quiser, em dois cliques, na página de assinatura",
 ] as const;
 
 export const FOUNDING_PERKS_LAUNCH = [
-  "Hourly automated checks on your live app, read-only by default",
-  "An alert when a flow breaks, only after it fails twice in a row",
+  "Flows behind a login (sign-up, login, checkout) run by a test account",
+  "More frequent checks, read-only by default",
   "Each run compared with your last working version",
-  "No terminal or CI needed: works for Lovable, Bolt and v0 apps too",
 ] as const;
 
 export const FOUNDING_PERKS_LAUNCH_PT = [
-  "Verificação automática de hora em hora no app em produção, só leitura por padrão",
-  "Um alerta quando um fluxo quebra, só depois de falhar duas vezes seguidas",
+  "Fluxos com login (cadastro, login, checkout) rodados com uma conta de teste",
+  "Verificações mais frequentes, só leitura por padrão",
   "Cada execução comparada com a última versão que funcionava",
-  "Sem terminal nem CI: funciona também para apps feitos no Lovable, Bolt e v0",
 ] as const;
 
 /** A âncora de "Como funciona" na página /founding (o nome antigo, "free-check", segue valendo em links antigos). */

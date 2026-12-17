@@ -133,11 +133,11 @@ export default async function PlatformCheckerPage({ params }: { params: Promise<
             A free check sees your app once. Your next prompt can break it again.
           </h2>
           <p className="mt-3 max-w-2xl text-muted">
-            {SITE_NAME} is building the full version: your sign-up, login and checkout journeys, checked in a real browser after every change, compared with the last version that worked. Until it launches, Founding Customers get those flows checked by hand every week (paid plan).
+            The {SITE_NAME} Monitor runs the check every day on your live app, automatically, and emails you only when something new breaks. US$ 19/month, cancel yourself anytime.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={FOUNDING_PATH} data-cta={`platform_${platform.slug}_founding`} className={buttonClasses("primary", "lg")}>
-              Get your flows checked every week
+              See the Monitor
             </Link>
           </div>
         </div>
