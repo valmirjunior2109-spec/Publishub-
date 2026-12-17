@@ -25,8 +25,8 @@ const COPY = {
       { href: "/#faq", label: "FAQ", cta: "nav_faq" },
     ],
     main: "Main",
-    join: "Fix my app",
-    joinShort: "Fix my app",
+    join: "Check my app free",
+    joinShort: "Free check",
     logo: `${SITE_NAME} early access`,
     switchLabel: "Ver em português",
     switchShort: "PT",
@@ -42,8 +42,8 @@ const COPY = {
       { href: "/#faq", label: "Dúvidas", cta: "nav_faq" },
     ],
     main: "Principal",
-    join: "Consertar meu app",
-    joinShort: "Consertar",
+    join: "Testar meu app grátis",
+    joinShort: "Testar grátis",
     logo: `${SITE_NAME}, acesso antecipado`,
     switchLabel: "View in English",
     switchShort: "EN",
@@ -139,9 +139,8 @@ export function WaitlistHeader() {
             {t.switchShort}
           </Link>
           <ThemeToggle />
-          {/* desde o pivô de dezembro de 2026, o botão principal leva ao conserto pago (/fix); o teste grátis fica no menu */}
           {/* em telas bem estreitas (320 px) o texto longo não cabe ao lado da marca: vira a versão curta, com o mesmo nome acessível */}
-          <Link href={localePath(locale, "/fix")} data-cta="nav_fix_cta" aria-label={t.join} className={buttonClasses("primary", "md")}>
+          <Link href={localePath(locale, "/check")} data-cta="nav_check_cta" aria-label={t.join} className={buttonClasses("primary", "md")}>
             <span className="min-[420px]:hidden">{t.joinShort}</span>
             <span className="hidden min-[420px]:inline">{t.join}</span>
           </Link>

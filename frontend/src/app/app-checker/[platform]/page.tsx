@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FIX_PATH, FIX_TERMS, formatFixPrice } from "@/lib/fix";
+import { FOUNDING_PATH } from "@/lib/founding";
 import { notFound } from "next/navigation";
 import { AlertTriangle, EyeOff, MousePointerClick, ShieldCheck, Trash2 } from "lucide-react";
 import { CheckForm } from "@/components/check/CheckForm";
@@ -130,15 +130,14 @@ export default async function PlatformCheckerPage({ params }: { params: Promise<
       <section aria-labelledby="next-heading" className="container-page py-14 sm:py-20">
         <div className="rounded-md border border-line-strong bg-card p-6 sm:p-10">
           <h2 id="next-heading" className="max-w-2xl text-2xl font-bold sm:text-3xl">
-            Your {platform.name} app is broken? I&apos;ll fix it.
+            A free check sees your app once. Your next prompt can break it again.
           </h2>
           <p className="mt-3 max-w-2xl text-muted">
-            Send me your app&apos;s URL and what&apos;s broken: a blank screen, a login or a checkout that stopped working. I fix it within {FIX_TERMS.hours} hours for {formatFixPrice()}, as a pull
-            request or exact steps. If I can&apos;t fix it, you get a full refund.
+            {SITE_NAME} is building the full version: your sign-up, login and checkout journeys, checked in a real browser after every change, compared with the last version that worked. Until it launches, Founding Customers get those flows checked by hand every week (paid plan).
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`${FIX_PATH}?from=platform_${platform.slug}`} data-cta={`platform_${platform.slug}_fix`} className={buttonClasses("primary", "lg")}>
-              Fix my app
+            <Link href={FOUNDING_PATH} data-cta={`platform_${platform.slug}_founding`} className={buttonClasses("primary", "lg")}>
+              Get your flows checked every week
             </Link>
           </div>
         </div>
