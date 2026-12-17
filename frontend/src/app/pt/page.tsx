@@ -4,7 +4,7 @@ import { HOME_COPY } from "@/content/home";
 import { SITE_NAME } from "@/lib/site";
 
 const t = HOME_COPY.pt.meta;
-const ogTitle = `${SITE_NAME}: Construa com IA. Publique com confiança.`;
+const ogTitle = `${SITE_NAME}: saiba que seu app feito com IA quebrou antes dos seus usuários`;
 
 export const metadata: Metadata = {
   title: { absolute: `${SITE_NAME}: ${t.title}` },

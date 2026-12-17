@@ -5,8 +5,8 @@ import { SITE_NAME } from "@/lib/site";
 import { WAITLIST_PATH } from "@/lib/waitlist";
 
 const t = HOME_COPY.en.meta;
-// a prévia de link diz o posicionamento ("Build with AI. Ship with confidence.") e a descrição, o que o produto faz
-const ogTitle = `${SITE_NAME}: Build with AI. Ship with confidence.`;
+// a prévia de link diz a promessa (saber que o app quebrou antes dos usuários) e a descrição, o que o produto faz
+const ogTitle = `${SITE_NAME}: know your AI-built app broke before your users do`;
 
 export const metadata: Metadata = {
   title: { absolute: `${SITE_NAME}: ${t.title}` },

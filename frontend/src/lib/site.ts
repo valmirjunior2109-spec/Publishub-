@@ -6,15 +6,15 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://ge
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "copilot@getpublishub.com";
 
 /** A descrição padrão (metadata, Open Graph e X) das páginas que não têm a própria. */
-export const SITE_DESCRIPTION = "Publishub tests apps built with AI coding tools in a real browser and finds broken pages, failed requests and JavaScript crashes before your users do. Free check and daily monitor of your public pages; automated tests of login flows in development.";
+export const SITE_DESCRIPTION = "Publishub tells you your AI-built app broke before your users do. A free check opens your app in a real browser and finds broken pages, failed requests and JavaScript crashes; the Monitor (US$ 19/month) runs it every day and emails you when something new breaks.";
 
 /**
  * A frase que acompanha o nome. "Publishub" sozinho não diz o que o produto faz (lembra "publicar conteúdo"),
  * então o nome aparece com esta frase onde a pessoa ainda não conhece a marca: rodapé, prévias de link, llms.txt.
  */
 export const SITE_TAGLINE = {
-  en: "Check that your AI-built app still works, before your users do.",
-  pt: "Verifique se o seu app feito com IA continua funcionando, antes dos seus usuários.",
+  en: "Know your AI-built app broke before your users do.",
+  pt: "Saiba que seu app feito com IA quebrou antes dos seus usuários.",
 } as const;
 
 /**

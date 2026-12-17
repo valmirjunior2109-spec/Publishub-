@@ -4,12 +4,10 @@ import {
   Bot,
   Box,
   Check,
-  Cloud,
   Database,
   FileSearch,
   Globe,
   KeyRound,
-  LayoutDashboard,
   MousePointerClick,
   Plug,
   ScanSearch,
@@ -36,12 +34,12 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 /**
  * A home nos dois idiomas: a estrutura é a mesma, os textos vêm de content/home.tsx.
  *
- * A história, na ordem: o hero (a promessa, com uma tela escura do produto como imagem), os quatro passos, o sistema
- * Agent / Cloud / Workbench, privacidade, o que está disponível, preços, dúvidas e o convite final (a lista de acesso
- * pago e o teste grátis).
+ * A história, na ordem: o hero (a promessa, com uma ilustração do Monitor), os quatro passos, privacidade, o que está
+ * disponível, preços, dúvidas e o convite final (o Monitor e o teste grátis).
  *
- * Desde dezembro de 2026 não há lista de espera: a ação principal é o plano pago (Publishub Monitor, automático), porque a
- * validação é por cliente pagante. O teste grátis (#start) continua na página para quem quer usar o que já existe. As âncoras #how-it-works, #pricing, #faq e
+ * Posicionamento (2026-12-17, docs/marca/posicionamento.md): saiba que seu app quebrou antes dos seus usuários. O hero
+ * leva ao teste grátis (#start), que é a porta de entrada; o que se vende é o Publishub Monitor (US$ 19/mês,
+ * automático), ligado no relatório do teste ou assinado em #pricing. As âncoras #how-it-works, #pricing, #faq e
  * #early-access continuam existindo: o cabeçalho e links antigos (README do stillworks, guias, posts) apontam para elas.
  */
 
@@ -49,7 +47,6 @@ const START_ANCHOR = "start";
 const EARLY_ACCESS_ANCHOR = "early-access";
 const HOW_ANCHOR = "how-it-works";
 const STEP_ICONS = [Plug, ScanSearch, MousePointerClick, FileSearch];
-const SYSTEM_ICONS = [Bot, Cloud, LayoutDashboard];
 const PRIVACY_ICONS = [KeyRound, ShieldCheck, Box, Database];
 const TOOLS = ["Claude Code", "Cursor", "Lovable", "Replit", "Bolt", "v0"];
 
@@ -58,11 +55,6 @@ const STATUS_STYLE = [
   { tone: "text-warning", border: "border-warning", dot: "bg-warning" },
   { tone: "text-muted", border: "border-line-strong", dot: "bg-line-strong" },
 ];
-const PART_STATUS = {
-  available: "border-success text-success",
-  partial: "border-warning text-warning",
-  planned: "border-line-strong text-muted",
-} as const;
 
 /** O h1 com um trecho em amarelo (se o trecho não estiver no texto, o h1 sai sem marca). */
 function markPhrase(text: string, mark: string) {
@@ -253,7 +245,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.hero.description}
             </p>
             <div className="enter mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start" style={enter(260)}>
-              <a href={`#${EARLY_ACCESS_ANCHOR}`} data-cta="hero_founding" className={buttonClasses("primary", "lg")}>
+              <a href={startHref} data-cta="hero_free_check" className={buttonClasses("primary", "lg")}>
                 {t.hero.ctaPrimary}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </a>
@@ -263,7 +255,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             <p className="enter mt-6 text-[15px] text-muted" style={enter(320)}>
               <span className="font-semibold text-success">{t.hero.liveLead}</span> {t.hero.liveText}{" "}
-              <a href={startHref} data-cta="hero_free_check" className="font-semibold text-accent">
+              <a href={`#${PRICING_ANCHOR}`} data-cta="hero_monitor" className="font-semibold text-accent">
                 {t.hero.liveLink}
               </a>
             </p>
@@ -315,42 +307,6 @@ export function HomePage({ locale }: { locale: Locale }) {
           <PixelIcon name="pass" size={14} className="mt-1 shrink-0 text-success" />
           {t.how.today}
         </p>
-      </section>
-
-      {/* ---------- 3. Agent, Cloud e Workbench: um sistema conectado ---------- */}
-      <section id="platform" aria-labelledby="system-heading" className="border-y border-line bg-surface">
-        <div className="container-page py-20 sm:py-28">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">{t.system.eyebrow}</p>
-            <h2 id="system-heading" className={H2}>
-              {t.system.title}
-            </h2>
-            <p className="mt-4 text-lg text-muted">{t.system.sub}</p>
-          </Reveal>
-          <ul className="system-grid mt-12 grid gap-4 lg:grid-cols-3 lg:gap-8">
-            {t.system.parts.map(({ name, tagline, text, status, today }, index) => {
-              const Icon = SYSTEM_ICONS[index];
-              return (
-                <Reveal as="li" key={name} delay={index * 70} className={cn("system-node relative flex flex-col rounded-md border bg-card p-6", index === 0 ? "border-2 border-action" : "border-line")}>
-                  <div className="flex items-center justify-between gap-3">
-                    <span aria-hidden="true" className={cn("inline-flex h-11 w-11 items-center justify-center rounded-lg", index === 0 ? "bg-action text-on-action" : "border border-line bg-surface text-accent")}>
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-bold", PART_STATUS[status])}>{t.system.statusLabel[status]}</span>
-                  </div>
-                  <h3 className="mt-5 text-2xl font-bold">
-                    {SITE_NAME} {name}
-                  </h3>
-                  <p className="mt-2 text-lg font-semibold text-accent">{tagline}</p>
-                  <p className="mt-3 text-[15px] text-muted">{text}</p>
-                  <p className="mt-auto border-t border-line pt-4 text-[14px]">
-                    <span className="font-bold">{t.system.todayLabel}:</span> <span className="text-muted">{today}</span>
-                  </p>
-                </Reveal>
-              );
-            })}
-          </ul>
-        </div>
       </section>
 
       {/* ---------- 4. privacidade: só o que o código faz de verdade ---------- */}

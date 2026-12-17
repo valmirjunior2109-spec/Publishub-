@@ -8,9 +8,8 @@ import type { Locale } from "@/lib/i18n";
  * Os textos da home nos dois idiomas. A estrutura (seções, ícones, componentes) fica em components/home/HomePage.tsx;
  * aqui só o que se lê.
  *
- * Posicionamento (dezembro de 2026): "AI builds software. Publishub makes it reliable." A Publishub é um agente de
- * qualidade de software para quem constrói com IA. O Agent é o produto principal, o Cloud roda os testes e guarda o
- * contexto ao longo do tempo, e o Workbench é onde a pessoa trabalha com eles.
+ * Posicionamento (2026-12-17, docs/marca/posicionamento.md): "Saiba que seu app feito com IA quebrou antes dos seus
+ * usuários." O teste grátis traz a pessoa; o Publishub Monitor (US$ 19/mês, automático) é o que ela compra.
  *
  * Regra de honestidade: "disponível" só o que roda hoje neste repositório:
  *   - o teste grátis das páginas públicas (lib/check/run.ts), com o relatório para o agente e o "testar de novo";
@@ -19,7 +18,7 @@ import type { Locale } from "@/lib/i18n";
  *   - o stillworks (CLI e servidor MCP, open source).
  * O pago é o Publishub Monitor (US$ 19/mês, automático, sem trabalho manual): o monitor diário das páginas públicas.
  * Login e checkout automáticos, monitoramento contínuo de jornadas e a checagem de falhas comuns de segurança estão
- * em desenvolvimento. Workbench, integração com GitHub/repositório e correções autônomas são planejados.
+ * em desenvolvimento. Integração com GitHub/repositório e correções sugeridas são planejadas.
  * Nada de depoimento, número de clientes, estatística ou certificação. A tela do hero é uma ilustração e diz isso.
  */
 
@@ -27,119 +26,89 @@ const R = FOUNDING_TERMS.refundDays;
 
 const en = {
   meta: {
-    title: "AI software testing agent for apps built with AI",
+    title: "Know your AI-built app broke before your users do",
     description:
-      "Publishub is an autonomous software quality agent. It tests your app in a real browser, runs real user journeys like sign-up and finds crashes, failed requests and broken pages.",
+      "Publishub checks your AI-built app in a real browser and finds crashes, failed requests and broken pages. Free check in a minute; the Monitor checks every day and emails you when something new breaks.",
     keywords: [
-      "AI software testing",
-      "AI testing agent",
-      "AI QA agent",
-      "test AI-built apps",
-      "end-to-end testing",
+      "test AI-built app",
+      "website monitoring for AI-built apps",
+      "daily website check",
+      "broken page alert",
       "real browser testing",
-      "sign-up flow testing",
       "vibe coding testing",
       "Claude Code",
       "Cursor",
       "Lovable",
+      "Bolt",
       "Replit",
+      "v0",
     ],
   },
   hero: {
-    tag: "AI software quality agent",
-    h1: "Build with AI. Ship with confidence.",
+    tag: "For apps built with AI",
+    h1: "Know your app broke before your users do.",
     // o trecho do h1 que ganha o marca-texto amarelo
-    h1Mark: "Ship with confidence.",
-    sub: "Meet your autonomous software quality agent.",
+    h1Mark: "before your users do.",
+    sub: "Free check in a minute. Daily monitoring for US$ 19/month.",
     description:
-      "Publishub helps you test, validate and monitor your applications through autonomous AI agents that execute real user journeys, detect failures and investigate software quality issues.",
-    ctaPrimary: "Monitor my app daily",
-    ctaSecondary: "See How It Works",
-    liveLead: "Live today:",
-    liveText: "a free real-browser check of your public pages, and a sign-up test (beta).",
-    liveLink: "Run a free check",
+      "Publishub opens your app in a real browser, on desktop and phone, and shows crashes, failed requests and broken pages. The Monitor runs the same check every day and emails you only when something new breaks.",
+    ctaPrimary: "Check my app free",
+    ctaSecondary: "See how it works",
+    liveLead: "Fully automatic:",
+    liveText: "no install, no access to your code, no calls.",
+    liveLink: "See the Monitor",
     builtFor: "Built for people who build with",
   },
-  // a tela do hero: uma ilustração do produto (não é um resultado real)
+  // a tela do hero: uma ilustração do Monitor (não é um resultado real)
   console: {
-    label: "Illustration of the Publishub Agent testing an app",
+    label: "Illustration of the Publishub Monitor checking an app",
     caption: "Product illustration. The app and its results are a made-up example.",
-    window: "Publishub · Workbench",
-    project: "Project",
+    window: "Publishub · Monitor",
+    project: "App",
     host: "acme-app.vercel.app",
-    connected: "Connected",
-    agentTitle: "Agent",
+    connected: "Monitored daily",
+    agentTitle: "Today's check",
     agentState: "Running",
     log: [
       "Opened the app in Chromium (desktop and phone)",
-      "Found 4 key pages: home, pricing, sign-up, dashboard",
-      "Planned the journey: create a test account",
-      "Submitting the sign-up form…",
+      "Visited 6 public pages and followed internal links",
+      "Compared with yesterday's check",
+      "Writing the alert…",
     ],
-    progressTitle: "Browser test",
-    progressStep: "Sign-up journey · step 3 of 4",
-    issuesTitle: "Issues found",
+    progressTitle: "Daily check",
+    progressStep: "Comparing with yesterday · 6 of 6 pages",
+    issuesTitle: "New since yesterday",
     issues: [
-      { level: "critical", text: "POST /api/signup returned 500 after submit" },
-      { level: "warning", text: "TypeError on /pricing: plan is undefined" },
+      { level: "critical", text: "/pricing returns 500 after the last deploy" },
+      { level: "warning", text: "TypeError on /dashboard: plan is undefined" },
     ] as { level: "critical" | "warning"; text: string }[],
-    reportTitle: "Report",
-    reportText: "2 issues with screenshots, the failing request and a fix prompt for your coding agent",
+    reportTitle: "Email",
+    reportText: "2 new problems, with the failing request, screenshots and a prompt for your coding agent",
     reportAction: "Copy for Claude Code",
   },
   how: {
     eyebrow: "How it works",
-    title: "From your URL to a verified app, in four steps.",
-    sub: "The Agent tests your app the way your users use it, in a real browser, and tells you what broke and why.",
+    title: "From your URL to a daily check, in four steps.",
+    sub: "No SDK, no install and no access to your code. Publishub tests the app you deployed, the way a visitor uses it.",
     steps: [
       {
-        title: "Connect your project",
-        text: "Point Publishub at your app's URL. No SDK, no install, no access to your code. For tests that create data, like sign-up, you first prove the site is yours with a meta tag.",
+        title: "Paste your URL",
+        text: "Any public web app: Vercel, Netlify, Lovable, Replit or anywhere else. No sign-up needed.",
       },
       {
-        title: "The Agent understands your app",
-        text: "It opens your app in Chromium on desktop and on a phone-sized screen, finds the pages that matter, like sign-up, login, pricing and dashboard, and maps your internal links.",
+        title: "A real browser opens it",
+        text: "Publishub opens your app in Chromium on desktop and on a phone-sized screen, visits your key pages and follows internal links, recording every crash and failed request.",
       },
       {
-        title: "Execute real tests",
-        text: "Real user journeys in a real browser: pages loading, links working, and a real sign-up with a fresh test account, recording every crash and failed request along the way.",
+        title: "You get the report",
+        text: "Each problem comes with the failing request, the error and screenshots, written to paste into Claude Code or Cursor. Fix it and run the check again.",
       },
       {
-        title: "Understand and resolve issues",
-        text: "Each issue comes with the failing request, the error and screenshots, in a report written to paste into Claude Code or Cursor. Ship the fix and run it again to confirm.",
+        title: "Turn on the Monitor",
+        text: "From the report, for US$ 19/month. Every day it runs the same check and emails you only when something NEW breaks. Cancel yourself anytime.",
       },
     ],
-    today: "Running today: the public-page check, the sign-up test (beta) and a daily monitor (beta). Login and checkout journeys are in development.",
-  },
-  system: {
-    eyebrow: "One connected system",
-    title: "AI builds software. Publishub makes it reliable.",
-    sub: "Three parts that work as one: the Agent does the testing, Cloud keeps it running and remembers, and Workbench is where you work with both.",
-    todayLabel: "Today",
-    parts: [
-      {
-        name: "Agent",
-        tagline: "The intelligence behind software quality.",
-        text: "Plans and runs tests in a real browser, reads what the browser saw and explains what broke, with the evidence.",
-        status: "available",
-        today: "Runs the free check and the sign-up test. Also open source as stillworks, a CLI and MCP server for your terminal, agent or CI.",
-      },
-      {
-        name: "Cloud",
-        tagline: "The infrastructure that keeps your applications continuously verified.",
-        text: "Runs your tests on a schedule and keeps the history, so every run is compared with the last one that worked.",
-        status: "partial",
-        today: "A daily check of your public pages (beta), with an email only when something new breaks. Continuous testing of user journeys is in development.",
-      },
-      {
-        name: "Workbench",
-        tagline: "Your workspace for interacting with the Agent and managing software quality.",
-        text: "One place to see runs, issues and reports, ask the Agent about a failure and track what's been fixed.",
-        status: "planned",
-        today: "Reports you can share, run again and delete. The full Workbench is planned.",
-      },
-    ] as { name: string; tagline: string; text: string; status: "available" | "partial" | "planned"; today: string }[],
-    statusLabel: { available: "Available", partial: "Partly available", planned: "Planned" },
+    today: "Covers public pages, read-only. A free sign-up test is in beta. Login and checkout journeys are in development.",
   },
   privacy: {
     eyebrow: "Privacy-first",
@@ -193,9 +162,8 @@ const en = {
       {
         label: "Planned",
         items: [
-          "Workbench: one workspace for runs, issues and the Agent",
           "Repository and GitHub integration",
-          "Suggested fixes from the Agent, that you review before anything is applied",
+          "Suggested fixes, which you review before anything is applied",
         ],
       },
     ],
@@ -208,7 +176,7 @@ const en = {
     free: {
       name: "Free",
       price: "$0",
-      tagline: "The Agent on your public pages and your sign-up",
+      tagline: "A check of your public pages and your sign-up, when you ask",
       items: [
         "Real-browser check of your public pages, on desktop and phone",
         "Sign-up test with a real test account (beta, free while in beta)",
@@ -240,7 +208,7 @@ const en = {
   faq: [
     {
       q: "What is Publishub?",
-      a: "An AI agent for software quality. It opens your deployed app in a real browser, runs real user journeys, and reports crashes, failed requests and broken pages with the evidence. It's built for apps made with Claude Code, Cursor, Lovable, Replit, Bolt and v0. It isn't a social media or publishing tool.",
+      a: "A way to know your AI-built app broke before your users do. It opens your deployed app in a real browser and reports crashes, failed requests and broken pages with the evidence: free, once, or every day with the Monitor. It's built for apps made with Claude Code, Cursor, Lovable, Replit, Bolt and v0. It isn't a social media or publishing tool.",
     },
     {
       q: "Which integrations does Publishub have?",
@@ -281,8 +249,8 @@ const en = {
       a: "Not yet: login and checkout journeys are in development. The sign-up test is in beta today.",
     },
     {
-      q: "Does the Agent fix bugs for me?",
-      a: "Not today. The Agent finds and explains issues, and the report is written so your coding agent can fix them. Suggested fixes that you review before applying are planned.",
+      q: "Does Publishub fix bugs for me?",
+      a: "Not today. It finds and explains issues, and the report is written so your coding agent can fix them. Suggested fixes that you review before applying are planned.",
     },
     {
       q: "Does Publishub check security?",
@@ -309,117 +277,87 @@ export type HomeCopy = typeof en;
 
 const pt: HomeCopy = {
   meta: {
-    title: "Agente de IA para testar software feito com IA",
+    title: "Saiba que seu app feito com IA quebrou antes dos seus usuários",
     description:
-      "A Publishub é um agente autônomo de qualidade de software. Ela testa seu app num navegador real, executa jornadas reais como o cadastro e encontra erros, requisições com falha e páginas quebradas.",
+      "A Publishub testa seu app feito com IA num navegador real e encontra erros, requisições com falha e páginas quebradas. Teste grátis em um minuto; o Monitor verifica todo dia e te avisa por e-mail quando algo novo quebra.",
     keywords: [
-      "teste de software com IA",
-      "agente de testes com IA",
-      "QA com IA",
       "testar app feito com IA",
-      "teste end-to-end",
+      "monitorar site feito com IA",
+      "verificação diária de site",
+      "alerta de página quebrada",
       "teste em navegador real",
-      "teste de cadastro",
       "vibe coding",
       "Claude Code",
       "Cursor",
       "Lovable",
+      "Bolt",
       "Replit",
+      "v0",
     ],
   },
   hero: {
-    tag: "Agente de qualidade de software",
-    h1: "Construa com IA. Publique com confiança.",
-    h1Mark: "Publique com confiança.",
-    sub: "Conheça seu agente autônomo de qualidade de software.",
+    tag: "Para apps feitos com IA",
+    h1: "Saiba que seu app quebrou antes dos seus usuários.",
+    h1Mark: "antes dos seus usuários.",
+    sub: "Teste grátis em um minuto. Monitor diário por US$ 19/mês.",
     description:
-      "A Publishub ajuda você a testar, validar e monitorar seus aplicativos com agentes de IA autônomos que executam jornadas reais de usuário, detectam falhas e investigam problemas de qualidade de software.",
-    ctaPrimary: "Monitorar meu app todo dia",
+      "A Publishub abre seu app num navegador real, no computador e no celular, e mostra erros, requisições com falha e páginas quebradas. O Monitor roda o mesmo teste todo dia e te avisa por e-mail só quando algo novo quebra.",
+    ctaPrimary: "Testar meu app grátis",
     ctaSecondary: "Veja como funciona",
-    liveLead: "No ar hoje:",
-    liveText: "um teste grátis das suas páginas públicas num navegador real, e um teste de cadastro (beta).",
-    liveLink: "Fazer um teste grátis",
+    liveLead: "Tudo automático:",
+    liveText: "sem instalar nada, sem acesso ao seu código, sem call.",
+    liveLink: "Conhecer o Monitor",
     builtFor: "Feito para quem constrói com",
   },
   console: {
-    label: "Ilustração do Agente da Publishub testando um app",
+    label: "Ilustração do Publishub Monitor verificando um app",
     caption: "Ilustração do produto. O app e os resultados são um exemplo inventado.",
-    window: "Publishub · Workbench",
-    project: "Projeto",
+    window: "Publishub · Monitor",
+    project: "App",
     host: "acme-app.vercel.app",
-    connected: "Conectado",
-    agentTitle: "Agente",
+    connected: "Monitorado todo dia",
+    agentTitle: "Verificação de hoje",
     agentState: "Rodando",
     log: [
-      "Abriu o app no Chromium (desktop e celular)",
-      "Encontrou 4 páginas importantes: início, preços, cadastro, painel",
-      "Planejou a jornada: criar uma conta de teste",
-      "Enviando o formulário de cadastro…",
+      "Abriu o app no Chromium (computador e celular)",
+      "Visitou 6 páginas públicas e seguiu os links internos",
+      "Comparou com a verificação de ontem",
+      "Escrevendo o alerta…",
     ],
-    progressTitle: "Teste no navegador",
-    progressStep: "Jornada de cadastro · passo 3 de 4",
-    issuesTitle: "Problemas encontrados",
+    progressTitle: "Verificação diária",
+    progressStep: "Comparando com ontem · 6 de 6 páginas",
+    issuesTitle: "Novos desde ontem",
     issues: [
-      { level: "critical", text: "POST /api/signup retornou 500 depois do envio" },
-      { level: "warning", text: "TypeError em /pricing: plan is undefined" },
+      { level: "critical", text: "/pricing responde 500 depois do último deploy" },
+      { level: "warning", text: "TypeError em /dashboard: plan is undefined" },
     ],
-    reportTitle: "Relatório",
-    reportText: "2 problemas com prints, a requisição que falhou e um prompt de correção para o seu agente",
+    reportTitle: "E-mail",
+    reportText: "2 problemas novos, com a requisição que falhou, prints e um prompt para o seu agente de código",
     reportAction: "Copiar para o Claude Code",
   },
   how: {
     eyebrow: "Como funciona",
-    title: "Da sua URL a um app verificado, em quatro passos.",
-    sub: "O Agente testa seu app do jeito que seus usuários usam, num navegador real, e diz o que quebrou e por quê.",
+    title: "Da sua URL a uma verificação diária, em quatro passos.",
+    sub: "Sem SDK, sem instalar nada e sem acesso ao seu código. A Publishub testa o app publicado, do jeito que um visitante usa.",
     steps: [
       {
-        title: "Conecte seu projeto",
-        text: "Aponte a Publishub para a URL do seu app. Sem SDK, sem instalar nada, sem acesso ao seu código. Para testes que criam dados, como o cadastro, você antes prova que o site é seu com uma meta tag.",
+        title: "Cole sua URL",
+        text: "Qualquer app web público: Vercel, Netlify, Lovable, Replit ou qualquer lugar. Não precisa de cadastro.",
       },
       {
-        title: "O Agente entende seu app",
-        text: "Ele abre o app no Chromium, no desktop e numa tela de celular, encontra as páginas que importam, como cadastro, login, preços e painel, e mapeia seus links internos.",
+        title: "Um navegador real abre o app",
+        text: "A Publishub abre seu app no Chromium, no computador e numa tela de celular, visita as páginas principais e segue os links internos, registrando cada erro e requisição com falha.",
       },
       {
-        title: "Execute testes reais",
-        text: "Jornadas reais num navegador real: páginas carregando, links funcionando e um cadastro de verdade com uma conta de teste nova, registrando cada erro e requisição que falha.",
+        title: "Você recebe o relatório",
+        text: "Cada problema vem com a requisição que falhou, o erro e prints, escrito para colar no Claude Code ou no Cursor. Corrija e rode o teste de novo.",
       },
       {
-        title: "Entenda e resolva os problemas",
-        text: "Cada problema vem com a requisição que falhou, o erro e os prints, num relatório feito para colar no Claude Code ou no Cursor. Publique a correção e rode de novo para confirmar.",
+        title: "Ligue o Monitor",
+        text: "No próprio relatório, por US$ 19/mês. Todo dia ele roda o mesmo teste e te avisa por e-mail só quando algo NOVO quebra. Cancele sozinho quando quiser.",
       },
     ],
-    today: "No ar hoje: o teste das páginas públicas, o teste de cadastro (beta) e um monitor diário (beta). Jornadas de login e checkout estão em desenvolvimento.",
-  },
-  system: {
-    eyebrow: "Um sistema conectado",
-    title: "A IA constrói o software. A Publishub o torna confiável.",
-    sub: "Três partes que funcionam como uma só: o Agent testa, o Cloud mantém tudo rodando e lembra, e o Workbench é onde você trabalha com os dois.",
-    todayLabel: "Hoje",
-    parts: [
-      {
-        name: "Agent",
-        tagline: "A inteligência por trás da qualidade de software.",
-        text: "Planeja e executa testes num navegador real, lê o que o navegador viu e explica o que quebrou, com a evidência.",
-        status: "available",
-        today: "Roda o teste grátis e o teste de cadastro. Também é open source como stillworks, um CLI e servidor MCP para o seu terminal, agente ou CI.",
-      },
-      {
-        name: "Cloud",
-        tagline: "A infraestrutura que mantém seus aplicativos verificados continuamente.",
-        text: "Roda seus testes com agendamento e guarda o histórico, para comparar cada execução com a última que funcionou.",
-        status: "partial",
-        today: "Um teste diário das suas páginas públicas (beta), com e-mail só quando algo novo quebrar. O teste contínuo de jornadas está em desenvolvimento.",
-      },
-      {
-        name: "Workbench",
-        tagline: "Seu espaço para interagir com o Agente e gerenciar a qualidade de software.",
-        text: "Um lugar para ver execuções, problemas e relatórios, perguntar ao Agente sobre uma falha e acompanhar o que já foi corrigido.",
-        status: "planned",
-        today: "Relatórios que você compartilha, roda de novo e apaga. O Workbench completo é planejado.",
-      },
-    ],
-    statusLabel: { available: "Disponível", partial: "Disponível em parte", planned: "Planejado" },
+    today: "Cobre as páginas públicas, só leitura. Um teste de cadastro grátis está em beta. Jornadas de login e checkout estão em desenvolvimento.",
   },
   privacy: {
     eyebrow: "Privacidade em primeiro lugar",
@@ -473,9 +411,8 @@ const pt: HomeCopy = {
       {
         label: "Planejado",
         items: [
-          "Workbench: um espaço para execuções, problemas e o Agente",
           "Integração com repositório e GitHub",
-          "Correções sugeridas pelo Agente, que você revisa antes de qualquer coisa ser aplicada",
+          "Correções sugeridas, que você revisa antes de qualquer coisa ser aplicada",
         ],
       },
     ],
@@ -488,7 +425,7 @@ const pt: HomeCopy = {
     free: {
       name: "Grátis",
       price: "US$ 0",
-      tagline: "O Agente nas suas páginas públicas e no seu cadastro",
+      tagline: "Um teste das páginas públicas e do cadastro, quando você pede",
       items: [
         "Teste das páginas públicas num navegador real, no desktop e no celular",
         "Teste de cadastro com uma conta de teste real (beta, grátis durante o beta)",
@@ -520,7 +457,7 @@ const pt: HomeCopy = {
   faq: [
     {
       q: "O que é a Publishub?",
-      a: "Um agente de IA para qualidade de software. Ele abre seu app publicado num navegador real, executa jornadas reais de usuário e mostra erros, requisições com falha e páginas quebradas, com a evidência. É feito para apps criados com Claude Code, Cursor, Lovable, Replit, Bolt e v0. Não é uma ferramenta de redes sociais nem de publicação.",
+      a: "Um jeito de saber que seu app feito com IA quebrou antes dos seus usuários. Ela abre seu app publicado num navegador real e mostra erros, requisições com falha e páginas quebradas, com a evidência: grátis, uma vez, ou todo dia com o Monitor. É feita para apps criados com Claude Code, Cursor, Lovable, Replit, Bolt e v0. Não é uma ferramenta de redes sociais nem de publicação.",
     },
     {
       q: "Quais integrações a Publishub tem?",
@@ -561,8 +498,8 @@ const pt: HomeCopy = {
       a: "Ainda não: as jornadas de login e checkout estão em desenvolvimento. O teste de cadastro está em beta hoje.",
     },
     {
-      q: "O Agente corrige os bugs para mim?",
-      a: "Hoje não. O Agente encontra e explica os problemas, e o relatório é escrito para o seu agente de código corrigir. Correções sugeridas, que você revisa antes de aplicar, são planejadas.",
+      q: "A Publishub corrige os bugs para mim?",
+      a: "Hoje não. Ela encontra e explica os problemas, e o relatório é escrito para o seu agente de código corrigir. Correções sugeridas, que você revisa antes de aplicar, são planejadas.",
     },
     {
       q: "A Publishub verifica segurança?",
