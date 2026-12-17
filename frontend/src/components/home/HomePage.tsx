@@ -8,6 +8,7 @@ import {
   FileSearch,
   Globe,
   KeyRound,
+  Lock,
   MousePointerClick,
   Plug,
   ScanSearch,
@@ -401,6 +402,14 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </a>
               <p className="mt-3 text-sm text-muted">{t.plans.free.note}</p>
+            </div>
+            {/* o relatório completo pago (US$ 9): desbloqueia no próprio relatório, depois do resumo grátis */}
+            <div className="mt-6 border-t border-line pt-5">
+              <p className="flex items-center gap-2 font-semibold">
+                <Lock aria-hidden="true" className="h-4 w-4 text-accent" />
+                {t.plans.free.paidTitle}
+              </p>
+              <p className="mt-1.5 text-[15px] text-muted">{t.plans.free.paidText}</p>
             </div>
           </div>
 

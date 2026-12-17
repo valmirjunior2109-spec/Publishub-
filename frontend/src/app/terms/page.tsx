@@ -26,6 +26,13 @@ export default function TermsPage() {
         The free app check opens the public pages of the URL you enter in an automated browser and reports what it observes. It doesn&apos;t log in, submit forms or test pages behind a login, so it can&apos;t find every
         problem, and a clean report doesn&apos;t guarantee that your app works. Results are provided &ldquo;as is&rdquo;.
       </p>
+      <h2 id="full-report">Full report (one-time purchase)</h2>
+      <p>
+        The free app check shows a summary of what it found. When it finds more than one problem, the details of the others (evidence, steps to reproduce, the prompt for your coding agent and the list of
+        pages opened) are part of the full report, a one-time purchase of US$ 9 per check, paid through Stripe. The full report covers that check and the re-checks you run from it to confirm your fixes. It has the same
+        limits as the free app check, and is not a subscription. Your payment is refundable on request within {FOUNDING_TERMS.refundDays} days. A Publishub Monitor subscription started from a report also unlocks that
+        report.
+      </p>
       <h2 id={FOUNDING_TERMS_ANCHOR}>Publishub Monitor (paid subscription)</h2>
       <p>
         Publishub Monitor repeats the free app check on the same public pages about once a day and emails you when a new problem shows up compared with the previous run. It is fully automated and has the same limits as

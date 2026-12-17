@@ -1,6 +1,7 @@
 import type Stripe from "stripe";
 import { FOUNDING_CUSTOMERS_PRODUCT } from "@/lib/founding";
-import { db } from "./db";
+import { unlockCheck } from "./checks";
+import { db, UUID_RE } from "./db";
 import { activatePaidMonitor, stopMonitorsForEmail } from "./monitors";
 import { captureServer } from "./posthog";
 import { ENDED_STATUSES, hasActiveSubscription } from "./subscription";
@@ -60,6 +61,9 @@ export async function applyFoundingEvent(event: Stripe.Event): Promise<boolean> 
       // a assinatura aberta pelo relatório do /check: liga o monitor que esperava o pagamento
       const monitorId = session.metadata?.monitor_id;
       if (monitorId) await activatePaidMonitor(monitorId, email);
+      // quem assina o Monitor a partir de um relatório leva o relatório completo dele junto
+      const checkId = session.metadata?.check_id;
+      if (checkId && UUID_RE.test(checkId)) await unlockCheck(checkId, `monitor:${subscriptionId}`);
       await captureServer("founding_subscription_started", email ?? subscriptionId, {
         monitor: Boolean(monitorId),
         amount: session.amount_total,

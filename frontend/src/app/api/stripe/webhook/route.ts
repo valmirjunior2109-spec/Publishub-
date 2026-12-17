@@ -2,11 +2,14 @@ import type Stripe from "stripe";
 import { applyFoundingEvent } from "@/lib/server/founding";
 import { applyLegacyReservationEvent } from "@/lib/server/legacy-reservations";
 import { stripe } from "@/lib/server/stripe";
+import { applyReportUnlockEvent } from "@/lib/server/unlock";
 
 export const runtime = "nodejs";
 
 /**
  * O webhook do Stripe da Publishub (um endpoint, com o próprio segredo). Separado pelo metadata:
+ * - relatório completo do /check (pagamento único de US$ 9): checkout.session.completed → app_checks.unlocked_at
+ *   (lib/server/unlock.ts);
  * - Founding Customers (assinatura): checkout.session.completed, customer.subscription.created/updated/deleted,
  *   invoice.paid e invoice.payment_failed → public.founding_subscriptions (lib/server/founding.ts);
  * - registro histórico da reserva de US$ 49 do produto descontinuado (lib/server/legacy-reservations.ts):
@@ -26,7 +29,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    // a assinatura Founding Customers primeiro: se o evento for dela, já foi gravado
+    if (await applyReportUnlockEvent(event)) return Response.json({ received: true });
+    // a assinatura Founding Customers: se o evento for dela, já foi gravado
     if (await applyFoundingEvent(event)) return Response.json({ received: true });
     if (await applyLegacyReservationEvent(event)) return Response.json({ received: true });
   } catch (error) {

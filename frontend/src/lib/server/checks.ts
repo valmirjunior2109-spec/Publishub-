@@ -38,11 +38,13 @@ const sha256 = (text: string) => createHash("sha256").update(text).digest("hex")
  * Cria o teste e devolve o token que permite apagar o relatório. Só o hash fica no banco; o token vai
  * para o navegador de quem criou o teste (e só ele vê o botão "Delete this report").
  */
-export async function createCheck(url: string, ipHash: string): Promise<{ id: string; deleteToken: string }> {
+export async function createCheck(url: string, ipHash: string, unlockSource?: string): Promise<{ id: string; deleteToken: string }> {
   const deleteToken = randomBytes(24).toString("base64url");
+  // já nasce completo: o reteste de um relatório pago ("recheck:<id>") e o teste diário do Monitor ("monitor:<id>")
+  const unlock = unlockSource ? { unlocked_at: new Date().toISOString(), unlock_session_id: unlockSource } : {};
   const { data, error } = await db()
     .from("app_checks")
-    .insert({ url, ip_hash: ipHash, status: "queued", delete_token_hash: sha256(deleteToken) })
+    .insert({ url, ip_hash: ipHash, status: "queued", delete_token_hash: sha256(deleteToken), ...unlock })
     .select("id")
     .single();
   if (error) throw error;
@@ -61,10 +63,24 @@ function tokenMatches(stored: string | null | undefined, token: string): boolean
  * É o que permite "testar de novo depois de corrigir" sem pedir o e-mail outra vez.
  */
 export async function checkUrlForOwner(id: string, token: string): Promise<string | null> {
-  const { data, error } = await db().from("app_checks").select("url,delete_token_hash").eq("id", id).maybeSingle();
+  return (await checkForOwner(id, token))?.url ?? null;
+}
+
+/** A URL e se o relatório já foi pago, só para quem criou o teste (o reteste herda o relatório completo). */
+export async function checkForOwner(id: string, token: string): Promise<{ url: string; unlocked: boolean } | null> {
+  const { data, error } = await db().from("app_checks").select("url,delete_token_hash,unlocked_at").eq("id", id).maybeSingle();
   if (error) throw error;
   if (!data || !tokenMatches(data.delete_token_hash as string | null, token)) return null;
-  return data.url as string;
+  return { url: data.url as string, unlocked: Boolean(data.unlocked_at) };
+}
+
+/**
+ * Libera o relatório completo. source: a sessão do Stripe Checkout que pagou, ou "monitor:<id>" quando veio da
+ * assinatura do Monitor. Idempotente: o primeiro registro fica (o webhook e a volta do Checkout podem chegar juntos).
+ */
+export async function unlockCheck(id: string, source: string): Promise<void> {
+  const { error } = await db().from("app_checks").update({ unlocked_at: new Date().toISOString(), unlock_session_id: source.slice(0, 200) }).eq("id", id).is("unlocked_at", null);
+  if (error) throw error;
 }
 
 /** Apaga o relatório se o token confere. Devolve false quando o teste não existe ou o token é outro. */
@@ -133,7 +149,7 @@ export async function runQueuedCheck(id: string, locale: Locale = "en"): Promise
 
 /** O relatório público de um teste (o id é um uuid aleatório: quem tem o link vê). */
 export async function getCheck(id: string): Promise<CheckReport | null> {
-  const { data, error } = await db().from("app_checks").select("id,url,status,created_at,started_at,error,result,screenshots").eq("id", id).maybeSingle();
+  const { data, error } = await db().from("app_checks").select("id,url,status,created_at,started_at,error,result,screenshots,unlocked_at").eq("id", id).maybeSingle();
   if (error) throw error;
   if (!data) return null;
 
@@ -153,5 +169,6 @@ export async function getCheck(id: string): Promise<CheckReport | null> {
     error: message,
     result: (data.result as CheckResult | null) ?? null,
     screenshots: (data.screenshots as CheckScreenshots | null) ?? null,
+    unlocked: Boolean(data.unlocked_at),
   };
 }
