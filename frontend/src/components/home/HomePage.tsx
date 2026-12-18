@@ -34,7 +34,7 @@ import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutBu
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { HOME_COPY } from "@/content/home";
 import { cn } from "@/lib/cn";
-import { BILLING_PATH, FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, MONITOR_ON_SALE, PRICING_ANCHOR, stillworksLink } from "@/lib/founding";
+import { BILLING_PATH, FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, FOUNDING_PLAN_ON_SALE, MONITOR_ON_SALE, PRICING_ANCHOR, stillworksLink } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -315,6 +315,14 @@ export function HomePage({ locale }: { locale: Locale }) {
                 {t.hero.ctaSecondary}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </a>
+              {FOUNDING_PLAN_ON_SALE && (
+                <p className="mt-2 text-[15px] text-muted">
+                  {t.hero.planLead}{" "}
+                  <a href="#founding-plan" data-cta="hero_founding" className="font-semibold text-accent">
+                    {t.hero.planLink}
+                  </a>
+                </p>
+              )}
             </div>
           </div>
 
@@ -451,7 +459,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </h2>
           <p className="mt-4 text-lg text-muted">{t.plans.sub}</p>
         </Reveal>
-        <div className={cn("mx-auto mt-12 grid items-start gap-6", MONITOR_ON_SALE ? "max-w-5xl lg:grid-cols-2" : "max-w-xl")}>
+        <div className={cn("mx-auto mt-12 grid items-start gap-6", FOUNDING_PLAN_ON_SALE ? "max-w-5xl lg:grid-cols-2" : "max-w-xl")}>
           {/* grátis */}
           <div className="flex flex-col rounded-md border-2 border-action bg-card p-6 shadow-pixel-lg sm:p-8">
             <h3 className="text-xl font-bold">{t.plans.free.name}</h3>
@@ -482,8 +490,9 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          {/* o Publishub Monitor (US$ 19/mês), fora da venda enquanto a validação tem uma oferta só */}
-          {MONITOR_ON_SALE && (
+          {/* o Plano Fundador (US$ 19/mês): pagar antes de testar, com o Monitor hoje e o roadmap no mesmo preço */}
+          {FOUNDING_PLAN_ON_SALE && (
+          <div id="founding-plan" className="scroll-mt-24">
           <div className="flex h-full flex-col rounded-md border border-line-strong bg-card p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xl font-bold">{t.plans.founding.name}</h3>
@@ -542,6 +551,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
+          </div>
           </div>
           )}
         </div>
@@ -603,6 +613,18 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.roadmap.engineLink}
             </a>
           </p>
+          {FOUNDING_PLAN_ON_SALE && (
+            <div className="mt-8 flex max-w-3xl flex-col gap-4 rounded-md border-2 border-action bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-semibold">{t.roadmap.lockTitle}</p>
+                <p className="mt-1 text-[15px] text-muted">{t.roadmap.lockText}</p>
+              </div>
+              <a href="#founding-plan" data-cta="roadmap_founding" className={buttonClasses("primary", "md", "shrink-0")}>
+                {t.roadmap.lockCta}
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </div>
+          )}
         </div>
       </section>
 
@@ -618,7 +640,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       {/* ---------- 9. convite final: o teste grátis; ao lado, o Monitor para quem já quer o teste todo dia ---------- */}
       <section id={EARLY_ACCESS_ANCHOR} aria-labelledby="final-heading" className="container-page scroll-mt-20 py-20 sm:py-28">
-        <div className={cn("zone-blast grid items-start gap-10 rounded-md border border-line-strong p-6 sm:p-10", MONITOR_ON_SALE && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14")}>
+        <div className={cn("zone-blast grid items-start gap-10 rounded-md border border-line-strong p-6 sm:p-10", FOUNDING_PLAN_ON_SALE && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14")}>
           <div>
             <h2 id="final-heading" className="text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]">
               {t.final.title}
@@ -634,7 +656,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </p>
             )}
           </div>
-          {MONITOR_ON_SALE && (
+          {FOUNDING_PLAN_ON_SALE && (
           <div className="lg:border-l lg:border-line lg:pl-10">
             <h3 className="text-xl font-semibold">{t.final.checkTitle}</h3>
             <p className="mt-2 text-[15px] text-muted">{t.final.checkText}</p>
