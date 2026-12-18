@@ -203,7 +203,6 @@ export function CheckLanding({ locale }: { locale: Locale }) {
           <div className="mx-auto mt-9 max-w-xl">
             <CheckForm source="check_hero" locale={locale} submitLabel={t.submit} />
           </div>
-          <p className="mt-3 text-[15px] font-semibold">{t.context}</p>
           <p className="mt-4 text-[15px] text-muted">
             {t.worksWith} <span className="font-mono text-[14px] text-ink">Lovable · Bolt · v0 · Cursor · Claude Code</span>
           </p>
