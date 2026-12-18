@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -48,11 +48,17 @@ function checkFailed(code: string) {
   sendFunnelEvent("cta_click", `check_fail_${reason}`);
 }
 
+const noSubscribe = () => () => {};
+const readPrefill = () => new URLSearchParams(window.location.search).get("url")?.trim().slice(0, 2048) ?? "";
+
 export function CheckForm({ source, className, locale = "en", submitLabel, placeholder }: { source: string; className?: string; locale?: Locale; submitLabel?: string; placeholder?: string }) {
   const t = COPY[locale];
   const ids = { url: useId(), error: useId(), note: useId() };
   const router = useRouter();
-  const [url, setUrl] = useState("");
+  // um link de convite (/check?url=...) chega com a URL do app já preenchida: o dono só clica em testar
+  const prefill = useSyncExternalStore(noSubscribe, readPrefill, () => "");
+  const [typed, setUrl] = useState<string | null>(null);
+  const url = typed ?? prefill;
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
