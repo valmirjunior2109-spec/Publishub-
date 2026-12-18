@@ -111,6 +111,13 @@ export const FOUNDING_PATH = "/founding";
  */
 export const MONITOR_ON_SALE = false;
 
+/**
+ * O Plano Fundador (o mesmo preço de US$ 19/mês do Monitor), à venda para quem quer pagar antes de testar: hoje dá o
+ * Monitor diário; os itens do roadmap em desenvolvimento entram no mesmo preço. Aparece no card de preços, no roadmap
+ * e no convite final da home, e a oferta do Monitor volta ao relatório (é por ela que o assinante liga o monitor).
+ */
+export const FOUNDING_PLAN_ON_SALE = true;
+
 export const PAYMENT_SUCCESS_PATH = "/payment/success";
 export const PRICING_ANCHOR = "pricing";
 
