@@ -164,7 +164,7 @@ const COPY = {
     agentFailed: "Não deu para copiar automaticamente. Selecione o relatório abaixo e copie:",
     agentHint: "Cole no seu agente de IA: ele recebe cada problema, a evidência e por onde começar, sem prints nem dados privados.",
     unlockAgent: "Desbloquear o relatório completo e o prompt",
-    unlockAgentHint: (n: number) => `Abaixo: um problema inteiro, de graça. Os outros ${n} e o prompt para o seu agente de IA estão no relatório completo (US$ 9, pagamento único).`,
+    unlockAgentHint: (n: number) => `Abaixo: um problema inteiro, de graça. Os outros ${n} e o prompt para o seu agente de IA estão no relatório completo (R$ 49, pagamento único).`,
     exampleLead: "O problema mais grave, inteiro e de graça. Os outros aparecem listados abaixo e abrem no relatório completo.",
     privateLink: "Só quem tem este link vê este relatório. Ele não aparece em lugar nenhum e não é indexado por buscadores.",
     issuesTitle: "O que encontramos",

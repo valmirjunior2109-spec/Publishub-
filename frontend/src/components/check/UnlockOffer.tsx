@@ -6,14 +6,14 @@ import { Button } from "@/components/ui/Button";
 import { PixelLoader } from "@/components/ui/Pixel";
 import { track } from "@/lib/analytics";
 import { ISSUE_TEXT } from "@/lib/check/issues";
-import { REPORT_UNLOCK_LABEL, type LockedIssue } from "@/lib/check/unlock";
+import { REPORT_UNLOCK_PRICES, type LockedIssue } from "@/lib/check/unlock";
 import { FOUNDING_TERMS } from "@/lib/founding";
 import { attribution, sendFunnelEvent } from "@/lib/funnel";
 import { apiError, type Locale } from "@/lib/i18n";
 
 /**
  * O relatório trancado: a lista do que ficou escondido (só tipo e gravidade) e o botão que abre o Stripe Checkout
- * do relatório completo (US$ 9, pagamento único). Na volta, o relatório confere o pagamento e abre inteiro.
+ * do relatório completo (US$ 9, ou R$ 49 em português; pagamento único). Na volta, o relatório confere o pagamento e abre inteiro.
  */
 
 const R = FOUNDING_TERMS.refundDays;
@@ -31,9 +31,9 @@ const COPY = {
       "A GIF replay of the visit, showing where it broke",
       "Re-check after your fixes to confirm them",
     ],
-    cta: `Unlock the full report · ${REPORT_UNLOCK_LABEL}`,
+    cta: `Unlock the full report · ${REPORT_UNLOCK_PRICES.en.label}`,
     sending: "Opening checkout…",
-    note: `One-time payment by card through Stripe, no subscription. Refundable on request within ${R} days.`,
+    note: `One-time payment through Stripe, shown in your local currency where available, no subscription. Refundable on request within ${R} days.`,
     error: "We couldn't open the payment. Please try again.",
   },
   pt: {
@@ -48,9 +48,9 @@ const COPY = {
       "Um replay em GIF da visita, mostrando onde quebrou",
       "Teste de novo depois de corrigir, para confirmar",
     ],
-    cta: `Desbloquear o relatório completo · ${REPORT_UNLOCK_LABEL}`,
+    cta: `Desbloquear o relatório completo · ${REPORT_UNLOCK_PRICES.pt.label}`,
     sending: "Abrindo o pagamento…",
-    note: `Pagamento único no cartão pelo Stripe, sem assinatura. Reembolsável a pedido em até ${R} dias.`,
+    note: `Pagamento único em reais pelo Stripe, sem assinatura e sem IOF. Reembolsável a pedido em até ${R} dias.`,
     error: "Não conseguimos abrir o pagamento. Tente de novo.",
   },
 } satisfies Record<Locale, unknown>;

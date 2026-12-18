@@ -50,7 +50,7 @@ const COPY = {
       { icon: Bot, title: "Um prompt para o seu agente", text: "Cole no Lovable, no Cursor ou no Claude Code: todos os problemas, a evidência e por onde começar." },
       { icon: Film, title: "Um replay da visita", text: "Um GIF animado de cada página que abrimos, com a que quebrou marcada em vermelho." },
     ],
-    price: "O resumo é grátis: quantos problemas, de que tipo, e o mais grave por inteiro. O relatório completo, com todos os problemas, o prompt para o agente e o replay, custa US$ 9, pagamento único.",
+    price: "O resumo é grátis: quantos problemas, de que tipo, e o mais grave por inteiro. O relatório completo, com todos os problemas, o prompt para o agente e o replay, custa R$ 49, pagamento único.",
   },
 } satisfies Record<Locale, unknown>;
 
