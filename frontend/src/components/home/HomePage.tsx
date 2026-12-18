@@ -14,22 +14,22 @@ import {
   ShieldCheck,
   CircleAlert,
   Cloud,
-  Github,
+  CloudOff,
+  EyeOff,
   Globe,
   TriangleAlert,
   Terminal,
-  Wrench,
 } from "lucide-react";
 import type { CSSProperties } from "react";
 import { CheckForm } from "@/components/check/CheckForm";
-import { STILLWORKS_COMMAND, StillworksCommand } from "@/components/home/StillworksCommand";
+import { ReportPreview } from "@/components/check/ReportPreview";
+import { STILLWORKS_COMMAND } from "@/components/home/StillworksCommand";
 import { TerminalPlayback } from "@/components/home/TerminalPlayback";
 import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Reveal";
 import { buttonClasses } from "@/components/ui/Button";
 import { PixelIcon } from "@/components/ui/Pixel";
 import { FoundingPriceAmount, FoundingPriceText } from "@/components/waitlist/FoundingPrice";
-import { StillworksBanner } from "@/components/waitlist/StillworksBanner";
 import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutButton";
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { HOME_COPY } from "@/content/home";
@@ -41,9 +41,10 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 /**
  * A home nos dois idiomas: a estrutura é a mesma, os textos vêm de content/home.tsx.
  *
- * A história, na ordem: o hero (a promessa da Publishub e os dois caminhos: o stillworks enquanto constrói, o
- * Publishub Cloud depois do deploy), o ecossistema (stillworks, Publishub Cloud e Publishub Agent), o Cloud com a tela
- * do Monitor e os quatro passos, privacidade, o que está disponível, preços, dúvidas e o convite final.
+ * A história, na ordem (2026-12-18, auditoria de conversão): o hero com a promessa e o teste grátis (a porta do que
+ * se vende) e, ao lado, um relatório de exemplo; o problema; como funciona (a tela do Monitor e os quatro passos);
+ * stillworks e Publishub Cloud; preços; segurança e privacidade; o que está disponível; dúvidas e o convite final, de
+ * novo com o teste grátis. O que ainda não existe (Publishub Agent, jornadas com login) fica só em "o que está disponível".
  *
  * Posicionamento (2026-12-17, docs/marca/posicionamento.md): a Publishub é a marca; o stillworks (open source) é a
  * porta para quem usa terminal e agente, o formulário do hero é a porta do Cloud. O que se vende é o relatório
@@ -55,7 +56,8 @@ const START_ANCHOR = "start";
 const EARLY_ACCESS_ANCHOR = "early-access";
 const HOW_ANCHOR = "how-it-works";
 const ECOSYSTEM_ANCHOR = "ecosystem";
-const ECOSYSTEM_ICONS = [Terminal, Cloud, Wrench];
+const ECOSYSTEM_ICONS = [Terminal, Cloud];
+const PROBLEM_ICONS = [Bot, CloudOff, EyeOff];
 const STEP_ICONS = [Plug, ScanSearch, MousePointerClick, FileSearch];
 const PRIVACY_ICONS = [KeyRound, ShieldCheck, Box, Database];
 const TOOLS = ["Claude Code", "Cursor", "Lovable", "Replit", "Bolt", "v0"];
@@ -295,9 +297,8 @@ export function HomePage({ locale }: { locale: Locale }) {
     <div lang={HTML_LANG[locale]}>
       <WaitlistTracker />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd(locale) }} />
-      <StillworksBanner locale={locale} />
 
-      {/* ---------- 1. hero: a promessa, as duas ações e a tela do produto ---------- */}
+      {/* ---------- 1. hero: a promessa e o teste grátis (a porta do que se vende); ao lado, o relatório que sai dele ---------- */}
       <section aria-labelledby="hero-heading" className="zone-blast relative overflow-hidden border-b border-line">
         <div className="container-page grid items-center gap-12 pb-20 pt-16 sm:pb-24 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-28 lg:pt-24">
           <div className="text-center lg:text-left">
@@ -307,47 +308,23 @@ export function HomePage({ locale }: { locale: Locale }) {
             <h1 id="hero-heading" className="enter mt-6 text-[2.5rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[3.3rem] xl:text-[3.6rem]" style={enter(80)}>
               {markPhrase(t.hero.h1, t.hero.h1Mark)}
             </h1>
-            <p className="enter mt-5 text-xl font-semibold sm:text-2xl" style={enter(140)}>
+            <p className="enter mx-auto mt-5 max-w-[58ch] text-lg text-muted sm:text-xl lg:mx-0" style={enter(140)}>
               {t.hero.sub}
             </p>
-            <p className="enter mx-auto mt-4 max-w-[58ch] text-lg text-muted lg:mx-0" style={enter(200)}>
-              {t.hero.description}
-            </p>
-            {/* o stillworks na frente: o comando e o GitHub; logo abaixo, o teste do app publicado (a porta do Cloud) */}
-            {/* no celular, quem chega quase nunca tem terminal: o teste do app publicado vem primeiro; no desktop, o stillworks */}
-            <div className="enter mx-auto mt-8 flex max-w-xl flex-col text-left lg:mx-0" style={enter(260)}>
-              <div className="lg:order-2 lg:mt-8">
-                <p className="text-[15px] font-semibold">{t.hero.noTerminal}</p>
-                <div className="mt-3">
-                  <CheckForm source="home_hero" locale={locale} submitLabel={t.hero.ctaPrimary} />
-                </div>
+            <div id={START_ANCHOR} className="enter mx-auto mt-8 max-w-xl scroll-mt-28 text-left lg:mx-0" style={enter(200)}>
+              <p className="text-[15px] font-semibold">{t.hero.noTerminal}</p>
+              <div className="mt-3">
+                <CheckForm source="home_hero" locale={locale} submitLabel={t.hero.ctaPrimary} />
               </div>
-              <div className="mt-8 lg:order-1 lg:mt-0">
-                <StillworksCommand label={t.hero.commandLabel} copy={t.hero.copy} copied={t.hero.copied} failed={t.hero.copyFailed} />
-                <a
-                  href={stillworksLink("home_hero")}
-                  data-cta="hero_stillworks_github"
-                  className={cn(buttonClasses("secondary"), "mt-3 w-full gap-2 sm:w-auto")}
-                >
-                  <Github aria-hidden="true" className="h-4 w-4" />
-                  {t.hero.github}
-                </a>
-              </div>
-              <a href={`#${HOW_ANCHOR}`} data-cta="hero_how_it_works" className="mt-3 inline-flex self-start lg:order-3 min-h-11 items-center gap-1.5 font-semibold text-ink">
+              <a href={`#${HOW_ANCHOR}`} data-cta="hero_how_it_works" className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink">
                 {t.hero.ctaSecondary}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </a>
             </div>
-            <p className="enter mt-6 text-[15px] text-muted" style={enter(320)}>
-              <span className="font-semibold text-success">{t.hero.liveLead}</span> {t.hero.liveText}{" "}
-              <a href={`#${PRICING_ANCHOR}`} data-cta="hero_monitor" className="font-semibold text-accent">
-                {t.hero.liveLink}
-              </a>
-            </p>
           </div>
 
           <div className="enter" style={enter(200)}>
-            <LoopTerminal locale={locale} />
+            <ReportPreview host="acme-notes.lovable.app" caption={t.hero.previewCaption} locale={locale} />
           </div>
         </div>
 
@@ -362,46 +339,29 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ---------- 2. o ecossistema: stillworks, Publishub Cloud e Publishub Agent ---------- */}
-      <section id={ECOSYSTEM_ANCHOR} aria-labelledby="ecosystem-heading" className="container-page scroll-mt-20 pt-20 sm:pt-28">
+      {/* ---------- 2. o problema: por que um app feito com IA quebra sem ninguém ver ---------- */}
+      <section aria-labelledby="problem-heading" className="container-page pt-20 sm:pt-28">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow">{t.ecosystem.eyebrow}</p>
-          <h2 id="ecosystem-heading" className={H2}>
-            {t.ecosystem.title}
+          <p className="eyebrow">{t.problem.eyebrow}</p>
+          <h2 id="problem-heading" className={H2}>
+            {t.problem.title}
           </h2>
-          <p className="mt-4 text-lg text-muted">{t.ecosystem.sub}</p>
         </Reveal>
         <ul className="mt-12 grid gap-4 lg:grid-cols-3">
-          {t.ecosystem.cards.map(({ name, status, text, cta }, index) => {
-            const Icon = ECOSYSTEM_ICONS[index];
-            const href = index === 0 ? stillworksLink("home_ecosystem") : startHref;
+          {t.problem.items.map(({ title, text }, index) => {
+            const Icon = PROBLEM_ICONS[index];
             return (
-              <Reveal as="li" key={name} delay={index * 70} className={cn("flex flex-col rounded-md border bg-card p-5", index === 0 ? "border-accent" : "border-line")}>
-                <div className="flex items-center justify-between gap-3">
-                  <span aria-hidden="true" className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface">
-                    <Icon className="h-5 w-5 text-purple-text" />
-                  </span>
-                  <span className={cn("tag", index === 2 ? "" : "tag-purple")}>{status}</span>
-                </div>
-                <h3 className="mt-4 text-xl font-bold">{name}</h3>
-                <p className="mt-1.5 flex-1 text-[15px] text-muted">{text}</p>
-                {cta && (
-                  <a
-                    href={href}
-                    data-cta={index === 0 ? "ecosystem_stillworks" : "ecosystem_cloud"}
-                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent"
-                  >
-                    {cta}
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                  </a>
-                )}
+              <Reveal as="li" key={title} delay={index * 70} className="rounded-md border border-line bg-card p-5">
+                <Icon aria-hidden="true" className="h-6 w-6 text-critical" />
+                <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+                <p className="mt-1.5 text-[15px] text-muted">{text}</p>
               </Reveal>
             );
           })}
         </ul>
       </section>
 
-      {/* ---------- 3. o Publishub Cloud: a tela do Monitor e os quatro passos ---------- */}
+      {/* ---------- 3. como funciona: a tela do Monitor e os quatro passos ---------- */}
       <section id={HOW_ANCHOR} aria-labelledby="how-heading" className="container-page scroll-mt-20 py-20 sm:py-28">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
           <Reveal className="max-w-2xl">
@@ -438,71 +398,52 @@ export function HomePage({ locale }: { locale: Locale }) {
         </p>
       </section>
 
-      {/* ---------- 4. privacidade: só o que o código faz de verdade ---------- */}
-      <section id="privacy" aria-labelledby="privacy-heading" className="container-page py-20 sm:py-28">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
-          <Reveal>
-            <p className="eyebrow">{t.privacy.eyebrow}</p>
-            <h2 id="privacy-heading" className={H2}>
-              {t.privacy.title}
-            </h2>
-            <p className="mt-4 text-lg text-muted">{t.privacy.sub}</p>
-            <Link href="/privacy" className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold">
-              {t.privacy.link}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </Reveal>
-          <ul className="grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
-            {t.privacy.items.map(({ title, text }, index) => {
-              const Icon = PRIVACY_ICONS[index];
-              return (
-                <li key={title} className="bg-card p-6">
-                  <Icon aria-hidden="true" className="h-6 w-6 text-accent" />
-                  <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-                  <p className="mt-1.5 text-[15px] text-muted">{text}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      {/* ---------- 5. o que está disponível hoje, em desenvolvimento e planejado ---------- */}
-      <section id="status" aria-labelledby="status-heading" className="border-y border-line bg-surface">
-        <div className="container-page py-20 sm:py-28">
+      {/* ---------- 4. stillworks e Publishub Cloud: enquanto constrói e depois do deploy ---------- */}
+      <section id={ECOSYSTEM_ANCHOR} aria-labelledby="ecosystem-heading" className="container-page scroll-mt-20 pb-20 sm:pb-28">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
           <Reveal className="max-w-2xl">
-            <p className="eyebrow">{t.status.eyebrow}</p>
-            <h2 id="status-heading" className={H2}>
-              {t.status.title}
+            <p className="eyebrow">{t.ecosystem.eyebrow}</p>
+            <h2 id="ecosystem-heading" className={H2}>
+              {t.ecosystem.title}
             </h2>
-            <p className="mt-4 text-lg text-muted">{t.status.sub}</p>
+            <p className="mt-4 text-lg text-muted">{t.ecosystem.sub}</p>
           </Reveal>
-          <div className="mt-12 grid gap-4 lg:grid-cols-[1.35fr_1fr_1fr]">
-            {t.status.columns.map(({ label, items }, index) => {
-              const s = STATUS_STYLE[index];
-              return (
-                <Reveal key={label} delay={index * 70} className={cn("rounded-md border bg-card p-6", index === 0 ? "border-2 border-success" : "border-line")}>
-                  <h3 className={cn("flex items-center gap-2 border-b pb-3 font-pixel text-base font-bold uppercase tracking-[0.06em]", s.tone, s.border)}>
-                    <span aria-hidden="true" className={cn("h-2.5 w-2.5 rounded-full", s.dot)} />
-                    {label}
-                  </h3>
-                  <ul className={cn("mt-4 grid gap-3 text-[15px]", index > 0 && "text-muted")}>
-                    {items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        {index === 0 ? <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-success" /> : <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-line-strong" />}
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              );
-            })}
-          </div>
-          <p className="mt-6 text-[15px] text-muted">{t.status.noDates}</p>
+          {/* o stillworks em ação: um terminal com o `stillworks dev` pegando um bug que o agente criou */}
+          <Reveal delay={120}>
+            <LoopTerminal locale={locale} />
+          </Reveal>
         </div>
+        <ul className="mt-12 grid gap-4 lg:grid-cols-2">
+          {t.ecosystem.cards.map(({ name, status, text, cta }, index) => {
+            const Icon = ECOSYSTEM_ICONS[index];
+            const href = index === 0 ? stillworksLink("home_ecosystem") : startHref;
+            return (
+              <Reveal as="li" key={name} delay={index * 70} className={cn("flex flex-col rounded-md border bg-card p-5", index === 0 ? "border-accent" : "border-line")}>
+                <div className="flex items-center justify-between gap-3">
+                  <span aria-hidden="true" className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface">
+                    <Icon className="h-5 w-5 text-purple-text" />
+                  </span>
+                  <span className={cn("tag", index === 2 ? "" : "tag-purple")}>{status}</span>
+                </div>
+                <h3 className="mt-4 text-xl font-bold">{name}</h3>
+                <p className="mt-1.5 flex-1 text-[15px] text-muted">{text}</p>
+                {cta && (
+                  <a
+                    href={href}
+                    data-cta={index === 0 ? "ecosystem_stillworks" : "ecosystem_cloud"}
+                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent"
+                  >
+                    {cta}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                )}
+              </Reveal>
+            );
+          })}
+        </ul>
       </section>
 
-      {/* ---------- 6. preços: o grátis e o Founding Customers (o que existe hoje) ---------- */}
+      {/* ---------- 5. preços: o teste grátis, o relatório completo e o Monitor ---------- */}
       <section id={PRICING_ANCHOR} aria-labelledby="pricing-heading" className="container-page scroll-mt-20 py-20 sm:py-28">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">{t.plans.eyebrow}</p>
@@ -605,7 +546,71 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ---------- 7. dúvidas ---------- */}
+      {/* ---------- 6. segurança e privacidade: só o que o código faz de verdade ---------- */}
+      <section id="privacy" aria-labelledby="privacy-heading" className="container-page py-20 sm:py-28">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
+          <Reveal>
+            <p className="eyebrow">{t.privacy.eyebrow}</p>
+            <h2 id="privacy-heading" className={H2}>
+              {t.privacy.title}
+            </h2>
+            <p className="mt-4 text-lg text-muted">{t.privacy.sub}</p>
+            <Link href="/privacy" className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold">
+              {t.privacy.link}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </Reveal>
+          <ul className="grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
+            {t.privacy.items.map(({ title, text }, index) => {
+              const Icon = PRIVACY_ICONS[index];
+              return (
+                <li key={title} className="bg-card p-6">
+                  <Icon aria-hidden="true" className="h-6 w-6 text-accent" />
+                  <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+                  <p className="mt-1.5 text-[15px] text-muted">{text}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- 7. o que está disponível hoje, em desenvolvimento e planejado ---------- */}
+      <section id="status" aria-labelledby="status-heading" className="border-y border-line bg-surface">
+        <div className="container-page py-20 sm:py-28">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow">{t.status.eyebrow}</p>
+            <h2 id="status-heading" className={H2}>
+              {t.status.title}
+            </h2>
+            <p className="mt-4 text-lg text-muted">{t.status.sub}</p>
+          </Reveal>
+          <div className="mt-12 grid gap-4 lg:grid-cols-[1.35fr_1fr_1fr]">
+            {t.status.columns.map(({ label, items }, index) => {
+              const s = STATUS_STYLE[index];
+              return (
+                <Reveal key={label} delay={index * 70} className={cn("rounded-md border bg-card p-6", index === 0 ? "border-2 border-success" : "border-line")}>
+                  <h3 className={cn("flex items-center gap-2 border-b pb-3 font-pixel text-base font-bold uppercase tracking-[0.06em]", s.tone, s.border)}>
+                    <span aria-hidden="true" className={cn("h-2.5 w-2.5 rounded-full", s.dot)} />
+                    {label}
+                  </h3>
+                  <ul className={cn("mt-4 grid gap-3 text-[15px]", index > 0 && "text-muted")}>
+                    {items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        {index === 0 ? <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-success" /> : <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-line-strong" />}
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              );
+            })}
+          </div>
+          <p className="mt-6 text-[15px] text-muted">{t.status.noDates}</p>
+        </div>
+      </section>
+
+      {/* ---------- 8. dúvidas ---------- */}
       <section id="faq" aria-labelledby="faq-heading" className="border-y border-line bg-surface">
         <div className="container-page grid gap-8 py-20 sm:py-28 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
           <h2 id="faq-heading" className="text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]">
@@ -615,7 +620,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ---------- 8. convite final: o plano pago e, para quem quer olhar de graça, o teste das páginas públicas ---------- */}
+      {/* ---------- 9. convite final: o teste grátis; ao lado, o Monitor para quem já quer o teste todo dia ---------- */}
       <section id={EARLY_ACCESS_ANCHOR} aria-labelledby="final-heading" className="container-page scroll-mt-20 py-20 sm:py-28">
         <div className="zone-blast grid items-start gap-10 rounded-md border border-line-strong p-6 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
           <div>
@@ -623,7 +628,18 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.final.title}
             </h2>
             <p className="mt-4 max-w-prose text-lg text-muted">{t.final.text}</p>
-            <div className="mt-6 max-w-md">
+            <CheckForm source="home_final" locale={locale} submitLabel={t.hero.ctaPrimary} className="mt-6 max-w-xl" />
+            <p className="mt-5 text-[15px] text-muted">
+              {t.final.signupLead}{" "}
+              <Link href="/check/signup" data-cta="home_signup_test" className="font-semibold text-accent">
+                {t.final.signupLink}
+              </Link>
+            </p>
+          </div>
+          <div className="lg:border-l lg:border-line lg:pl-10">
+            <h3 className="text-xl font-semibold">{t.final.checkTitle}</h3>
+            <p className="mt-2 text-[15px] text-muted">{t.final.checkText}</p>
+            <div className="mt-5 max-w-md">
               <FoundingCheckoutButton label={t.final.submit} locale={locale} />
               <p className="mt-3 text-[15px] text-muted">
                 <strong className="text-ink">
@@ -632,17 +648,6 @@ export function HomePage({ locale }: { locale: Locale }) {
                 {t.final.terms}
               </p>
             </div>
-          </div>
-          <div id={START_ANCHOR} className="scroll-mt-28 lg:border-l lg:border-line lg:pl-10">
-            <h3 className="text-xl font-semibold">{t.final.checkTitle}</h3>
-            <p className="mt-2 text-[15px] text-muted">{t.final.checkText}</p>
-            <CheckForm source="home_final" locale={locale} className="mt-5" />
-            <p className="mt-5 text-[15px] text-muted">
-              {t.final.signupLead}{" "}
-              <Link href="/check/signup" data-cta="home_signup_test" className="font-semibold text-accent">
-                {t.final.signupLink}
-              </Link>
-            </p>
           </div>
         </div>
       </section>

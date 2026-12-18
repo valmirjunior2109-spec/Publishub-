@@ -39,6 +39,15 @@ const COPY = {
  * O teste grátis: só a URL do app → POST /api/check → o relatório em /check/[id]. Sem e-mail: desde dezembro de 2026
  * não há lista de espera, e o caminho depois do relatório é o plano pago (Founding Customers).
  */
+/**
+ * Por que o teste não começou (URL vazia, inválida, bloqueada, limite, erro do servidor ou da rede): vai para o funil
+ * como cta_click "check_fail_<código>", sem migração no banco, e o painel do admin conta cada motivo.
+ */
+function checkFailed(code: string) {
+  const reason = code.toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 28);
+  sendFunnelEvent("cta_click", `check_fail_${reason}`);
+}
+
 export function CheckForm({ source, className, locale = "en", submitLabel, placeholder }: { source: string; className?: string; locale?: Locale; submitLabel?: string; placeholder?: string }) {
   const t = COPY[locale];
   const ids = { url: useId(), error: useId(), note: useId() };
@@ -53,6 +62,7 @@ export function CheckForm({ source, className, locale = "en", submitLabel, place
     if (busy) return;
     sendFunnelEvent("cta_click", `check_${source}`);
     if (!url.trim()) {
+      checkFailed("empty");
       setError(t.needUrl);
       inputRef.current?.focus();
       return;
@@ -66,7 +76,10 @@ export function CheckForm({ source, className, locale = "en", submitLabel, place
         deleteToken?: string;
         error?: { message?: string; code?: string };
       };
-      if (!response.ok || !data.id) throw new Error(apiError(locale, data.error, t.startError));
+      if (!response.ok || !data.id) {
+        checkFailed(data.error?.code ?? `http_${response.status}`);
+        throw new Error(apiError(locale, data.error, t.startError));
+      }
       // só este navegador pode apagar o relatório depois
       try {
         if (data.deleteToken) window.localStorage.setItem(deleteTokenKey(data.id), data.deleteToken);
@@ -76,6 +89,7 @@ export function CheckForm({ source, className, locale = "en", submitLabel, place
       track("app_check_started", { source });
       router.push(localePath(locale, `/check/${data.id}`));
     } catch (err) {
+      if (err instanceof TypeError) checkFailed("network");
       setError(err instanceof Error ? err.message : t.startError);
       setBusy(false);
       inputRef.current?.focus();

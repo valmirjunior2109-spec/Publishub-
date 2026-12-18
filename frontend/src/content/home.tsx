@@ -38,9 +38,9 @@ const R = FOUNDING_TERMS.refundDays;
 
 const en = {
   meta: {
-    title: "Know your AI-built app still works",
+    title: "Your AI-built app just broke. Find out why.",
     description:
-      "Publishub checks apps built with AI in a real browser and finds crashes, failed requests and broken pages. stillworks (open source) checks every change on your machine; Publishub Cloud checks your live app every day and emails you when something new breaks.",
+      "Publishub tests your app in a real browser, finds broken pages, JavaScript errors and failed requests, and gives you the evidence to fix them, ready for your coding agent. Free check, no sign-up.",
     keywords: [
       "stillworks",
       "verification loop for AI coding agents",
@@ -57,20 +57,20 @@ const en = {
     ],
   },
   hero: {
-    tag: "For apps built with AI agents",
-    h1: "Know your AI-built app still works.",
+    tag: "For apps built with Lovable, Bolt, v0, Cursor and Claude Code",
+    h1: "Your AI-built app just broke. Find out why.",
     // o trecho do h1 que ganha o marca-texto amarelo
-    h1Mark: "still works.",
-    sub: "While you build, with stillworks. After you ship, with Publishub Cloud.",
-    description:
-      "Publishub opens your app in a real browser and finds what broke: crashes, failed requests, broken pages and flows. On your machine, stillworks checks every change your agent makes. On your live app, Publishub Cloud checks every day and emails you when something new breaks.",
+    h1Mark: "Find out why.",
+    sub: "Publishub tests your application in a real browser, detects broken pages and browser errors, and gives you actionable evidence to fix problems faster.",
+    description: "",
     commandLabel: "While you build · stillworks, free and open source",
     copy: "Copy",
     copied: "Copied",
     copyFailed: "Copy it from the box",
     github: "Star stillworks on GitHub",
-    noTerminal: "Already live · Publishub Cloud: check your deployed app, free",
-    ctaPrimary: "Check my app free",
+    noTerminal: "Paste your app's URL. The result takes about a minute.",
+    ctaPrimary: "Test your app for free",
+    previewCaption: "What the check gives you. Illustration: the app and its results are a made-up example.",
     ctaSecondary: "See how it works",
     liveLead: "App already live?",
     liveText: "Publishub Monitor checks it every day and emails you when something new breaks.",
@@ -122,10 +122,28 @@ const en = {
     reportText: "2 new problems, with the failing request, screenshots and a prompt for your coding agent",
     reportAction: "Copy for Claude Code",
   },
+  problem: {
+    eyebrow: "The problem",
+    title: "The build passed. The app is still broken.",
+    items: [
+      {
+        title: "Your agent says it's done",
+        text: "Cursor, Claude Code or Lovable finish the task and the code compiles. Nobody opened the app to see if the page actually works.",
+      },
+      {
+        title: "It breaks after the deploy",
+        text: "A missing environment variable, a 404 on a linked page, a request that returns 401 in production. It worked on your machine.",
+      },
+      {
+        title: "Your users find it first",
+        text: "Most of these errors only show up in the browser console. Your visitor sees a blank screen and leaves without telling you.",
+      },
+    ],
+  },
   ecosystem: {
-    eyebrow: "One engine, three places",
-    title: "From your terminal to your live app.",
-    sub: "Same browser checks, same report written for your agent. Start free and open source; add the cloud when your app is live.",
+    eyebrow: "While you build, and after you ship",
+    title: "stillworks on your machine. Publishub Cloud on your live app.",
+    sub: "Same browser checks, same report written for your agent. stillworks is free and open source; Publishub Cloud needs no terminal.",
     cards: [
       {
         name: "stillworks",
@@ -138,12 +156,6 @@ const en = {
         status: "Available for public pages",
         text: "The same engine on your deployed app, with no terminal: a free summary in a minute, the full report for US$ 9, and the Monitor, which checks every day and emails you when something new breaks (US$ 19/month).",
         cta: "Check my app free",
-      },
-      {
-        name: "Publishub Agent",
-        status: "Planned",
-        text: "Takes the report, fixes the bug in your repository and proves the fix with stillworks before you review it. Nothing is applied without you.",
-        cta: "",
       },
     ],
   },
@@ -331,12 +343,12 @@ const en = {
     },
   ] as FaqItem[],
   final: {
-    title: "Want to know the day your app breaks?",
-    text: "The Publishub Monitor checks your public pages every day and emails you only when something new breaks. Fully automatic.",
+    title: "Find out what's broken before your users do.",
+    text: "Paste your app's URL. In about a minute you'll know whether your public pages load, your requests succeed and your links work. Free, no sign-up, read-only.",
     submit: "Turn on daily monitoring",
     terms: ` from the day you subscribe. Cancel yourself anytime; your first payment is refundable on request within ${R} days.`,
-    checkTitle: "Want to try it right now?",
-    checkText: "Paste your app's URL. In about a minute you'll know whether your public pages load, your requests succeed and your links work.",
+    checkTitle: "Want to know the day it breaks?",
+    checkText: "The Publishub Monitor checks your public pages every day and emails you only when something new breaks. Fully automatic.",
     signupLead: "Want your sign-up tested too?",
     signupLink: "Run the sign-up test",
   },
@@ -346,9 +358,9 @@ export type HomeCopy = typeof en;
 
 const pt: HomeCopy = {
   meta: {
-    title: "Saiba que seu app feito com IA ainda funciona",
+    title: "Seu app feito com IA quebrou. Descubra por quê.",
     description:
-      "A Publishub testa apps feitos com IA num navegador real e encontra erros, requisições com falha e páginas quebradas. O stillworks (open source) testa cada mudança na sua máquina; o Publishub Cloud verifica seu app publicado todo dia e te avisa por e-mail quando algo novo quebra.",
+      "A Publishub testa seu app num navegador real, encontra páginas quebradas, erros de JavaScript e requisições com falha, e te dá a evidência para corrigir, pronta para o seu agente de IA. Teste grátis, sem cadastro.",
     keywords: [
       "stillworks",
       "loop de verificação para agentes de IA",
@@ -365,19 +377,19 @@ const pt: HomeCopy = {
     ],
   },
   hero: {
-    tag: "Para apps feitos com agentes de IA",
-    h1: "Saiba que seu app feito com IA ainda funciona.",
-    h1Mark: "ainda funciona.",
-    sub: "Enquanto você constrói, com o stillworks. Depois do deploy, com o Publishub Cloud.",
-    description:
-      "A Publishub abre seu app num navegador real e encontra o que quebrou: erros, requisições com falha, páginas e fluxos quebrados. Na sua máquina, o stillworks testa cada mudança do seu agente. No app publicado, o Publishub Cloud verifica todo dia e te avisa por e-mail quando algo novo quebra.",
+    tag: "Para apps feitos com Lovable, Bolt, v0, Cursor e Claude Code",
+    h1: "Seu app feito com IA quebrou. Descubra por quê.",
+    h1Mark: "Descubra por quê.",
+    sub: "A Publishub testa seu app num navegador real, encontra páginas quebradas e erros no navegador, e te dá a evidência para corrigir mais rápido.",
+    description: "",
     commandLabel: "Enquanto você constrói · stillworks, grátis e open source",
     copy: "Copiar",
     copied: "Copiado",
     copyFailed: "Copie da caixa",
     github: "Dar estrela no stillworks no GitHub",
-    noTerminal: "App no ar · Publishub Cloud: teste seu app publicado, grátis",
+    noTerminal: "Cole a URL do seu app. O resultado sai em cerca de um minuto.",
     ctaPrimary: "Testar meu app grátis",
+    previewCaption: "O que o teste te entrega. Ilustração: o app e os resultados são um exemplo inventado.",
     ctaSecondary: "Veja como funciona",
     liveLead: "App já no ar?",
     liveText: "O Publishub Monitor verifica todo dia e te avisa por e-mail quando algo novo quebra.",
@@ -427,10 +439,28 @@ const pt: HomeCopy = {
     reportText: "2 problemas novos, com a requisição que falhou, prints e um prompt para o seu agente de código",
     reportAction: "Copiar para o Claude Code",
   },
+  problem: {
+    eyebrow: "O problema",
+    title: "O build passou. O app continua quebrado.",
+    items: [
+      {
+        title: "O agente diz que terminou",
+        text: "O Cursor, o Claude Code ou o Lovable terminam a tarefa e o código compila. Ninguém abriu o app para ver se a página funciona de verdade.",
+      },
+      {
+        title: "Quebra depois do deploy",
+        text: "Uma variável de ambiente que faltou, um 404 numa página com link, uma requisição que dá 401 em produção. Na sua máquina funcionava.",
+      },
+      {
+        title: "Seu usuário descobre primeiro",
+        text: "A maioria desses erros só aparece no console do navegador. Quem visita vê uma tela em branco e vai embora sem te avisar.",
+      },
+    ],
+  },
   ecosystem: {
-    eyebrow: "Um motor, três lugares",
-    title: "Do seu terminal ao seu app no ar.",
-    sub: "Os mesmos testes no navegador, o mesmo relatório escrito para o seu agente. Comece grátis e open source; some a nuvem quando o app estiver no ar.",
+    eyebrow: "Enquanto você constrói, e depois do deploy",
+    title: "O stillworks na sua máquina. O Publishub Cloud no seu app no ar.",
+    sub: "Os mesmos testes no navegador, o mesmo relatório escrito para o seu agente. O stillworks é grátis e open source; o Publishub Cloud não precisa de terminal.",
     cards: [
       {
         name: "stillworks",
@@ -443,12 +473,6 @@ const pt: HomeCopy = {
         status: "Disponível para páginas públicas",
         text: "O mesmo motor no seu app publicado, sem terminal: resumo grátis em um minuto, relatório completo por R$ 49 e o Monitor, que verifica todo dia e te avisa por e-mail quando algo novo quebra (US$ 19/mês).",
         cta: "Testar meu app grátis",
-      },
-      {
-        name: "Publishub Agent",
-        status: "Planejado",
-        text: "Pega o relatório, corrige o bug no seu repositório e prova a correção com o stillworks antes de você revisar. Nada é aplicado sem você.",
-        cta: "",
       },
     ],
   },
@@ -636,12 +660,12 @@ const pt: HomeCopy = {
     },
   ] as FaqItem[],
   final: {
-    title: "Quer saber no dia em que seu app quebrar?",
-    text: "O Publishub Monitor verifica suas páginas públicas todo dia e te avisa por e-mail só quando algo novo quebra. Tudo automático.",
+    title: "Descubra o que quebrou antes do seu usuário.",
+    text: "Cole a URL do seu app. Em cerca de um minuto você sabe se as páginas públicas carregam, se as requisições funcionam e se os links levam a algum lugar. Grátis, sem cadastro, só leitura.",
     submit: "Ligar o monitor diário",
     terms: ` a partir do dia em que você assina. Cancele sozinho quando quiser; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
-    checkTitle: "Quer testar agora?",
-    checkText: "Cole a URL do seu app. Em cerca de um minuto você sabe se as páginas públicas carregam, se as requisições funcionam e se os links levam a algum lugar.",
+    checkTitle: "Quer saber no dia em que quebrar?",
+    checkText: "O Publishub Monitor verifica suas páginas públicas todo dia e te avisa por e-mail só quando algo novo quebra. Tudo automático.",
     signupLead: "Quer testar o cadastro também?",
     signupLink: "Fazer o teste de cadastro",
   },
