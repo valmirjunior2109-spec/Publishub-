@@ -208,6 +208,12 @@ const en = {
       },
     ],
     link: "Read the privacy policy",
+    points: [
+      "Read-only: never logs in, submits forms or clicks “delete”",
+      "No code, repository, keys or passwords needed",
+      "A fresh, isolated browser for every check",
+      "Secrets redacted from reports; delete any report anytime",
+    ],
   },
   roadmap: {
     eyebrow: "Roadmap",
@@ -291,25 +297,8 @@ const en = {
       a: "A way to know your AI-built app broke before your users do. It opens your deployed app in a real browser and reports crashes, failed requests and broken pages with the evidence: for free, with a paid full report that your coding agent can act on. It's built for apps made with Claude Code, Cursor, Lovable, Replit, Bolt and v0. It isn't a social media or publishing tool.",
     },
     {
-      q: "Which integrations does Publishub have?",
-      a: (
-        <>
-          Today Publishub works from your app&apos;s URL, so it works with any stack and any host. Reports are written to paste into Claude Code, Cursor or any coding agent. If you want it inside your agent or CI,{" "}
-          <a href={STILLWORKS_URL}>stillworks</a> (the open-source engine) runs as an MCP server and a CLI. Repository and GitHub integration is planned, not available yet.
-        </>
-      ),
-    },
-    {
       q: "Does Publishub need access to my code or repository?",
       a: "No. Publishub tests the deployed app through its URL, the way a visitor would. It never reads your source code, and there's no repository connection today.",
-    },
-    {
-      q: "What permissions does Publishub need?",
-      a: "None for the free check: it only opens public pages and never logs in or submits forms. The sign-up test submits a real form, so it only runs after you add a publishub-verification meta tag to your home page, which proves the site is yours. Remove the tag and it stops working on your site.",
-    },
-    {
-      q: "Do I need to give Publishub tokens, passwords or API keys?",
-      a: "No. Publishub never asks for your API keys, tokens or passwords. The sign-up test creates its own test account with a @getpublishub.com email that it shows in the report, so you can delete it later. Keys, tokens and emails found in the evidence are redacted from reports.",
     },
     {
       q: "What happens to my data?",
@@ -524,6 +513,12 @@ const pt: HomeCopy = {
       },
     ],
     link: "Ler a política de privacidade (em inglês)",
+    points: [
+      "Só leitura: nunca faz login, envia formulário ou clica em “apagar”",
+      "Sem acesso a código, repositório, chaves ou senhas",
+      "Um navegador novo e isolado a cada teste",
+      "Segredos apagados dos relatórios; apague qualquer relatório quando quiser",
+    ],
   },
   roadmap: {
     eyebrow: "Roadmap",
@@ -607,25 +602,8 @@ const pt: HomeCopy = {
       a: "Um jeito de saber que seu app feito com IA quebrou antes dos seus usuários. Ela abre seu app publicado num navegador real e mostra erros, requisições com falha e páginas quebradas, com a evidência: de graça, com um relatório completo pago que seu agente de IA consegue usar. É feita para apps criados com Claude Code, Cursor, Lovable, Replit, Bolt e v0. Não é uma ferramenta de redes sociais nem de publicação.",
     },
     {
-      q: "Quais integrações a Publishub tem?",
-      a: (
-        <>
-          Hoje a Publishub funciona a partir da URL do seu app, então serve para qualquer stack e qualquer hospedagem. Os relatórios são feitos para colar no Claude Code, no Cursor ou em outro agente. Se você quer o teste
-          dentro do seu agente ou do CI, o <a href={STILLWORKS_URL}>stillworks</a> (o motor open source) roda como servidor MCP e CLI. A integração com repositório e GitHub é planejada, ainda não está disponível.
-        </>
-      ),
-    },
-    {
       q: "A Publishub precisa de acesso ao meu código ou repositório?",
       a: "Não. A Publishub testa o app publicado pela URL, como um visitante faria. Ela nunca lê seu código-fonte, e hoje não existe conexão com repositório.",
-    },
-    {
-      q: "Quais permissões a Publishub precisa?",
-      a: "Nenhuma para o teste grátis: ele só abre páginas públicas e nunca faz login nem envia formulários. O teste de cadastro envia um formulário de verdade, então só roda depois que você coloca a meta tag publishub-verification na sua página inicial, provando que o site é seu. Tire a tag e ele para de funcionar no seu site.",
-    },
-    {
-      q: "Preciso dar tokens, senhas ou chaves de API para a Publishub?",
-      a: "Não. A Publishub nunca pede suas chaves de API, tokens ou senhas. O teste de cadastro cria a própria conta de teste, com um e-mail @getpublishub.com que aparece no relatório, para você apagar depois. Chaves, tokens e e-mails que aparecem na evidência são removidos dos relatórios.",
     },
     {
       q: "O que acontece com os meus dados?",
