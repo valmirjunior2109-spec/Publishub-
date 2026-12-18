@@ -295,19 +295,19 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       {/* ---------- 1. hero: a promessa e o teste grátis (a porta do que se vende); ao lado, o relatório que sai dele ---------- */}
       <section aria-labelledby="hero-heading" className="zone-blast relative overflow-hidden border-b border-line">
-        <div className="container-page grid items-center gap-12 pb-20 pt-8 sm:pb-24 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-28 lg:pt-24">
+        <div className="container-page grid items-center gap-12 pb-20 pt-8 sm:pb-24 sm:pt-20 [@media(max-height:600px)]:!pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-28 lg:pt-24">
           <div className="text-center lg:text-left">
-            {/* no celular o selo sai: a lista de ferramentas logo abaixo do hero já diz para quem é, e o teste sobe para a primeira tela */}
-            <p className="enter hidden justify-center sm:flex lg:justify-start" style={enter(0)}>
+            {/* no celular, e em telas baixas (capa dos dobráveis, iPhone Duo aberto deitado), o selo sai: a lista de ferramentas logo abaixo do hero já diz para quem é, e o teste sobe para a primeira tela */}
+            <p className="enter hidden justify-center sm:flex lg:justify-start [@media(max-height:600px)]:!hidden" style={enter(0)}>
               <span className="tag tag-purple">{t.hero.tag}</span>
             </p>
-            <h1 id="hero-heading" className="enter text-[2.15rem] font-extrabold sm:mt-6 leading-[1.05] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[3.3rem] xl:text-[3.6rem]" style={enter(80)}>
+            <h1 id="hero-heading" className="enter text-[2.15rem] font-extrabold sm:mt-6 [@media(max-height:600px)]:!mt-0 [@media(max-height:600px)]:!text-[2rem] leading-[1.05] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[3.3rem] xl:text-[3.6rem]" style={enter(80)}>
               {markPhrase(t.hero.h1, t.hero.h1Mark)}
             </h1>
-            <p className="enter mx-auto mt-4 max-w-[58ch] text-base text-muted sm:mt-5 sm:text-xl lg:mx-0" style={enter(140)}>
+            <p className="enter mx-auto mt-4 max-w-[58ch] text-base text-muted sm:mt-5 sm:text-xl lg:mx-0 [@media(max-height:600px)]:!mt-3 [@media(max-height:600px)]:!text-base [@media(max-height:480px)]:!hidden" style={enter(140)}>
               {t.hero.sub}
             </p>
-            <div id={START_ANCHOR} className="enter mx-auto mt-6 max-w-xl scroll-mt-28 text-left sm:mt-8 lg:mx-0" style={enter(200)}>
+            <div id={START_ANCHOR} className="enter mx-auto mt-6 max-w-xl scroll-mt-28 text-left sm:mt-8 lg:mx-0 [@media(max-height:600px)]:!mt-4" style={enter(200)}>
               <p className="text-[15px] font-semibold">{t.hero.noTerminal}</p>
               <div className="mt-3">
                 <CheckForm source="home_hero" locale={locale} submitLabel={t.hero.ctaPrimary} />
