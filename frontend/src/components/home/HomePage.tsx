@@ -504,16 +504,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               <FoundingPriceAmount locale={locale} />
             </p>
             <p className="mt-4 border-l-4 border-success bg-accent-soft px-4 py-3 text-[15px]">{t.plans.founding.first}</p>
-            {/* o produto ainda está no começo: o card diz por que o preço vale hoje, logo abaixo do preço */}
-            <p className="mt-5 font-semibold">{t.plans.founding.whyTitle}</p>
-            <ul className="mt-3 grid gap-2.5 text-[15px]">
-              {t.plans.founding.why.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-success" />
-                  {item}
-                </li>
-              ))}
-            </ul>
             <p className="mt-5 font-semibold">{t.plans.founding.perksTitle}</p>
             <ul className="mt-3 grid gap-2.5 text-[15px]">
               {t.plans.founding.perks.map((item) => (
@@ -523,21 +513,8 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[15px] font-semibold text-muted">{t.plans.founding.launchTitle}</p>
-            <ul className="mt-2 grid gap-2 text-[15px] text-muted">
-              {t.plans.founding.launchPerks.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-line-strong" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-[15px]">
-              {t.plans.founding.billingA}{" "}
-              <strong>
-                <FoundingPriceText locale={locale} />
-              </strong>
-              {t.plans.founding.billingB}
+            <p className="mt-4 text-[15px] text-muted">
+              {t.plans.founding.launchTitle} {t.plans.founding.launchPerks.map((item, i) => (i ? item.charAt(0).toLowerCase() + item.slice(1) : item)).join("; ")}.
             </p>
             <div className="mt-auto pt-7">
               <div>
@@ -557,28 +534,25 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ---------- 6. segurança e privacidade: só o que o código faz de verdade ---------- */}
-      <section id="privacy" aria-labelledby="privacy-heading" className="container-page py-20 sm:py-28">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
-          <Reveal>
-            <p className="eyebrow">{t.privacy.eyebrow}</p>
-            <h2 id="privacy-heading" className={H2}>
+      {/* ---------- 6. segurança e privacidade: uma faixa curta, com o link para a política inteira ---------- */}
+      <section id="privacy" aria-labelledby="privacy-heading" className="container-page pb-20 sm:pb-28">
+        <div className="rounded-md border border-line bg-card p-6 sm:p-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="privacy-heading" className="text-2xl font-bold">
               {t.privacy.title}
             </h2>
-            <p className="mt-4 text-lg text-muted">{t.privacy.sub}</p>
-            <Link href="/privacy" className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center gap-1.5 font-semibold">
               {t.privacy.link}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
-          </Reveal>
-          <ul className="grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
-            {t.privacy.items.map(({ title, text }, index) => {
+          </div>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {t.privacy.points.map((point, index) => {
               const Icon = PRIVACY_ICONS[index];
               return (
-                <li key={title} className="bg-card p-6">
-                  <Icon aria-hidden="true" className="h-6 w-6 text-accent" />
-                  <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-                  <p className="mt-1.5 text-[15px] text-muted">{text}</p>
+                <li key={point} className="flex items-start gap-3 text-[15px]">
+                  <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  {point}
                 </li>
               );
             })}
