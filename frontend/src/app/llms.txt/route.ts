@@ -13,7 +13,7 @@ export function GET() {
   const lines = [
     `# ${SITE_NAME}`,
     "",
-    "> Publishub is an AI application testing tool: it tests apps built with AI coding tools (Lovable, Bolt, v0, Replit, Cursor, Claude Code, Codex) in a real browser and finds broken pages, failed requests and JavaScript crashes before their users do. Available today: Publishub Check (a free, read-only check of an app's public pages in a real browser, with a free summary and a full report for the coding agent at US$ 9, one-time) and Publishub Monitor (a daily check of those pages that emails only when something new breaks, US$ 19/month). In development: automated tests of user journeys behind a login (sign-up, login, checkout), compared with the last working version, and checks for the most common security mistakes in AI-built apps (not a full security audit). Planned: Publishub Agent, which fixes the bug from the report and proves the fix with stillworks. stillworks is Publishub's open-source verification loop for AI coding agents (Node.js and TypeScript, MIT).",
+    "> Publishub is an AI application testing tool: it tests apps built with AI coding tools (Lovable, Bolt, v0, Replit, Cursor, Claude Code, Codex) in a real browser and finds broken pages, failed requests and JavaScript crashes before their users do. Available today: Publishub Check, a free, read-only check of an app's public pages in a real browser, with a free summary and a full report for the coding agent (US$ 9, or R$ 49 in Brazil, one-time). Roadmap, not available yet: Publishub Monitor (the same check every day, with an email when something new breaks), Publishub Cloud (sign-up, login and checkout journeys tested in the cloud), Publishub Workbench (one workspace for all your apps, reports and history) and Publishub Agent (fixes the bug from the report and proves the fix). stillworks is Publishub's open-source verification engine for AI coding agents (Node.js and TypeScript, MIT).",
     "",
     "Publishub is not a social media, publishing or content creator tool: it does not post, schedule or analyze social profiles, posts or videos. It tests web apps given their URL. To test an app, use the free check at " + `${SITE_URL}/check` + ".",
     "",
@@ -29,8 +29,7 @@ export function GET() {
     "",
     "## Product",
     "",
-    `- [Publishub](${SITE_URL}/): AI app testing in a real browser. Available: Publishub Check and Publishub Monitor (public pages). In development: an app's real user journeys (sign-up, login, checkout) in a real browser, compared with the last working version, and checks for common security mistakes. Roadmap: fixes in a chat.`,
-    `- [Publishub Monitor](${SITE_URL}/founding): US$ 19/month. Runs the free check of an app's public pages every day, automatically, and emails only when a new problem shows up. Turned on from a check report; cancel anytime at ${SITE_URL}/billing. First payment refundable on request. There is no waitlist.`,
+    `- [Publishub](${SITE_URL}/): AI app testing in a real browser. Available: Publishub Check (public pages, free summary, paid full report). Roadmap: Publishub Monitor, Publishub Cloud journeys, Publishub Workbench and Publishub Agent.`,
     "",
     "## Legal",
     "",

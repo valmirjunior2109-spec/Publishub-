@@ -7,7 +7,7 @@ import { FaqList, type FaqItem } from "@/components/FaqList";
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { buttonClasses } from "@/components/ui/Button";
 import { CHECK_LIMIT_PER_HOUR } from "@/lib/check/types";
-import { FOUNDING_PATH } from "@/lib/founding";
+import { FOUNDING_PATH, MONITOR_ON_SALE } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { PLATFORMS } from "@/lib/platforms";
 import { SITE_NAME } from "@/lib/site";
@@ -88,7 +88,7 @@ const en = {
     },
     {
       q: "Do I need an account or an email?",
-      a: "No. Paste a URL and run the check. The email is optional: leave it if you want to join the launch list. To get the daily Monitor alerts, you add an email from the report.",
+      a: "No. Paste a URL and run the check. The email is optional: leave it if you want to join the launch list. You only enter an email at checkout, if you buy the full report.",
     },
   ] as FaqItem[],
 };
@@ -165,7 +165,7 @@ const pt: CheckCopy = {
     },
     {
       q: "Preciso de conta ou de e-mail?",
-      a: "Não. Cole uma URL e rode o teste. O e-mail é opcional: deixe se quiser entrar na lista de lançamento. Para receber os alertas diários do Monitor, você coloca um e-mail no relatório.",
+      a: "Não. Cole uma URL e rode o teste. O e-mail é opcional: deixe se quiser entrar na lista de lançamento. Você só coloca um e-mail no pagamento, se comprar o relatório completo.",
     },
   ],
 };
@@ -252,6 +252,7 @@ export function CheckLanding({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {MONITOR_ON_SALE && (
       <section aria-labelledby="full-heading" className="container-page pt-16 sm:pt-24">
         <div className="rounded-md border border-line-strong bg-surface p-6 sm:p-10">
           <FileWarning aria-hidden="true" className="h-7 w-7 text-accent" />
@@ -266,6 +267,7 @@ export function CheckLanding({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+      )}
 
       <section aria-labelledby="faq-heading" className="container-page max-w-3xl py-16 sm:py-24">
         <h2 id="faq-heading" className="text-3xl font-bold">

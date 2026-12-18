@@ -104,6 +104,13 @@ export function stillworksLink(content: string): string {
 /** A página dedicada do Founding Customers (/founding e /pt/founding). */
 export const FOUNDING_PATH = "/founding";
 
+/**
+ * Uma oferta só durante a validação (2026-12-18): o teste grátis e o relatório completo pago. O Monitor (US$ 19/mês),
+ * o teste de cadastro e os convites para o stillworks saem das páginas de venda enquanto isto for false; o código,
+ * as rotas (/founding, /billing, /monitor) e as assinaturas continuam funcionando. Volta a true quando o relatório validar.
+ */
+export const MONITOR_ON_SALE = false;
+
 export const PAYMENT_SUCCESS_PATH = "/payment/success";
 export const PRICING_ANCHOR = "pricing";
 

@@ -160,9 +160,9 @@ const en = {
     ],
   },
   how: {
-    eyebrow: "Publishub Cloud · no terminal",
-    title: "From your URL to a daily check, in four steps.",
-    sub: "No SDK, no install and no access to your code. Publishub Cloud runs the stillworks engine on the app you deployed, the way a visitor uses it.",
+    eyebrow: "How it works",
+    title: "From your URL to the fix, in four steps.",
+    sub: "No SDK, no install and no access to your code. Publishub opens the app you deployed the way a visitor uses it.",
     steps: [
       {
         title: "Paste your URL",
@@ -177,11 +177,11 @@ const en = {
         text: "Free: how many problems, what kind, and the most serious one in full. For US$ 9, the full report: every problem with the failing request, the error and steps to reproduce, ready to paste into Claude Code or Cursor, plus re-checks.",
       },
       {
-        title: "Turn on the Monitor",
-        text: "From the report, for US$ 19/month. Every day it runs the same check and emails you only when something NEW breaks. Cancel yourself anytime.",
+        title: "Fix it with your agent",
+        text: "Paste the prompt from the full report into Claude Code, Cursor or Lovable, then run the check again to confirm the fix.",
       },
     ],
-    today: "Covers public pages, read-only. A free sign-up test is in beta. Login and checkout journeys are in development.",
+    today: "Covers public pages, read-only. Login and checkout journeys are on the roadmap.",
   },
   privacy: {
     eyebrow: "Privacy-first",
@@ -207,52 +207,50 @@ const en = {
     ],
     link: "Read the privacy policy",
   },
-  status: {
-    eyebrow: "Feature availability",
-    title: "What works today, and what's next.",
-    sub: "We only call something available when you can use it today. Everything else is labeled.",
-    columns: [
+  roadmap: {
+    eyebrow: "Roadmap",
+    title: "Where Publishub is going.",
+    sub: "Today there is one thing to use and one thing to buy: the check and its full report. The rest is the path, labeled honestly, with no dates yet.",
+    stages: [
       {
-        label: "Available now",
-        items: [
-          "Free real-browser check of your public pages, on desktop and phone",
-          "Detection of JavaScript crashes, failed requests, broken pages and broken internal links",
-          "Sign-up test (beta): creates a real test account and reports pass, fail, unclear, blocked or not found, with the failing request and screenshots",
-          "A free summary of every check; the full report with evidence, the agent prompt and re-checks for US$ 9, one-time",
-          "Publishub Monitor: your public pages checked every day, with an email only when something new breaks (US$ 19/month)",
-          "stillworks, open source: the verification loop on your machine (watch mode, dev-server detection, Claude Code hook, GitHub Action) and an MCP server where your agent writes and runs journeys",
-        ],
+        name: "Publishub Check",
+        status: "Available now",
+        text: "A free real-browser check of your public pages, on desktop and phone. The full report adds every problem with evidence, steps to reproduce and the prompt for your coding agent.",
       },
       {
-        label: "In development",
-        items: [
-          "Automated login and checkout journeys",
-          "Each run compared with the last version that worked",
-          "Continuous checks of your journeys in Cloud, with an alert only after a repeated failure",
-          "Checks for the most common security mistakes in AI-built apps, like exposed keys. Not a full security audit",
-        ],
+        name: "Publishub Monitor",
+        status: "Next",
+        text: "The same check every day on your live app, with an email only when something new breaks.",
       },
       {
-        label: "Planned",
-        items: [
-          "Repository and GitHub integration",
-          "Publishub Agent: fixes the bug from the report and proves it with stillworks; you review before anything is applied",
-        ],
+        name: "Publishub Cloud",
+        status: "In development",
+        text: "Sign-up, login and checkout journeys tested in the cloud, each run compared with the last version that worked, plus checks for the most common security mistakes in AI-built apps.",
+      },
+      {
+        name: "Publishub Workbench",
+        status: "Planned",
+        text: "One workspace for all your apps: every check, report and journey, the history of what broke and when, and your team in the same place.",
+      },
+      {
+        name: "Publishub Agent",
+        status: "Planned",
+        text: "Takes the report, fixes the bug in your repository and proves the fix in a real browser before you review it. Nothing is applied without you.",
       },
     ],
-    noDates: "No launch dates yet. Monitor subscribers get them at the same price.",
+    engine: "Underneath it all is stillworks, our open-source verification engine (MIT), which already runs on developers' machines with Claude Code and Cursor.",
+    engineLink: "stillworks on GitHub",
   },
   plans: {
     eyebrow: "Pricing",
-    title: "See the result free. Pay for the details, or for a check every day.",
-    sub: "Everything works today, in US dollars, worldwide, fully automatic. The free check shows what's wrong; the full report shows how to fix it; the Monitor checks every day and emails you when something new breaks.",
+    title: "See the result free. Pay only for the full report.",
+    sub: "One-time payment, no subscription, fully automatic. The free check shows what's wrong; the full report shows how to fix it.",
     free: {
       name: "Free",
       price: "$0",
-      tagline: "A check of your public pages and your sign-up, when you ask",
+      tagline: "A check of your public pages, when you ask",
       items: [
         "Real-browser check of your public pages, on desktop and phone",
-        "Sign-up test with a real test account (beta, free while in beta)",
         "A summary: how many problems, what kind, and the most serious one in full",
         "Share or delete any report",
         `Up to ${CHECK_LIMIT_PER_HOUR} checks per hour`,
@@ -285,7 +283,7 @@ const en = {
   faq: [
     {
       q: "What is Publishub?",
-      a: "A way to know your AI-built app broke before your users do. It opens your deployed app in a real browser and reports crashes, failed requests and broken pages with the evidence: free, once, or every day with the Monitor. It's built for apps made with Claude Code, Cursor, Lovable, Replit, Bolt and v0. It isn't a social media or publishing tool.",
+      a: "A way to know your AI-built app broke before your users do. It opens your deployed app in a real browser and reports crashes, failed requests and broken pages with the evidence: for free, with a paid full report that your coding agent can act on. It's built for apps made with Claude Code, Cursor, Lovable, Replit, Bolt and v0. It isn't a social media or publishing tool.",
     },
     {
       q: "Which integrations does Publishub have?",
@@ -323,7 +321,7 @@ const en = {
     },
     {
       q: "Does it test login or checkout?",
-      a: "Not yet: login and checkout journeys are in development. The sign-up test is in beta today.",
+      a: "Not yet: login and checkout journeys are on the roadmap. Today the check covers public pages.",
     },
     {
       q: "Does Publishub fix bugs for me?",
@@ -335,11 +333,7 @@ const en = {
     },
     {
       q: "What does it cost?",
-      a: `The public-page check shows a free summary (how many problems, what kind, and the most serious one in full), and the sign-up test (beta) is free. The full report, with every problem, the evidence, the agent prompt and re-checks, is US$ 9, one-time. The Publishub Monitor, which checks your public pages every day and emails you when something new breaks, is US$ 19/month, charged in US dollars from the day you subscribe. Cancel yourself anytime at /billing; your first payment is refundable on request within ${R} days.`,
-    },
-    {
-      q: "Why pay US$ 19 if Publishub is still early?",
-      a: `Because what it does today already saves you the daily routine of opening every page on desktop and phone after a deploy, for up to 3 apps (under US$ 6.50 each). Subscribing now locks your price: it stays US$ 19 while you stay subscribed, including login flows and more frequent checks when they launch. And if it isn't worth it, your first payment is refundable on request within ${R} days.`,
+      a: `The check is free and shows a summary: how many problems, what kind, and the most serious one in full. The full report, with every problem, the evidence, the agent prompt and re-checks, is US$ 9, one-time, with no subscription. It's refundable on request within ${R} days.`,
     },
   ] as FaqItem[],
   final: {
@@ -477,9 +471,9 @@ const pt: HomeCopy = {
     ],
   },
   how: {
-    eyebrow: "Publishub Cloud · sem terminal",
-    title: "Da sua URL a uma verificação diária, em quatro passos.",
-    sub: "Sem SDK, sem instalar nada e sem acesso ao seu código. O Publishub Cloud roda o motor do stillworks no app publicado, do jeito que um visitante usa.",
+    eyebrow: "Como funciona",
+    title: "Da sua URL à correção, em quatro passos.",
+    sub: "Sem SDK, sem instalar nada e sem acesso ao seu código. A Publishub abre o app publicado do jeito que um visitante usa.",
     steps: [
       {
         title: "Cole sua URL",
@@ -494,11 +488,11 @@ const pt: HomeCopy = {
         text: "Grátis: quantos problemas, de que tipo e o mais grave inteiro. Por R$ 49, o relatório completo: todos os problemas com a requisição que falhou, o erro e os passos para reproduzir, prontos para colar no Claude Code ou no Cursor, e o reteste.",
       },
       {
-        title: "Ligue o Monitor",
-        text: "No próprio relatório, por US$ 19/mês. Todo dia ele roda o mesmo teste e te avisa por e-mail só quando algo NOVO quebra. Cancele sozinho quando quiser.",
+        title: "Corrija com o seu agente",
+        text: "Cole o prompt do relatório completo no Claude Code, no Cursor ou no Lovable, e rode o teste de novo para confirmar a correção.",
       },
     ],
-    today: "Cobre as páginas públicas, só leitura. Um teste de cadastro grátis está em beta. Jornadas de login e checkout estão em desenvolvimento.",
+    today: "Cobre as páginas públicas, só leitura. Jornadas de login e checkout estão no roadmap.",
   },
   privacy: {
     eyebrow: "Privacidade em primeiro lugar",
@@ -524,52 +518,50 @@ const pt: HomeCopy = {
     ],
     link: "Ler a política de privacidade (em inglês)",
   },
-  status: {
-    eyebrow: "O que está disponível",
-    title: "O que funciona hoje, e o que vem depois.",
-    sub: "Só chamamos de disponível o que você pode usar hoje. O resto vem marcado.",
-    columns: [
+  roadmap: {
+    eyebrow: "Roadmap",
+    title: "Para onde a Publishub vai.",
+    sub: "Hoje existe uma coisa para usar e uma para comprar: o teste e o relatório completo dele. O resto é o caminho, marcado com honestidade e ainda sem datas.",
+    stages: [
       {
-        label: "Disponível hoje",
-        items: [
-          "Teste grátis das páginas públicas num navegador real, no desktop e no celular",
-          "Detecção de erros de JavaScript, requisições com falha, páginas quebradas e links internos quebrados",
-          "Teste de cadastro (beta): cria uma conta de teste real e diz se passou, falhou, ficou inconclusivo, foi bloqueado ou não achou o formulário, com a requisição que falhou e prints",
-          "Um resumo grátis de cada teste; o relatório completo com evidência, o prompt para o agente e o reteste por R$ 49, pagamento único",
-          "Publishub Monitor: suas páginas públicas verificadas todo dia, com e-mail só quando algo novo quebrar (US$ 19/mês)",
-          "stillworks, open source: o loop de verificação na sua máquina (modo watch, detecção do servidor, hook do Claude Code, GitHub Action) e um servidor MCP em que seu agente escreve e roda jornadas",
-        ],
+        name: "Publishub Check",
+        status: "Disponível agora",
+        text: "Um teste grátis das suas páginas públicas num navegador real, no computador e no celular. O relatório completo traz todos os problemas com evidência, passos para reproduzir e o prompt para o seu agente de IA.",
       },
       {
-        label: "Em desenvolvimento",
-        items: [
-          "Jornadas automáticas de login e checkout",
-          "Cada execução comparada com a última versão que funcionava",
-          "Testes contínuos das suas jornadas no Cloud, com alerta só depois de uma falha repetida",
-          "Verificação das falhas de segurança mais comuns em apps feitos com IA, como chaves expostas. Não é uma auditoria completa",
-        ],
+        name: "Publishub Monitor",
+        status: "Próximo",
+        text: "O mesmo teste todo dia no seu app no ar, com e-mail só quando algo novo quebra.",
       },
       {
-        label: "Planejado",
-        items: [
-          "Integração com repositório e GitHub",
-          "Publishub Agent: corrige o bug a partir do relatório e prova com o stillworks; você revisa antes de qualquer coisa ser aplicada",
-        ],
+        name: "Publishub Cloud",
+        status: "Em desenvolvimento",
+        text: "Jornadas de cadastro, login e checkout testadas na nuvem, cada execução comparada com a última versão que funcionava, e a checagem dos erros de segurança mais comuns em apps feitos com IA.",
+      },
+      {
+        name: "Publishub Workbench",
+        status: "Planejado",
+        text: "Um espaço de trabalho para todos os seus apps: cada teste, relatório e jornada, o histórico do que quebrou e quando, e seu time no mesmo lugar.",
+      },
+      {
+        name: "Publishub Agent",
+        status: "Planejado",
+        text: "Pega o relatório, corrige o bug no seu repositório e prova a correção num navegador real antes de você revisar. Nada é aplicado sem você.",
       },
     ],
-    noDates: "Ainda sem datas de lançamento. Quem assina o Monitor recebe no mesmo preço.",
+    engine: "Por baixo de tudo está o stillworks, nosso motor de verificação open source (MIT), que já roda na máquina de devs com Claude Code e Cursor.",
+    engineLink: "stillworks no GitHub",
   },
   plans: {
     eyebrow: "Preços",
-    title: "Veja o resultado grátis. Pague pelos detalhes, ou pelo teste todo dia.",
-    sub: "Tudo funciona hoje, em dólar, no mundo todo, tudo automático. O teste grátis mostra o que está errado; o relatório completo mostra como corrigir; o Monitor testa todo dia e te avisa por e-mail quando algo novo quebra.",
+    title: "Veja o resultado grátis. Pague só pelo relatório completo.",
+    sub: "Pagamento único em reais, sem assinatura, tudo automático. O teste grátis mostra o que está errado; o relatório completo mostra como corrigir.",
     free: {
       name: "Grátis",
       price: "US$ 0",
-      tagline: "Um teste das páginas públicas e do cadastro, quando você pede",
+      tagline: "Um teste das suas páginas públicas, quando você pede",
       items: [
         "Teste das páginas públicas num navegador real, no desktop e no celular",
-        "Teste de cadastro com uma conta de teste real (beta, grátis durante o beta)",
         "Um resumo: quantos problemas, de que tipo e o mais grave inteiro",
         "Compartilhe ou apague qualquer relatório",
         `Até ${CHECK_LIMIT_PER_HOUR} testes por hora`,
@@ -602,7 +594,7 @@ const pt: HomeCopy = {
   faq: [
     {
       q: "O que é a Publishub?",
-      a: "Um jeito de saber que seu app feito com IA quebrou antes dos seus usuários. Ela abre seu app publicado num navegador real e mostra erros, requisições com falha e páginas quebradas, com a evidência: grátis, uma vez, ou todo dia com o Monitor. É feita para apps criados com Claude Code, Cursor, Lovable, Replit, Bolt e v0. Não é uma ferramenta de redes sociais nem de publicação.",
+      a: "Um jeito de saber que seu app feito com IA quebrou antes dos seus usuários. Ela abre seu app publicado num navegador real e mostra erros, requisições com falha e páginas quebradas, com a evidência: de graça, com um relatório completo pago que seu agente de IA consegue usar. É feita para apps criados com Claude Code, Cursor, Lovable, Replit, Bolt e v0. Não é uma ferramenta de redes sociais nem de publicação.",
     },
     {
       q: "Quais integrações a Publishub tem?",
@@ -640,7 +632,7 @@ const pt: HomeCopy = {
     },
     {
       q: "Ele testa login ou checkout?",
-      a: "Ainda não: as jornadas de login e checkout estão em desenvolvimento. O teste de cadastro está em beta hoje.",
+      a: "Ainda não: as jornadas de login e checkout estão no roadmap. Hoje o teste cobre as páginas públicas.",
     },
     {
       q: "A Publishub corrige os bugs para mim?",
@@ -652,11 +644,7 @@ const pt: HomeCopy = {
     },
     {
       q: "Quanto custa?",
-      a: `O teste das páginas públicas mostra um resumo grátis (quantos problemas, de que tipo e o mais grave inteiro), e o teste de cadastro (beta) é grátis. O relatório completo, com todos os problemas, a evidência, o prompt para o agente e o reteste, custa R$ 49, pagamento único. O Publishub Monitor, que verifica suas páginas públicas todo dia e te avisa por e-mail quando algo novo quebra, custa US$ 19/mês, cobrado em dólar a partir do dia em que você assina. Cancele sozinho quando quiser em /pt/billing; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
-    },
-    {
-      q: "Por que pagar US$ 19 se a Publishub ainda está no começo?",
-      a: `Porque o que ela faz hoje já tira de você a rotina de abrir cada página no computador e no celular depois de cada deploy, para até 3 apps (menos de US$ 6,50 cada). Quem assina agora trava o preço: fica em US$ 19 enquanto seguir assinando, inclusive quando entrarem os fluxos com login e as verificações mais frequentes. E se não valer a pena, a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+      a: `O teste é grátis e mostra um resumo: quantos problemas, de que tipo e o mais grave inteiro. O relatório completo, com todos os problemas, a evidência, o prompt para o agente e o reteste, custa R$ 49, pagamento único, sem assinatura. É reembolsável a pedido em até ${R} dias.`,
     },
   ] as FaqItem[],
   final: {

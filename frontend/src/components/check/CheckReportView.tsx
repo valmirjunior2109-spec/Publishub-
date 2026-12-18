@@ -12,7 +12,7 @@ import { sendFunnelEvent } from "@/lib/funnel";
 import { agentPrompt, buildIssues, compareIssues, countIssues, fixedProblemCount, formatWhen, problemCount, publicSummary, summaryParts, type CheckIssue } from "@/lib/check/issues";
 import { displayUrl, redact } from "@/lib/check/redact";
 import { deleteTokenKey, type CheckItem, type CheckReport, type Verdict } from "@/lib/check/types";
-import { FOUNDING_PATH, FOUNDING_TERMS, FOUNDING_TERMS_ANCHOR, STILLWORKS_URL } from "@/lib/founding";
+import { FOUNDING_PATH, FOUNDING_TERMS, FOUNDING_TERMS_ANCHOR, MONITOR_ON_SALE, STILLWORKS_URL } from "@/lib/founding";
 import { apiError, localePath, type Locale } from "@/lib/i18n";
 import { UNLOCK_PARAM } from "@/lib/check/unlock";
 import { CheckIssues } from "./CheckIssues";
@@ -783,10 +783,10 @@ export function CheckReportView({ id, locale = "en", prevId, unlockSession }: { 
       </section>
 
       {/* o monitor diário (o que se vende), logo depois dos problemas: só para quem criou o teste (este relatório é a primeira base) */}
-      <MonitorOffer checkId={report.id} appUrl={result.finalUrl} locale={locale} problems={problems} locked={Boolean(preview)} />
+      {MONITOR_ON_SALE && <MonitorOffer checkId={report.id} appUrl={result.finalUrl} locale={locale} problems={problems} locked={Boolean(preview)} />}
 
       {/* o que o teste grátis não abre: o cadastro, que o teste de cadastro (beta) cobre */}
-      <SignupBridge appUrl={result.finalUrl} locale={locale} />
+      {MONITOR_ON_SALE && <SignupBridge appUrl={result.finalUrl} locale={locale} />}
 
       {!(win && win.fixed > 0) && <ShareReport summary={summary} appUrl={result.finalUrl} locale={locale} />}
 
@@ -863,7 +863,7 @@ export function CheckReportView({ id, locale = "en", prevId, unlockSession }: { 
         </section>
       )}
 
-      <NextSteps t={t} locale={locale} />
+      {MONITOR_ON_SALE && <NextSteps t={t} locale={locale} />}
     </div>
   );
 }

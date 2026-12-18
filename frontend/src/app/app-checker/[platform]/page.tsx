@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FOUNDING_PATH } from "@/lib/founding";
+import { FOUNDING_PATH, MONITOR_ON_SALE } from "@/lib/founding";
 import { notFound } from "next/navigation";
 import { AlertTriangle, EyeOff, MousePointerClick, ShieldCheck, Trash2 } from "lucide-react";
 import { CheckForm } from "@/components/check/CheckForm";
@@ -128,6 +128,7 @@ export default async function PlatformCheckerPage({ params }: { params: Promise<
       </section>
 
       <section aria-labelledby="next-heading" className="container-page py-14 sm:py-20">
+        {MONITOR_ON_SALE && (
         <div className="rounded-md border border-line-strong bg-card p-6 sm:p-10">
           <h2 id="next-heading" className="max-w-2xl text-2xl font-bold sm:text-3xl">
             A free check sees your app once. Your next prompt can break it again.
@@ -141,6 +142,7 @@ export default async function PlatformCheckerPage({ params }: { params: Promise<
             </Link>
           </div>
         </div>
+        )}
         <nav aria-label="Checkers for other tools" className="mt-10 text-[15px] text-muted">
           Also for:{" "}
           {others.map((p, i) => (
