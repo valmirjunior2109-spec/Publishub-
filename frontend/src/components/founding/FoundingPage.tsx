@@ -25,7 +25,7 @@ export function FoundingPage({ locale }: { locale: Locale }) {
       <WaitlistTracker />
 
       {/* ---------- 1. hero: o pedido principal é a assinatura ---------- */}
-      <section aria-labelledby="founding-heading" className="zone-blast relative overflow-hidden">
+      <section aria-labelledby="founding-heading" className="zone-blast zone-hero relative overflow-hidden">
         <Swoosh edge="top" />
         <Swoosh edge="bottom" />
         <div className="container-page relative pb-28 pt-28 text-center sm:pb-36 sm:pt-32">
