@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n";
 import { unstable_cache } from "next/cache";
 import { runCheck } from "@/lib/check/run";
 import { CHECK_LABELS, type CheckId, type CheckReport, type CheckResult, type CheckScreenshots, type CheckStats, type CheckStatus } from "@/lib/check/types";
+import type { Utm } from "@/lib/waitlist";
 import { db } from "./db";
 import { captureServer } from "./posthog";
 
@@ -38,17 +39,23 @@ const sha256 = (text: string) => createHash("sha256").update(text).digest("hex")
  * Cria o teste e devolve o token que permite apagar o relatório. Só o hash fica no banco; o token vai
  * para o navegador de quem criou o teste (e só ele vê o botão "Delete this report").
  */
-export async function createCheck(url: string, ipHash: string, unlockSource?: string): Promise<{ id: string; deleteToken: string }> {
+export async function createCheck(url: string, ipHash: string, unlockSource?: string, origin?: CheckOrigin): Promise<{ id: string; deleteToken: string }> {
   const deleteToken = randomBytes(24).toString("base64url");
   // já nasce completo: o reteste de um relatório pago ("recheck:<id>") e o teste diário do Monitor ("monitor:<id>")
-  const unlock = unlockSource ? { unlocked_at: new Date().toISOString(), unlock_session_id: unlockSource } : {};
-  const { data, error } = await db()
-    .from("app_checks")
-    .insert({ url, ip_hash: ipHash, status: "queued", delete_token_hash: sha256(deleteToken), ...unlock })
-    .select("id")
-    .single();
-  if (error) throw error;
+  const unlock: Record<string, string> = unlockSource ? { unlocked_at: new Date().toISOString(), unlock_session_id: unlockSource } : {};
+  const row: Record<string, string | null> = { url, ip_hash: ipHash, status: "queued", delete_token_hash: sha256(deleteToken), ...unlock };
+  const source = origin ? { utm_source: origin.utm.utm_source ?? null, utm_medium: origin.utm.utm_medium ?? null, utm_campaign: origin.utm.utm_campaign ?? null, referrer: origin.referrer } : {};
+  let { data, error } = await db().from("app_checks").insert({ ...row, ...source }).select("id").single();
+  // a origem é um extra: se as colunas ainda não existem no banco (migração pendente), o teste começa sem ela
+  if (error && origin && /utm_|referrer|schema cache/i.test(error.message)) ({ data, error } = await db().from("app_checks").insert(row).select("id").single());
+  if (error || !data) throw error ?? new Error("insert failed");
   return { id: data.id as string, deleteToken };
+}
+
+/** De onde veio o teste: a campanha (utm) e o domínio de origem. */
+export interface CheckOrigin {
+  utm: Utm;
+  referrer: string | null;
 }
 
 function tokenMatches(stored: string | null | undefined, token: string): boolean {

@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     // a primeira origem e a página do teste: opcionais, nunca impedem o teste de começar
     await addWaitlistContext(refCode, { firstTouch: cleanFirstTouch(request, body.firstTouch, ownHost), conversionPath: cleanConversionPath(body.conversionPath) });
 
-    const { id, deleteToken } = await createCheck(url.href, ipHash);
+    const { id, deleteToken } = await createCheck(url.href, ipHash, undefined, { utm: cleanUtm(body.utm), referrer: referrerHost(body.referrer, ownHost) });
     after(() => runQueuedCheck(id, body.locale === "pt" ? "pt" : "en"));
     // com e-mail: liga o teste à inscrição (o e-mail sobre os problemas sai depois, pelo agendamento) e dá as boas-vindas
     if (refCode) {
