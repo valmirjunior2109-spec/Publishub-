@@ -8,9 +8,17 @@ import type { CheckReport } from "./types";
  * Nada de import do Node: o servidor tranca o relatório e o navegador mostra a versão trancada.
  */
 
-/** O preço do relatório completo, em centavos de dólar (o Checkout do Stripe cria o item com este valor). */
-export const REPORT_UNLOCK_PRICE = { amount: 900, currency: "usd" } as const;
-export const REPORT_UNLOCK_LABEL = "US$ 9";
+/**
+ * O preço do relatório completo, por idioma, na menor unidade da moeda (o Checkout do Stripe cria o item com este valor).
+ * O site em português cobra em reais (sem IOF nem cartão internacional para quem está no Brasil); o inglês cobra em dólar,
+ * e o Adaptive Pricing do Stripe mostra o valor na moeda local de quem paga (euro, libra etc.) quando dá.
+ */
+export const REPORT_UNLOCK_PRICES = {
+  en: { amount: 900, currency: "usd", label: "US$ 9" },
+  pt: { amount: 4900, currency: "brl", label: "R$ 49" },
+} as const satisfies Record<Locale, { amount: number; currency: string; label: string }>;
+
+export const reportUnlockPrice = (locale: Locale) => REPORT_UNLOCK_PRICES[locale];
 
 /** O metadata que separa este pagamento de qualquer outra compra da mesma conta do Stripe. */
 export const REPORT_UNLOCK_PRODUCT = "report_unlock";

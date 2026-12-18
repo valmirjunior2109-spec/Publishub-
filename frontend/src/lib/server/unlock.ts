@@ -1,5 +1,5 @@
 import type Stripe from "stripe";
-import { REPORT_UNLOCK_PRICE, REPORT_UNLOCK_PRODUCT, UNLOCK_PARAM } from "@/lib/check/unlock";
+import { REPORT_UNLOCK_PRODUCT, reportUnlockPrice, UNLOCK_PARAM } from "@/lib/check/unlock";
 import type { Locale } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import type { Utm } from "@/lib/waitlist";
@@ -8,7 +8,7 @@ import { captureServer } from "./posthog";
 import { stripe } from "./stripe";
 
 /**
- * O relatório completo pago (US$ 9, pagamento único pelo Stripe Checkout). Sem preço criado à mão no Stripe:
+ * O relatório completo pago (US$ 9, ou R$ 49 no site em português; pagamento único pelo Stripe Checkout). Sem preço criado à mão no Stripe:
  * o item vai no próprio Checkout (price_data). O relatório libera por dois caminhos, o que chegar primeiro:
  * a volta do Checkout (?unlock=<sessão>, conferida aqui no Stripe) e o webhook checkout.session.completed.
  */
@@ -17,6 +17,7 @@ const reportPath = (checkId: string, locale: Locale) => `${locale === "pt" ? "/p
 
 export async function createUnlockCheckout(input: { checkId: string; appHost: string; locale: Locale; utm?: Utm }): Promise<string> {
   const pt = input.locale === "pt";
+  const price = reportUnlockPrice(input.locale);
   const metadata: Stripe.MetadataParam = { product: REPORT_UNLOCK_PRODUCT, check_id: input.checkId, ...(input.utm ?? {}) };
   const back = `${SITE_URL}${reportPath(input.checkId, input.locale)}`;
   const session = await stripe().checkout.sessions.create({
@@ -25,8 +26,8 @@ export async function createUnlockCheckout(input: { checkId: string; appHost: st
       {
         quantity: 1,
         price_data: {
-          currency: REPORT_UNLOCK_PRICE.currency,
-          unit_amount: REPORT_UNLOCK_PRICE.amount,
+          currency: price.currency,
+          unit_amount: price.amount,
           product_data: {
             name: pt ? "Relatório completo do Publishub Check" : "Publishub Check full report",
             description: pt
@@ -39,11 +40,13 @@ export async function createUnlockCheckout(input: { checkId: string; appHost: st
     metadata,
     payment_intent_data: { metadata, description: `Publishub Check full report (${input.checkId})` },
     locale: pt ? "pt-BR" : "auto",
+    // em dólar, o Stripe converte para a moeda local de quem paga (quando a moeda é suportada); em reais não precisa
+    adaptive_pricing: { enabled: !pt },
     custom_text: {
       submit: {
         message: pt
-          ? "Pagamento único de US$ 9, sem assinatura. O relatório completo abre assim que o pagamento concluir. Reembolsável a pedido em até 14 dias."
-          : "One-time payment of US$ 9, no subscription. Your full report opens as soon as the payment goes through. Refundable on request within 14 days.",
+          ? `Pagamento único de ${price.label}, sem assinatura. O relatório completo abre assim que o pagamento concluir. Reembolsável a pedido em até 14 dias.`
+          : `One-time payment of ${price.label}, no subscription. Your full report opens as soon as the payment goes through. Refundable on request within 14 days.`,
       },
     },
     success_url: `${back}?${UNLOCK_PARAM}={CHECKOUT_SESSION_ID}`,

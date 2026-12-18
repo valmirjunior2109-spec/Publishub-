@@ -141,7 +141,7 @@ const pt: CheckCopy = {
     },
     {
       q: "O que é grátis e o que é pago?",
-      a: "O teste é grátis e mostra o resultado na hora: quantos problemas, de que tipo e o mais grave inteiro. O relatório completo, com todos os problemas, a evidência, os passos para reproduzir, o prompt para o seu agente de IA e o reteste depois das correções, custa US$ 9, pagamento único, e desbloqueia no próprio relatório. Se o teste achar no máximo um problema, o relatório sai inteiro de graça.",
+      a: "O teste é grátis e mostra o resultado na hora: quantos problemas, de que tipo e o mais grave inteiro. O relatório completo, com todos os problemas, a evidência, os passos para reproduzir, o prompt para o seu agente de IA e o reteste depois das correções, custa R$ 49, pagamento único, e desbloqueia no próprio relatório. Se o teste achar no máximo um problema, o relatório sai inteiro de graça.",
     },
     {
       q: "Ele muda alguma coisa no meu app?",

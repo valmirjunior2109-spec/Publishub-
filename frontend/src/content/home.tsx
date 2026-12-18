@@ -441,7 +441,7 @@ const pt: HomeCopy = {
       {
         name: "Publishub Cloud",
         status: "Disponível para páginas públicas",
-        text: "O mesmo motor no seu app publicado, sem terminal: resumo grátis em um minuto, relatório completo por US$ 9 e o Monitor, que verifica todo dia e te avisa por e-mail quando algo novo quebra (US$ 19/mês).",
+        text: "O mesmo motor no seu app publicado, sem terminal: resumo grátis em um minuto, relatório completo por R$ 49 e o Monitor, que verifica todo dia e te avisa por e-mail quando algo novo quebra (US$ 19/mês).",
         cta: "Testar meu app grátis",
       },
       {
@@ -467,7 +467,7 @@ const pt: HomeCopy = {
       },
       {
         title: "Você vê o resultado na hora",
-        text: "Grátis: quantos problemas, de que tipo e o mais grave inteiro. Por US$ 9, o relatório completo: todos os problemas com a requisição que falhou, o erro e os passos para reproduzir, prontos para colar no Claude Code ou no Cursor, e o reteste.",
+        text: "Grátis: quantos problemas, de que tipo e o mais grave inteiro. Por R$ 49, o relatório completo: todos os problemas com a requisição que falhou, o erro e os passos para reproduzir, prontos para colar no Claude Code ou no Cursor, e o reteste.",
       },
       {
         title: "Ligue o Monitor",
@@ -511,7 +511,7 @@ const pt: HomeCopy = {
           "Teste grátis das páginas públicas num navegador real, no desktop e no celular",
           "Detecção de erros de JavaScript, requisições com falha, páginas quebradas e links internos quebrados",
           "Teste de cadastro (beta): cria uma conta de teste real e diz se passou, falhou, ficou inconclusivo, foi bloqueado ou não achou o formulário, com a requisição que falhou e prints",
-          "Um resumo grátis de cada teste; o relatório completo com evidência, o prompt para o agente e o reteste por US$ 9, pagamento único",
+          "Um resumo grátis de cada teste; o relatório completo com evidência, o prompt para o agente e o reteste por R$ 49, pagamento único",
           "Publishub Monitor: suas páginas públicas verificadas todo dia, com e-mail só quando algo novo quebrar (US$ 19/mês)",
           "stillworks, open source: o loop de verificação na sua máquina (modo watch, detecção do servidor, hook do Claude Code, GitHub Action) e um servidor MCP em que seu agente escreve e roda jornadas",
         ],
@@ -552,7 +552,7 @@ const pt: HomeCopy = {
       ],
       note: "Não precisa de cadastro para testar.",
       cta: "Fazer um teste grátis",
-      paidTitle: "Relatório completo · US$ 9, pagamento único",
+      paidTitle: "Relatório completo · R$ 49, pagamento único",
       paidText: "Todos os problemas com evidência e passos para reproduzir, o prompt para o seu agente de IA, todas as páginas que abrimos e o reteste para confirmar as correções. Desbloqueia no próprio relatório, reembolsável a pedido em até 14 dias.",
     },
     founding: {
@@ -628,7 +628,7 @@ const pt: HomeCopy = {
     },
     {
       q: "Quanto custa?",
-      a: `O teste das páginas públicas mostra um resumo grátis (quantos problemas, de que tipo e o mais grave inteiro), e o teste de cadastro (beta) é grátis. O relatório completo, com todos os problemas, a evidência, o prompt para o agente e o reteste, custa US$ 9, pagamento único. O Publishub Monitor, que verifica suas páginas públicas todo dia e te avisa por e-mail quando algo novo quebra, custa US$ 19/mês, cobrado em dólar a partir do dia em que você assina. Cancele sozinho quando quiser em /pt/billing; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+      a: `O teste das páginas públicas mostra um resumo grátis (quantos problemas, de que tipo e o mais grave inteiro), e o teste de cadastro (beta) é grátis. O relatório completo, com todos os problemas, a evidência, o prompt para o agente e o reteste, custa R$ 49, pagamento único. O Publishub Monitor, que verifica suas páginas públicas todo dia e te avisa por e-mail quando algo novo quebra, custa US$ 19/mês, cobrado em dólar a partir do dia em que você assina. Cancele sozinho quando quiser em /pt/billing; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
     },
     {
       q: "Por que pagar US$ 19 se a Publishub ainda está no começo?",
