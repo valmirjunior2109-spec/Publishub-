@@ -61,7 +61,7 @@ export default async function PlatformCheckerPage({ params }: { params: Promise<
             minute.
           </p>
           <div className="mx-auto mt-9 max-w-xl">
-            <CheckForm source={`platform_${platform.slug}`} />
+            <CheckForm source={`platform_${platform.slug}`} placeholder={platform.example} />
           </div>
           <CheckStatsLine className="mx-auto mt-4 max-w-xl" />
         </div>

@@ -11,6 +11,8 @@ export interface Platform {
   stack: string;
   /** O que pode quebrar depois de uma mudança, em linguagem simples (riscos gerais, não estatísticas). */
   risks: { title: string; text: string }[];
+  /** O endereço de exemplo no campo do teste, no formato da hospedagem dessa ferramenta. */
+  example: string;
   /** Como ligar o MCP do stillworks nessa ferramenta (só para as que rodam agentes com MCP). */
   mcp?: string;
 }
@@ -18,6 +20,7 @@ export interface Platform {
 export const PLATFORMS: Platform[] = [
   {
     slug: "lovable",
+    example: "myapp.lovable.app",
     name: "Lovable",
     stack: "Apps built with Lovable are usually React single-page apps, often with Supabase for login and data.",
     risks: [
@@ -28,6 +31,7 @@ export const PLATFORMS: Platform[] = [
   },
   {
     slug: "bolt",
+    example: "myapp.netlify.app",
     name: "Bolt",
     stack: "Apps built with Bolt are generated and run in the browser, then deployed to a public URL.",
     risks: [
@@ -38,6 +42,7 @@ export const PLATFORMS: Platform[] = [
   },
   {
     slug: "v0",
+    example: "myapp.vercel.app",
     name: "v0",
     stack: "Apps built with v0 are usually Next.js apps deployed on Vercel.",
     risks: [
@@ -48,6 +53,7 @@ export const PLATFORMS: Platform[] = [
   },
   {
     slug: "replit",
+    example: "myapp.replit.app",
     name: "Replit",
     stack: "Apps built with Replit Agent run on Replit and are published to a public URL.",
     risks: [
@@ -58,6 +64,7 @@ export const PLATFORMS: Platform[] = [
   },
   {
     slug: "cursor",
+    example: "myapp.vercel.app",
     name: "Cursor",
     stack: "Apps built with Cursor can use any stack: Next.js, React, Vue, Rails, Django and more.",
     risks: [
@@ -69,6 +76,7 @@ export const PLATFORMS: Platform[] = [
   },
   {
     slug: "claude-code",
+    example: "myapp.vercel.app",
     name: "Claude Code",
     stack: "Apps built with Claude Code can use any stack, deployed anywhere: Vercel, Netlify, Railway, Fly and more.",
     risks: [

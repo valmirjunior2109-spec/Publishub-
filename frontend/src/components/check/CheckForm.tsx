@@ -39,7 +39,7 @@ const COPY = {
  * O teste grátis: só a URL do app → POST /api/check → o relatório em /check/[id]. Sem e-mail: desde dezembro de 2026
  * não há lista de espera, e o caminho depois do relatório é o plano pago (Founding Customers).
  */
-export function CheckForm({ source, className, locale = "en", submitLabel }: { source: string; className?: string; locale?: Locale; submitLabel?: string }) {
+export function CheckForm({ source, className, locale = "en", submitLabel, placeholder }: { source: string; className?: string; locale?: Locale; submitLabel?: string; placeholder?: string }) {
   const t = COPY[locale];
   const ids = { url: useId(), error: useId(), note: useId() };
   const router = useRouter();
@@ -103,7 +103,7 @@ export function CheckForm({ source, className, locale = "en", submitLabel }: { s
           autoCapitalize="none"
           spellCheck={false}
           maxLength={2048}
-          placeholder={t.urlPlaceholder}
+          placeholder={placeholder ?? t.urlPlaceholder}
           value={url}
           onChange={(e) => {
             setUrl(e.target.value);

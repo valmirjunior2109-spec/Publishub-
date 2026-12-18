@@ -314,21 +314,26 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.hero.description}
             </p>
             {/* o stillworks na frente: o comando e o GitHub; logo abaixo, o teste do app publicado (a porta do Cloud) */}
-            <div className="enter mx-auto mt-8 max-w-xl text-left lg:mx-0" style={enter(260)}>
-              <StillworksCommand label={t.hero.commandLabel} copy={t.hero.copy} copied={t.hero.copied} failed={t.hero.copyFailed} />
-              <a
-                href={stillworksLink("home_hero")}
-                data-cta="hero_stillworks_github"
-                className={cn(buttonClasses("secondary"), "mt-3 w-full gap-2 sm:w-auto")}
-              >
-                <Github aria-hidden="true" className="h-4 w-4" />
-                {t.hero.github}
-              </a>
-              <p className="mt-8 text-[15px] font-semibold">{t.hero.noTerminal}</p>
-              <div className="mt-3">
-                <CheckForm source="home_hero" locale={locale} submitLabel={t.hero.ctaPrimary} />
+            {/* no celular, quem chega quase nunca tem terminal: o teste do app publicado vem primeiro; no desktop, o stillworks */}
+            <div className="enter mx-auto mt-8 flex max-w-xl flex-col text-left lg:mx-0" style={enter(260)}>
+              <div className="lg:order-2 lg:mt-8">
+                <p className="text-[15px] font-semibold">{t.hero.noTerminal}</p>
+                <div className="mt-3">
+                  <CheckForm source="home_hero" locale={locale} submitLabel={t.hero.ctaPrimary} />
+                </div>
               </div>
-              <a href={`#${HOW_ANCHOR}`} data-cta="hero_how_it_works" className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink">
+              <div className="mt-8 lg:order-1 lg:mt-0">
+                <StillworksCommand label={t.hero.commandLabel} copy={t.hero.copy} copied={t.hero.copied} failed={t.hero.copyFailed} />
+                <a
+                  href={stillworksLink("home_hero")}
+                  data-cta="hero_stillworks_github"
+                  className={cn(buttonClasses("secondary"), "mt-3 w-full gap-2 sm:w-auto")}
+                >
+                  <Github aria-hidden="true" className="h-4 w-4" />
+                  {t.hero.github}
+                </a>
+              </div>
+              <a href={`#${HOW_ANCHOR}`} data-cta="hero_how_it_works" className="mt-3 inline-flex self-start lg:order-3 min-h-11 items-center gap-1.5 font-semibold text-ink">
                 {t.hero.ctaSecondary}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </a>
