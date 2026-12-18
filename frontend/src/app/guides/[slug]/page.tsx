@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FOUNDING_PATH } from "@/lib/founding";
+import { FOUNDING_PATH, MONITOR_ON_SALE } from "@/lib/founding";
 import { notFound } from "next/navigation";
 import { CheckForm } from "@/components/check/CheckForm";
 import { FaqList } from "@/components/FaqList";
@@ -123,6 +123,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </div>
         </section>
 
+        {MONITOR_ON_SALE && (
         <section aria-labelledby="next-heading" className="mt-14 rounded-md border border-line-strong bg-surface p-6 sm:p-8">
           <h2 id="next-heading" className="text-2xl font-bold">
             Stop checking by hand after every AI change
@@ -137,6 +138,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </Link>
           </div>
         </section>
+        )}
 
         <nav aria-label="More guides" className="mt-14">
           <h2 className="text-xl font-bold">More guides</h2>

@@ -8,7 +8,7 @@ import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { shareHeadlineFor, type PublicSummary } from "@/lib/check/issues";
 import { parseFixed, parsePublicSummary, parseShareCounts, parseSharedHost, shareHeadline, shareQuery, SHARED_REPORT_UTM, summaryQuery, withUtm } from "@/lib/check/share";
 import { localePath, type Locale } from "@/lib/i18n";
-import { FOUNDING_PATH } from "@/lib/founding";
+import { FOUNDING_PATH, MONITOR_ON_SALE } from "@/lib/founding";
 import { SITE_NAME } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
@@ -153,10 +153,12 @@ export default async function SharedCheckPage({ searchParams }: { searchParams: 
               {t.test}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </a>
-            <a href={withUtm(localePath(locale, FOUNDING_PATH), SHARED_REPORT_UTM, "founding_cta")} data-cta="shared_report_founding" className={buttonClasses("secondary", "md")}>
-              {t.join}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </a>
+            {MONITOR_ON_SALE && (
+              <a href={withUtm(localePath(locale, FOUNDING_PATH), SHARED_REPORT_UTM, "founding_cta")} data-cta="shared_report_founding" className={buttonClasses("secondary", "md")}>
+                {t.join}
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            )}
           </div>
           <CheckStatsLine className="mx-auto mt-4 max-w-xl" locale={locale} />
           <p className="mt-4 text-sm text-muted">

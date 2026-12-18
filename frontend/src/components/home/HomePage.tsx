@@ -34,17 +34,17 @@ import { FoundingCheckoutButton } from "@/components/waitlist/FoundingCheckoutBu
 import { WaitlistTracker } from "@/components/waitlist/WaitlistTracker";
 import { HOME_COPY } from "@/content/home";
 import { cn } from "@/lib/cn";
-import { BILLING_PATH, FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, PRICING_ANCHOR, stillworksLink } from "@/lib/founding";
+import { BILLING_PATH, FOUNDING_PATH, FOUNDING_TERMS_ANCHOR, MONITOR_ON_SALE, PRICING_ANCHOR, stillworksLink } from "@/lib/founding";
 import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /**
  * A home nos dois idiomas: a estrutura é a mesma, os textos vêm de content/home.tsx.
  *
- * A história, na ordem (2026-12-18, auditoria de conversão): o hero com a promessa e o teste grátis (a porta do que
- * se vende) e, ao lado, um relatório de exemplo; o problema; como funciona (a tela do Monitor e os quatro passos);
- * stillworks e Publishub Cloud; preços; segurança e privacidade; o que está disponível; dúvidas e o convite final, de
- * novo com o teste grátis. O que ainda não existe (Publishub Agent, jornadas com login) fica só em "o que está disponível".
+ * A história, na ordem (2026-12-18): o hero com a promessa e o teste grátis e, ao lado, um relatório de exemplo; o
+ * problema; como funciona; preços (uma oferta: o teste grátis e o relatório completo); segurança e privacidade; o
+ * roadmap (Check hoje; Monitor, Cloud, Workbench e Agent depois); dúvidas e o convite final, de novo com o teste.
+ * Com MONITOR_ON_SALE (lib/founding.ts) em true, voltam o card do Monitor, a seção stillworks vs Cloud e a tela do Monitor.
  *
  * Posicionamento (2026-12-17, docs/marca/posicionamento.md): a Publishub é a marca; o stillworks (open source) é a
  * porta para quem usa terminal e agente, o formulário do hero é a porta do Cloud. O que se vende é o relatório
@@ -62,11 +62,6 @@ const STEP_ICONS = [Plug, ScanSearch, MousePointerClick, FileSearch];
 const PRIVACY_ICONS = [KeyRound, ShieldCheck, Box, Database];
 const TOOLS = ["Claude Code", "Cursor", "Lovable", "Replit", "Bolt", "v0"];
 
-const STATUS_STYLE = [
-  { tone: "text-success", border: "border-success", dot: "bg-success" },
-  { tone: "text-warning", border: "border-warning", dot: "bg-warning" },
-  { tone: "text-muted", border: "border-line-strong", dot: "bg-line-strong" },
-];
 
 /** O h1 com um trecho em amarelo (se o trecho não estiver no texto, o h1 sai sem marca). */
 function markPhrase(text: string, mark: string) {
@@ -371,9 +366,11 @@ export function HomePage({ locale }: { locale: Locale }) {
             </h2>
             <p className="mt-4 text-lg text-muted">{t.how.sub}</p>
           </Reveal>
-          <Reveal delay={120}>
-            <MonitorConsole locale={locale} />
-          </Reveal>
+          {MONITOR_ON_SALE && (
+            <Reveal delay={120}>
+              <MonitorConsole locale={locale} />
+            </Reveal>
+          )}
         </div>
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.how.steps.map(({ title, text }, index) => {
@@ -399,6 +396,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------- 4. stillworks e Publishub Cloud: enquanto constrói e depois do deploy ---------- */}
+      {MONITOR_ON_SALE && (
       <section id={ECOSYSTEM_ANCHOR} aria-labelledby="ecosystem-heading" className="container-page scroll-mt-20 pb-20 sm:pb-28">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
           <Reveal className="max-w-2xl">
@@ -442,6 +440,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           })}
         </ul>
       </section>
+      )}
 
       {/* ---------- 5. preços: o teste grátis, o relatório completo e o Monitor ---------- */}
       <section id={PRICING_ANCHOR} aria-labelledby="pricing-heading" className="container-page scroll-mt-20 py-20 sm:py-28">
@@ -452,7 +451,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </h2>
           <p className="mt-4 text-lg text-muted">{t.plans.sub}</p>
         </Reveal>
-        <div className="mx-auto mt-12 grid max-w-5xl items-start gap-6 lg:grid-cols-2">
+        <div className={cn("mx-auto mt-12 grid items-start gap-6", MONITOR_ON_SALE ? "max-w-5xl lg:grid-cols-2" : "max-w-xl")}>
           {/* grátis */}
           <div className="flex flex-col rounded-md border-2 border-action bg-card p-6 shadow-pixel-lg sm:p-8">
             <h3 className="text-xl font-bold">{t.plans.free.name}</h3>
@@ -483,7 +482,8 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          {/* Founding Customers: verificação manual dos fluxos com login, pelo fundador */}
+          {/* o Publishub Monitor (US$ 19/mês), fora da venda enquanto a validação tem uma oferta só */}
+          {MONITOR_ON_SALE && (
           <div className="flex h-full flex-col rounded-md border border-line-strong bg-card p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xl font-bold">{t.plans.founding.name}</h3>
@@ -543,6 +543,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </Link>
             </div>
           </div>
+          )}
         </div>
       </section>
 
@@ -575,38 +576,33 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ---------- 7. o que está disponível hoje, em desenvolvimento e planejado ---------- */}
-      <section id="status" aria-labelledby="status-heading" className="border-y border-line bg-surface">
+      {/* ---------- 7. roadmap: o que existe hoje (uma oferta) e para onde a Publishub vai ---------- */}
+      <section id="roadmap" aria-labelledby="roadmap-heading" className="scroll-mt-20 border-y border-line bg-surface">
         <div className="container-page py-20 sm:py-28">
           <Reveal className="max-w-2xl">
-            <p className="eyebrow">{t.status.eyebrow}</p>
-            <h2 id="status-heading" className={H2}>
-              {t.status.title}
+            <p className="eyebrow">{t.roadmap.eyebrow}</p>
+            <h2 id="roadmap-heading" className={H2}>
+              {t.roadmap.title}
             </h2>
-            <p className="mt-4 text-lg text-muted">{t.status.sub}</p>
+            <p className="mt-4 text-lg text-muted">{t.roadmap.sub}</p>
           </Reveal>
-          <div className="mt-12 grid gap-4 lg:grid-cols-[1.35fr_1fr_1fr]">
-            {t.status.columns.map(({ label, items }, index) => {
-              const s = STATUS_STYLE[index];
-              return (
-                <Reveal key={label} delay={index * 70} className={cn("rounded-md border bg-card p-6", index === 0 ? "border-2 border-success" : "border-line")}>
-                  <h3 className={cn("flex items-center gap-2 border-b pb-3 font-pixel text-base font-bold uppercase tracking-[0.06em]", s.tone, s.border)}>
-                    <span aria-hidden="true" className={cn("h-2.5 w-2.5 rounded-full", s.dot)} />
-                    {label}
-                  </h3>
-                  <ul className={cn("mt-4 grid gap-3 text-[15px]", index > 0 && "text-muted")}>
-                    {items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        {index === 0 ? <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-success" /> : <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-line-strong" />}
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              );
-            })}
-          </div>
-          <p className="mt-6 text-[15px] text-muted">{t.status.noDates}</p>
+          <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+            {t.roadmap.stages.map(({ name, status, text }, index) => (
+              <Reveal as="li" key={name} delay={index * 70} className={cn("flex flex-col rounded-md bg-card p-5", index === 0 ? "border-2 border-success" : "border border-line")}>
+                <span className={cn("font-pixel text-xs font-bold uppercase tracking-[0.06em]", index === 0 ? "text-success" : "text-muted")}>
+                  {String(index + 1).padStart(2, "0")} · {status}
+                </span>
+                <h3 className="mt-3 text-lg font-bold">{name}</h3>
+                <p className={cn("mt-1.5 text-[15px]", index === 0 ? "text-ink" : "text-muted")}>{text}</p>
+              </Reveal>
+            ))}
+          </ol>
+          <p className="mt-8 max-w-3xl text-[15px] text-muted">
+            {t.roadmap.engine}{" "}
+            <a href={stillworksLink("home_roadmap")} data-cta="roadmap_stillworks" className="font-semibold">
+              {t.roadmap.engineLink}
+            </a>
+          </p>
         </div>
       </section>
 
@@ -622,20 +618,23 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       {/* ---------- 9. convite final: o teste grátis; ao lado, o Monitor para quem já quer o teste todo dia ---------- */}
       <section id={EARLY_ACCESS_ANCHOR} aria-labelledby="final-heading" className="container-page scroll-mt-20 py-20 sm:py-28">
-        <div className="zone-blast grid items-start gap-10 rounded-md border border-line-strong p-6 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+        <div className={cn("zone-blast grid items-start gap-10 rounded-md border border-line-strong p-6 sm:p-10", MONITOR_ON_SALE && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14")}>
           <div>
             <h2 id="final-heading" className="text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]">
               {t.final.title}
             </h2>
             <p className="mt-4 max-w-prose text-lg text-muted">{t.final.text}</p>
             <CheckForm source="home_final" locale={locale} submitLabel={t.hero.ctaPrimary} className="mt-6 max-w-xl" />
+            {MONITOR_ON_SALE && (
             <p className="mt-5 text-[15px] text-muted">
               {t.final.signupLead}{" "}
               <Link href="/check/signup" data-cta="home_signup_test" className="font-semibold text-accent">
                 {t.final.signupLink}
               </Link>
             </p>
+            )}
           </div>
+          {MONITOR_ON_SALE && (
           <div className="lg:border-l lg:border-line lg:pl-10">
             <h3 className="text-xl font-semibold">{t.final.checkTitle}</h3>
             <p className="mt-2 text-[15px] text-muted">{t.final.checkText}</p>
@@ -649,6 +648,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </p>
             </div>
           </div>
+          )}
         </div>
       </section>
     </div>
