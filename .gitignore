@@ -52,3 +52,6 @@ social-assets/**/*.png
 social-assets/**/*.jpg
 social-assets/**/*.jpeg
 social-assets/publishub-motion/source/ad38-src/capture/url.txt
+
+# saída do script de prospecção (frontend/scripts/outreach.ts)
+outreach-out/
