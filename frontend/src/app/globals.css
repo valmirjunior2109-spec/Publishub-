@@ -225,9 +225,22 @@
   font-weight: 700;
   line-height: 1.2;
 }
+/* desde 2026-12-19, no estilo do hero: contorno fino, fundo do cartão e um ponto verde */
 .tag-purple {
-  background: #017a36;
-  color: #fdf7e6;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.06);
+}
+.tag-purple::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--brand-green);
 }
 .tag-yellow {
   background: #e3f2df;
@@ -320,9 +333,12 @@
 
   /* rótulo de seção: etiqueta roxa em pílula, como as da referência */
   .eyebrow {
-    @apply inline-flex min-h-8 items-center rounded-full px-3.5 py-1 font-sans text-sm font-bold;
-    background: #017a36;
-    color: #fdf7e6;
+    @apply inline-flex min-h-8 items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1 font-sans text-[13px] font-medium text-ink shadow-card;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full;
+    background: var(--brand-green);
   }
 
   /* selo em pílula, como os "badges" de lançamento */

@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import type { CSSProperties } from "react";
 import { CheckForm } from "@/components/check/CheckForm";
-import { ReportPreview } from "@/components/check/ReportPreview";
+import { HomeHero } from "@/components/home/HomeHero";
 import { STILLWORKS_COMMAND } from "@/components/home/StillworksCommand";
 import { TerminalPlayback } from "@/components/home/TerminalPlayback";
 import { FaqList } from "@/components/FaqList";
@@ -64,20 +64,6 @@ const TOOLS = ["Claude Code", "Cursor", "Lovable", "Replit", "Bolt", "v0"];
 
 
 /** O h1 com um trecho em amarelo (se o trecho não estiver no texto, o h1 sai sem marca). */
-function markPhrase(text: string, mark: string) {
-  const at = text.indexOf(mark);
-  if (at < 0) return text;
-  return (
-    <>
-      {text.slice(0, at)}
-      {/* a quebra de linha fica no span: assim o marca-texto do tema claro acompanha só o texto */}
-      <span className="sm:block">
-        <mark className="hero-mark">{mark}</mark>
-      </span>
-      {text.slice(at + mark.length)}
-    </>
-  );
-}
 
 /**
  * Os dados estruturados da home: o produto (SoftwareApplication, com o plano grátis) e as dúvidas com resposta em
@@ -111,7 +97,6 @@ function homeJsonLd(locale: Locale): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-const enter = (delay: number) => ({ "--enter-delay": `${delay}ms` }) as CSSProperties;
 
 const H2 = "mt-4 text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]";
 const PANEL_LABEL = "font-pixel text-[11px] font-bold uppercase tracking-[0.08em] text-muted";
@@ -296,57 +281,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       <WaitlistTracker />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd(locale) }} />
 
-      {/* ---------- 1. hero: a promessa e o teste grátis (a porta do que se vende); ao lado, o relatório que sai dele ---------- */}
-      <section aria-labelledby="hero-heading" className="zone-blast zone-hero relative overflow-hidden border-b border-line">
-        <div className="container-page grid items-center gap-12 pb-20 pt-8 sm:pb-24 sm:pt-20 [@media(max-height:600px)]:!pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-28 lg:pt-24">
-          <div className="text-center lg:text-left">
-            {/* no celular, e em telas baixas (capa dos dobráveis, iPhone Duo aberto deitado), o selo sai: a lista de ferramentas logo abaixo do hero já diz para quem é, e o teste sobe para a primeira tela */}
-            <p className="enter hidden justify-center sm:flex lg:justify-start [@media(max-height:600px)]:!hidden" style={enter(0)}>
-              <span className="tag tag-purple">{t.hero.tag}</span>
-            </p>
-            <h1 id="hero-heading" className="enter text-[2.15rem] font-extrabold sm:mt-6 [@media(max-height:600px)]:!mt-0 [@media(max-height:600px)]:!text-[2rem] leading-[1.05] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[3.3rem] xl:text-[3.6rem]" style={enter(80)}>
-              {markPhrase(t.hero.h1, t.hero.h1Mark)}
-            </h1>
-            <p className="enter mx-auto mt-4 max-w-[58ch] text-base text-muted sm:mt-5 sm:text-xl lg:mx-0 [@media(max-height:600px)]:!mt-3 [@media(max-height:600px)]:!text-base [@media(max-height:480px)]:!hidden" style={enter(140)}>
-              {t.hero.sub}
-            </p>
-            <div id={START_ANCHOR} className="enter mx-auto mt-6 max-w-xl scroll-mt-28 text-left sm:mt-8 lg:mx-0 [@media(max-height:600px)]:!mt-4" style={enter(200)}>
-              <p className="text-[15px] font-semibold">{t.hero.noTerminal}</p>
-              <div className="mt-3">
-                <CheckForm source="home_hero" locale={locale} submitLabel={t.hero.ctaPrimary} />
-              </div>
-              <a href={`#${HOW_ANCHOR}`} data-cta="hero_how_it_works" className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink">
-                {t.hero.ctaSecondary}
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </a>
-              {FOUNDING_PLAN_ON_SALE && (
-                <p className="mt-2 text-[15px] text-muted">
-                  {t.hero.planLead}{" "}
-                  <a href="#founding-plan" data-cta="hero_founding" className="font-semibold text-accent">
-                    {t.hero.planLink}
-                  </a>
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div className="enter" style={enter(200)}>
-            <ReportPreview host="acme-notes.lovable.app" caption={t.hero.previewCaption} locale={locale} />
-          </div>
-        </div>
-
-        {/* para quem é: as ferramentas de quem constrói com IA */}
-      </section>
-      <div className="zone-green">
-        <div className="container-page flex flex-col items-center gap-3 py-7 text-center lg:flex-row lg:justify-between lg:text-left">
-          <p className="text-[15px] font-semibold">{t.hero.builtFor}</p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-display text-[19px] font-extrabold tracking-[-0.01em]">
-            {TOOLS.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      {/* ---------- 1. hero: a promessa e o teste grátis; embaixo, o fluxo do produto (páginas → resultado → agente) ---------- */}
+      <HomeHero locale={locale} tools={TOOLS} howHref={`#${HOW_ANCHOR}`} />
 
       {/* ---------- 2. o problema: por que um app feito com IA quebra sem ninguém ver ---------- */}
       <section aria-labelledby="problem-heading" className="container-page pt-20 sm:pt-28">

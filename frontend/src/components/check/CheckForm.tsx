@@ -109,7 +109,7 @@ export function CheckForm({ source, className, locale = "en", submitLabel, place
       </label>
       <div
         className={cn(
-          "flex flex-col gap-2 rounded-md border bg-card p-2 shadow-[5px_5px_0_0_var(--line)]",
+          "flex flex-col gap-2 rounded-xl border bg-card p-2 shadow-[0_10px_28px_-10px_hsl(var(--shadow-color)/0.2)]",
           "focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-[var(--focus)]",
           error ? "border-2 border-critical focus-within:outline-critical" : "border-line-strong",
         )}
@@ -135,7 +135,7 @@ export function CheckForm({ source, className, locale = "en", submitLabel, place
           className="min-h-12 w-full min-w-0 flex-1 rounded-sm bg-transparent px-3 font-mono text-base text-ink placeholder:text-muted focus-visible:outline-none disabled:cursor-not-allowed"
         />
         <div className="flex flex-col gap-2 border-t border-line pt-2 sm:flex-row sm:items-center sm:justify-end">
-        <Button type="submit" size="lg" disabled={busy} className="rounded-sm sm:min-w-[12rem]">
+        <Button type="submit" size="lg" disabled={busy} className="sm:min-w-[12rem]">
           {busy ? (
             <>
               <PixelLoader />
