@@ -23,18 +23,22 @@ const config: Config = {
       "accent-hover": "var(--accent-hover)",
       "accent-soft": "var(--accent-soft)",
       "on-accent": "var(--on-accent)",
-      // o amarelo dos botões principais (#FAEA08), sempre com texto preto (16.8:1)
+      // o verde dos botões principais (#017A36), sempre com texto creme (5.1:1)
       action: "var(--action)",
       "action-hover": "var(--action-hover)",
       "on-action": "var(--on-action)",
-      // a paleta oficial, fixa, para o que não muda com o tema (o terminal, a logo, as faixas escuras)
-      night: "#000000",
-      yellow: "#FAEA08",
-      purple: "#965DF9",
-      "purple-light": "#B48CFF",
-      // o roxo como texto: #965DF9 no escuro, #6A2FE0 no claro
+      // a paleta oficial, fixa, para o que não muda com o tema. Os nomes antigos (yellow, purple, night, haze) ficaram
+      // para não mexer em cada componente: yellow é o verde-claro dos selos (texto tinta), purple é o verde-pera.
+      night: "#0B1F12",
+      yellow: "#E3F2DF",
+      purple: "#018D3E",
+      "purple-light": "#5BE08F",
+      green: "#018D3E",
+      cream: "#FDF7E6",
+      red: "#E71506",
+      // o verde como texto: #017A36 no claro, #5BE08F no escuro
       "purple-text": "var(--purple-text)",
-      haze: "#A6A6B8",
+      haze: "#9DB3A3",
       card: "var(--card)",
       pop: "var(--pop)",
       mint: "var(--mint)",
@@ -75,7 +79,7 @@ const config: Config = {
         display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
         // os antigos rótulos em pixel agora usam a fonte dos títulos; o pixel ficou só no nome da marca
         pixel: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
-        brand: ["var(--font-pixel)", "var(--font-mono)", "monospace"],
+        brand: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
       },
       maxWidth: {
         page: "1120px",

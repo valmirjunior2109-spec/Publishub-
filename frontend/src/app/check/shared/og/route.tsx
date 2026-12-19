@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { OG_SIZE, OgFrame } from "@/lib/brand/og";
+import { OG_COLORS, OG_SIZE, OgFrame } from "@/lib/brand/og";
 import { shareHeadlineFor } from "@/lib/check/issues";
 import { parseFixed, parsePublicSummary, parseShareCounts, shareHeadline } from "@/lib/check/share";
 
@@ -14,30 +14,30 @@ export function GET(request: Request) {
   const counts = parseShareCounts(params);
   const fixed = summary ? parseFixed(params) : 0;
   const bad = summary ? summary.crash + summary.request + summary.page > 0 : counts.fail > 0;
-  const color = fixed ? "#4ADE80" : bad ? "#FF6B6B" : (summary ? summary.other : counts.warn) ? "#F5C542" : "#4ADE80";
+  const color = fixed ? OG_COLORS.ink : bad ? "#FFC2B8" : (summary ? summary.other : counts.warn) ? "#FFE7A3" : OG_COLORS.ink;
   const headline = fixed ? `${fixed} ${fixed === 1 ? "problem" : "problems"} fixed` : summary ? shareHeadlineFor(summary, "en") : shareHeadline(counts);
   const tiles: [string, number, string][] = summary
     ? [
-        ["Crashes", summary.crash, summary.crash ? "#FF6B6B" : "#4ADE80"],
-        ["Failed requests", summary.request, summary.request ? "#FF6B6B" : "#4ADE80"],
-        ["Broken pages", summary.page, summary.page ? "#FF6B6B" : "#4ADE80"],
+        ["Crashes", summary.crash, summary.crash ? "#FFC2B8" : OG_COLORS.ink],
+        ["Failed requests", summary.request, summary.request ? "#FFC2B8" : OG_COLORS.ink],
+        ["Broken pages", summary.page, summary.page ? "#FFC2B8" : OG_COLORS.ink],
       ]
     : [
-        ["Failures", counts.fail, "#FF6B6B"],
-        ["Warnings", counts.warn, "#F5C542"],
-        ["Passed", counts.pass, "#4ADE80"],
+        ["Failures", counts.fail, "#FFC2B8"],
+        ["Warnings", counts.warn, "#FFE7A3"],
+        ["Passed", counts.pass, OG_COLORS.ink],
       ];
 
   return new ImageResponse(
     (
-      <OgFrame badge="Publishub Check" footer="What do your visitors see? Check your app's public pages free at getpublishub.com/check">
+      <OgFrame badge="Pearcrow Check" footer="What do your visitors see? Check your app's public pages free at getpublishub.com/check">
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <div style={{ display: "flex", fontSize: 30, color: "#A6A6B8" }}>{fixed ? "Found in a real-browser check, fixed before users saw them:" : "An app's public pages, checked in a real browser:"}</div>
+          <div style={{ display: "flex", fontSize: 30, color: OG_COLORS.soft }}>{fixed ? "Found in a real-browser check, fixed before users saw them:" : "An app's public pages, checked in a real browser:"}</div>
           <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.05, color }}>{headline}</div>
           <div style={{ display: "flex", gap: 20 }}>
             {tiles.map(([label, value, tone]) => (
-              <div key={label} style={{ display: "flex", flexDirection: "column", border: "2px solid #965DF9", padding: "14px 26px", minWidth: 220 }}>
-                <div style={{ display: "flex", fontSize: 24, color: "#A6A6B8" }}>{label}</div>
+              <div key={label} style={{ display: "flex", flexDirection: "column", border: `2px solid ${OG_COLORS.ink}`, borderRadius: 18, padding: "14px 26px", minWidth: 220 }}>
+                <div style={{ display: "flex", fontSize: 24, color: OG_COLORS.soft }}>{label}</div>
                 <div style={{ display: "flex", fontSize: 56, fontWeight: 700, color: tone }}>{value}</div>
               </div>
             ))}

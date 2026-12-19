@@ -67,7 +67,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const fixed = summary ? parseFixed(params) : 0;
   const headline = summary ? shareHeadlineFor(summary, "en") : shareHeadline(counts);
   const title = fixed ? `${fixed} ${fixed === 1 ? "problem" : "problems"} fixed before users ran into them` : `${headline}: an app's public pages, checked in a real browser`;
-  const description = "Someone checked their app's public pages with Publishub's free /check. Paste your app's URL and see what your visitors see, in about a minute. Free.";
+  const description = "Someone checked their app's public pages with Pearcrow's free /check. Paste your app's URL and see what your visitors see, in about a minute. Free.";
   const image = `/check/shared/og?${summary ? summaryQuery(summary) : shareQuery(counts)}${fixed ? `&fx=${fixed}` : ""}`;
   return {
     title: { absolute: `${title} · ${SITE_NAME}` },

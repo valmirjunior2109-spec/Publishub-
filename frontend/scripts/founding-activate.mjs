@@ -1,5 +1,5 @@
 /**
- * Founding Customers: ativa as assinaturas no LANÇAMENTO (rodar só quando a Publishub estiver disponível).
+ * Founding Customers: ativa as assinaturas no LANÇAMENTO (rodar só quando a Pearcrow estiver disponível).
  *
  * Antes de rodar: mande o e-mail de lançamento para as reservas (a lista sai no modo de ensaio), dizendo a
  * data da primeira cobrança e como cancelar. Esta data precisa estar a pelo menos 7 dias de hoje.

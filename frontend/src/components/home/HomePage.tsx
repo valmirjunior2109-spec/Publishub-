@@ -46,9 +46,9 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
  * roadmap (Check hoje; Monitor, Cloud, Workbench e Agent depois); dúvidas e o convite final, de novo com o teste.
  * Com MONITOR_ON_SALE (lib/founding.ts) em true, voltam o card do Monitor, a seção stillworks vs Cloud e a tela do Monitor.
  *
- * Posicionamento (2026-12-17, docs/marca/posicionamento.md): a Publishub é a marca; o stillworks (open source) é a
+ * Posicionamento (2026-12-17, docs/marca/posicionamento.md): a Pearcrow é a marca; o stillworks (open source) é a
  * porta para quem usa terminal e agente, o formulário do hero é a porta do Cloud. O que se vende é o relatório
- * completo (US$ 9) e o Publishub Monitor (US$ 19/mês, automático), em #pricing. As âncoras #how-it-works, #pricing, #faq e
+ * completo (US$ 9) e o Pearcrow Monitor (US$ 19/mês, automático), em #pricing. As âncoras #how-it-works, #pricing, #faq e
  * #early-access continuam existindo: o cabeçalho e links antigos (README do stillworks, guias, posts) apontam para elas.
  */
 
@@ -97,7 +97,7 @@ function homeJsonLd(locale: Locale): string {
       operatingSystem: "Web",
       inLanguage: HTML_LANG[locale],
       description: t.meta.description,
-      offers: { "@type": "Offer", name: "Publishub Check", price: "0", priceCurrency: "USD" },
+      offers: { "@type": "Offer", name: "Pearcrow Check", price: "0", priceCurrency: "USD" },
     },
     {
       "@context": "https://schema.org",
@@ -176,7 +176,7 @@ function LoopTerminal({ locale }: { locale: Locale }) {
 }
 
 /**
- * A tela do Publishub Monitor, na seção do Cloud: uma tela escura do produto (o app monitorado, a verificação do dia,
+ * A tela do Pearcrow Monitor, na seção do Cloud: uma tela escura do produto (o app monitorado, a verificação do dia,
  * o progresso, os problemas novos e o e-mail). É uma ilustração com um app inventado, e a legenda diz isso.
  * Sempre escura (zone-blast), também no tema claro.
  */
@@ -336,15 +336,17 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
 
         {/* para quem é: as ferramentas de quem constrói com IA */}
-        <div className="container-page pb-12 text-center">
-          <p className="text-[15px] text-muted">{t.hero.builtFor}</p>
-          <ul className="mx-auto mt-3 flex max-w-3xl flex-wrap items-center justify-center gap-x-7 gap-y-2 font-display text-[17px] font-extrabold tracking-[-0.01em] text-purple-text">
+      </section>
+      <div className="zone-green">
+        <div className="container-page flex flex-col items-center gap-3 py-7 text-center lg:flex-row lg:justify-between lg:text-left">
+          <p className="text-[15px] font-semibold">{t.hero.builtFor}</p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-display text-[19px] font-extrabold tracking-[-0.01em]">
             {TOOLS.map((name) => (
               <li key={name}>{name}</li>
             ))}
           </ul>
         </div>
-      </section>
+      </div>
 
       {/* ---------- 2. o problema: por que um app feito com IA quebra sem ninguém ver ---------- */}
       <section aria-labelledby="problem-heading" className="container-page pt-20 sm:pt-28">
@@ -407,7 +409,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </p>
       </section>
 
-      {/* ---------- 4. stillworks e Publishub Cloud: enquanto constrói e depois do deploy ---------- */}
+      {/* ---------- 4. stillworks e Pearcrow Cloud: enquanto constrói e depois do deploy ---------- */}
       {MONITOR_ON_SALE && (
       <section id={ECOSYSTEM_ANCHOR} aria-labelledby="ecosystem-heading" className="container-page scroll-mt-20 pb-20 sm:pb-28">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
@@ -564,7 +566,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ---------- 7. roadmap: o que existe hoje (uma oferta) e para onde a Publishub vai ---------- */}
+      {/* ---------- 7. roadmap: o que existe hoje (uma oferta) e para onde a Pearcrow vai ---------- */}
       <section id="roadmap" aria-labelledby="roadmap-heading" className="scroll-mt-20 border-y border-line bg-surface">
         <div className="container-page py-20 sm:py-28">
           <Reveal className="max-w-2xl">
@@ -618,7 +620,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       {/* ---------- 9. convite final: o teste grátis; ao lado, o Monitor para quem já quer o teste todo dia ---------- */}
       <section id={EARLY_ACCESS_ANCHOR} aria-labelledby="final-heading" className="container-page scroll-mt-20 py-20 sm:py-28">
-        <div className={cn("zone-blast zone-hero grid items-start gap-10 rounded-md border border-line-strong p-6 sm:p-10", FOUNDING_PLAN_ON_SALE && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14")}>
+        <div className={cn("zone-red grid items-start gap-10 rounded-[28px] p-6 sm:p-12", FOUNDING_PLAN_ON_SALE && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14")}>
           <div>
             <h2 id="final-heading" className="text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]">
               {t.final.title}

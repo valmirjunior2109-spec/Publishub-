@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 /**
- * A linguagem 8-bit do Publishub em componentes pequenos: ícones de status desenhados em
+ * A linguagem 8-bit da Pearcrow em componentes pequenos: ícones de status desenhados em
  * pixel (7 x 7, na cor do texto) e o indicador de carregamento em blocos.
  * Os ícones são decorativos: o status sempre vem escrito ao lado (nunca só pela cor).
  */

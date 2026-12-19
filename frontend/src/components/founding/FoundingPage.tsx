@@ -13,7 +13,7 @@ import { HTML_LANG, localePath, type Locale } from "@/lib/i18n";
 import { Swoosh } from "@/components/ui/Swoosh";
 
 /**
- * A página do Publishub Monitor nos dois idiomas (no endereço antigo do Founding Customers). O pedido é a assinatura
+ * A página do Pearcrow Monitor nos dois idiomas (no endereço antigo do Founding Customers). O pedido é a assinatura
  * paga (Stripe Checkout em modo assinatura), entregue sem trabalho manual: o monitor liga pelo webhook e o cancelamento
  * é pelo portal do Stripe. O preço vem do Stripe: a página continua estática.
  */

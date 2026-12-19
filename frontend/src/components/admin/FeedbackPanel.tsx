@@ -92,7 +92,7 @@ export function FeedbackPanel({ token }: { token: string }) {
                   <p className="mt-3 whitespace-pre-wrap break-words">{item.message}</p>
                   <p className="mt-3 text-sm">
                     {item.email ? (
-                      <a href={`mailto:${item.email}?subject=${encodeURIComponent("Re: your Publishub feedback")}`} className="break-all">
+                      <a href={`mailto:${item.email}?subject=${encodeURIComponent("Re: your Pearcrow feedback")}`} className="break-all">
                         {item.email}
                       </a>
                     ) : (

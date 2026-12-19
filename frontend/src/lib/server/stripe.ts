@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { DEFAULT_FOUNDING_CUSTOMERS_PRICE_ID, type FoundingPrice } from "@/lib/founding";
 import { ConfigError } from "./db";
 
-/** O Stripe da Publishub. A chave secreta só existe no servidor. */
+/** O Stripe da Pearcrow. A chave secreta só existe no servidor. */
 
 let client: Stripe | null = null;
 

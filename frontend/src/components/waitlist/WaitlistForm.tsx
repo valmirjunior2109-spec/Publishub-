@@ -27,7 +27,7 @@ const COPY = {
         You&apos;re <strong className="font-semibold">#{n}</strong> in line. We invite people in batches, starting from the top.
       </>
     ),
-    notify: "We'll notify you as soon as Publishub early access opens.",
+    notify: "We'll notify you as soon as Pearcrow early access opens.",
     skip: "Want to skip the line?",
     skipText: "Get a free first check now: send me your app's URL and I'll test the flows that matter by hand, with a report and screenshots within 48 hours. No card.",
     become: "Get my free first check",
@@ -51,7 +51,7 @@ const COPY = {
     ),
     noteStacked: (
       <>
-        Free to join. We&apos;ll only email you about Publishub early access, and you can unsubscribe anytime. <a href="/privacy">Privacy policy</a>.
+        Free to join. We&apos;ll only email you about Pearcrow early access, and you can unsubscribe anytime. <a href="/privacy">Privacy policy</a>.
       </>
     ),
     placeholder: "you@company.com",
@@ -67,7 +67,7 @@ const COPY = {
         Você é o <strong className="font-semibold">#{n}</strong> da fila. Convidamos as pessoas em grupos, começando pelo topo.
       </>
     ),
-    notify: "Avisamos assim que o acesso antecipado ao Publishub abrir.",
+    notify: "Avisamos assim que o acesso antecipado à Pearcrow abrir.",
     skip: "Quer furar a fila?",
     skipText: "Peça já sua primeira verificação grátis: me mande a URL do seu app e eu testo à mão os fluxos que importam, com relatório e prints em até 48 horas. Sem cartão.",
     become: "Quero minha verificação grátis",
@@ -91,7 +91,7 @@ const COPY = {
     ),
     noteStacked: (
       <>
-        Grátis. Só mandamos e-mails sobre o acesso antecipado ao Publishub, e você pode sair quando quiser. <a href="/privacy">Política de privacidade (em inglês)</a>.
+        Grátis. Só mandamos e-mails sobre o acesso antecipado à Pearcrow, e você pode sair quando quiser. <a href="/privacy">Política de privacidade (em inglês)</a>.
       </>
     ),
     placeholder: "voce@empresa.com",

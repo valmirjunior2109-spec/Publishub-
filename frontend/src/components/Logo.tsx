@@ -1,66 +1,44 @@
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import Link from "next/link";
-import { LOGO_COLORS, LOGO_PARTS, LOGO_RECTS, LOGO_VIEWBOX } from "@/lib/brand/logo-art";
+import { LOGO_VIEWBOX, PEAR } from "@/lib/brand/logo-art";
 import { cn } from "@/lib/cn";
 import { SITE_NAME } from "@/lib/site";
 
-const inPart = (i: number, [start, end]: readonly [number, number]) => i >= start && i < end;
-
-/** A cor de um retângulo que segue o tema: o P e o </> na cor do texto, a tela na cor do fundo, a sombra e a estrela/cursor nas cores da marca do contexto. */
-function themed(i: number, fill: string): string | undefined {
-  if (inPart(i, LOGO_PARTS.body) || inPart(i, LOGO_PARTS.glyph)) return "currentColor";
-  if (inPart(i, LOGO_PARTS.screen)) return "var(--bg)";
-  if (fill === LOGO_COLORS.shadow) return "var(--logo-shadow)";
-  if (fill === LOGO_COLORS.yellow) return "var(--logo-pen)";
-  return undefined;
-}
-
 /**
- * A marca: o "P" pixel-art (com a tela </>, a sombra roxa, a estrela e o cursor amarelo), fundo
- * transparente. O corpo do P e o </> usam a cor do texto (currentColor) e a tela usa a cor do
- * fundo: P branco com tela preta no tema escuro, P preto com tela branca no claro.
+ * A marca: a pera verde-pera (#018D3E), inclinada e mordida. O cabinho e a folha usam --logo-pen, a cor do texto do
+ * contexto (tinta no claro, creme no escuro e nas faixas). A mordida é uma máscara: o fundo aparece por ela.
  * Decorativa: quem dá o nome é o texto ou o aria-label de quem usa.
  */
-export function LogoMark({ size = 32, className, style }: { size?: number | string; className?: string; style?: CSSProperties }) {
+export function LogoMark({ size = 32, className, style, body = "#018D3E" }: { size?: number | string; className?: string; style?: CSSProperties; body?: string }) {
+  // um id por logo: duas logos na mesma página não podem dividir a mesma máscara
+  const mask = `bite-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox={LOGO_VIEWBOX}
-      shapeRendering="crispEdges"
-      aria-hidden="true"
-      focusable="false"
-      className={cn("shrink-0", className)}
-      style={style}
-    >
-      {LOGO_RECTS.map(([x, y, w, h, fill], i) => {
-        // pelo style: var() num atributo fill não funciona em todo navegador
-        const color = themed(i, fill);
-        return <rect key={i} x={x} y={y} width={w} height={h} fill={fill} style={color ? { fill: color } : undefined} />;
-      })}
+    <svg width={size} height={size} viewBox={LOGO_VIEWBOX} aria-hidden="true" focusable="false" className={cn("shrink-0", className)} style={style}>
+      <defs>
+        <mask id={mask} maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200">
+          <rect x="-50" y="-50" width="200" height="200" fill="#fff" />
+          {PEAR.bite.map(([cx, cy, r]) => (
+            <circle key={cy} cx={cx} cy={cy} r={r} fill="#000" />
+          ))}
+        </mask>
+      </defs>
+      <g transform={PEAR.transform}>
+        <path d={PEAR.body} fill={body} mask={`url(#${mask})`} />
+        {/* pelo style: var() num atributo fill/stroke não funciona em todo navegador */}
+        <path d={PEAR.stem} strokeWidth={4} fill="none" strokeLinecap="round" style={{ stroke: "var(--logo-pen)" }} />
+        <path d={PEAR.leaf} style={{ fill: "var(--logo-pen)" }} />
+      </g>
     </svg>
   );
 }
 
-/*
- * O nome com a logo no lugar do "P": [P]ublishub. Medidas da arte (LOGO_VIEWBOX, 20.5 unidades):
- * o P vai da linha 0 à 16 e o quadro termina na 17 (a sombra fica abaixo, como uma descendente).
- * A base do P assenta na linha de base do texto. O P é uma inicial um pouco maior que as letras
- * (0.9 em; as maiúsculas da Pixelify Sans têm 0.64 em): menor que isso, a tela </> some.
- */
-const VIEW = 20.5;
-const P_HEIGHT = 16;
-const BELOW_P = 1;
-const P_EM = 0.9;
-const MARK_EM = (P_EM * VIEW) / P_HEIGHT;
-
-/** A logo como o "P" do nome. O link leva à home (ou ao início da página de quem chama) e se chama "Publishub" para os leitores de tela. */
+/** A pera e o nome. O link leva à home (ou ao início da página de quem chama) e se chama "Pearcrow" para os leitores de tela. */
 export function Logo({ href = "/", label = `${SITE_NAME} home` }: { href?: string; label?: string }) {
   return (
     <Link href={href} className="inline-flex min-h-11 items-center text-ink no-underline hover:text-ink" aria-label={label}>
-      <span aria-hidden="true" className="whitespace-nowrap font-brand text-[1.4rem] font-semibold leading-none tracking-[0.01em] sm:text-[1.75rem]">
-        <LogoMark size={`${MARK_EM}em`} className="inline-block" style={{ verticalAlign: `-${(P_EM * BELOW_P) / P_HEIGHT}em` }} />
-        ublishub
+      <span aria-hidden="true" className="inline-flex items-center gap-1.5 whitespace-nowrap font-brand text-[1.2rem] font-bold leading-none tracking-[-0.02em] sm:text-[1.6rem]">
+        <LogoMark size="1.55em" />
+        {SITE_NAME}
       </span>
     </Link>
   );

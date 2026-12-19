@@ -38,11 +38,11 @@ export function StillworksBanner({ locale = "en" }: { locale?: Locale }) {
           <strong className="font-semibold">{fail ? (pt ? "O stillworks acabou de pegar um bug antes dos seus usuários." : "stillworks just caught a bug before your users did.") : pt ? "Obrigado por usar o stillworks." : "Thanks for using stillworks."}</strong>{" "}
           {fail
             ? pt
-              ? "Quer que isso rode sozinho todo dia no seu app publicado, com alerta por e-mail quando algo novo quebrar? É o Publishub Monitor."
-              : "Want this running on its own every day against your live app, with an email when something new breaks? That's the Publishub Monitor."
+              ? "Quer que isso rode sozinho todo dia no seu app publicado, com alerta por e-mail quando algo novo quebrar? É o Pearcrow Monitor."
+              : "Want this running on its own every day against your live app, with an email when something new breaks? That's the Pearcrow Monitor."
             : pt
-              ? "Quando o app estiver no ar, o Publishub Monitor roda o mesmo motor todo dia e te avisa por e-mail quando algo novo quebra."
-              : "Once your app is live, the Publishub Monitor runs the same engine every day and emails you when something new breaks."}
+              ? "Quando o app estiver no ar, o Pearcrow Monitor roda o mesmo motor todo dia e te avisa por e-mail quando algo novo quebra."
+              : "Once your app is live, the Pearcrow Monitor runs the same engine every day and emails you when something new breaks."}
         </p>
         <a
           href={`#${PRICING_ANCHOR}`}

@@ -5,9 +5,9 @@ import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { THEME_KEY } from "@/lib/theme";
 
-/** O escuro (Midnight) é o padrão da marca; o claro só vale quando escolhido no botão. */
+/** O claro (creme) é o padrão da marca; o escuro (verde-noite) só vale quando escolhido no botão. */
 function resolvedTheme(): "light" | "dark" {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function subscribe(onChange: () => void) {
@@ -18,7 +18,7 @@ function subscribe(onChange: () => void) {
 
 /**
  * Botão de tema claro/escuro. É um botão de alternância (aria-pressed = tema escuro ligado),
- * com nome acessível fixo. Sem escolha salva, o tema é o escuro.
+ * com nome acessível fixo. Sem escolha salva, o tema é o claro.
  */
 export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, resolvedTheme, () => null);

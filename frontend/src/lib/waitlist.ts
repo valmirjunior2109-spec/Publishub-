@@ -1,7 +1,7 @@
 import { SITE_URL } from "@/lib/site";
 
 /**
- * A lista de espera do Publishub para verificação de código gerado por IA (a home, getpublishub.com).
+ * A lista de espera da Pearcrow para verificação de código gerado por IA (a home, getpublishub.com).
  * Constantes que o navegador e o servidor dividem: nada de segredo aqui.
  */
 
@@ -16,7 +16,7 @@ export const WAITLIST_URL = SITE_URL;
 
 export const WAITLIST_TAGLINE = "Your AI writes the code. Who verifies it actually works?";
 export const WAITLIST_DESCRIPTION =
-  "Publishub helps developers verify AI-generated code changes, detect application regressions, and catch broken user journeys before they reach production. Join the early-access waitlist.";
+  "Pearcrow helps developers verify AI-generated code changes, detect application regressions, and catch broken user journeys before they reach production. Join the early-access waitlist.";
 
 /**
  * As opções do campo "ferramenta de IA" (o servidor recusa o que não estiver aqui). As que vêm primeiro
@@ -58,10 +58,10 @@ export const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_conten
 export type Utm = Partial<Record<(typeof UTM_KEYS)[number], string>>;
 
 export const SHARE_MESSAGE =
-  "I'm joining the early-access waitlist for Publishub — a new way to verify AI-generated code and catch application regressions before shipping.";
+  "I'm joining the early-access waitlist for Pearcrow — a new way to verify AI-generated code and catch application regressions before shipping.";
 
 export const SHARE_MESSAGE_PT =
-  "Entrei na lista de espera do Publishub: um jeito de verificar o código gerado por IA e pegar o que quebrou no app antes de publicar.";
+  "Entrei na lista de espera da Pearcrow: um jeito de verificar o código gerado por IA e pegar o que quebrou no app antes de publicar.";
 
 /** Cada amigo que entra pelo link pessoal sobe a pessoa este número de posições (o mesmo da função waitlist_position). */
 export const REFERRAL_BONUS = 10;

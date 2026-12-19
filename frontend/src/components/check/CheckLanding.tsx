@@ -22,11 +22,11 @@ const en = {
   meta: {
     title: "Free AI app checker: test your app in a real browser",
     description:
-      "Paste the URL of an app you built with Lovable, Bolt, Cursor, Claude Code or v0. Publishub opens it in a real browser and finds JavaScript crashes, failed requests, broken links and pages that don't load. Free.",
+      "Paste the URL of an app you built with Lovable, Bolt, Cursor, Claude Code or v0. Pearcrow opens it in a real browser and finds JavaScript crashes, failed requests, broken links and pages that don't load. Free.",
   },
-  eyebrow: "Publishub Check · Free · Report in about a minute",
+  eyebrow: "Pearcrow Check · Free · Report in about a minute",
   title: "Find out if your app broke before your users do.",
-  sub: "Paste your app's URL. Publishub opens the public pages in a real browser and lists crashes, failed requests and broken pages.",
+  sub: "Paste your app's URL. Pearcrow opens the public pages in a real browser and lists crashes, failed requests and broken pages.",
   submit: "Check my app",
   context: "Free. Read-only. Never logs in or submits forms.",
   worksWith: "Works with apps built in",
@@ -99,11 +99,11 @@ const pt: CheckCopy = {
   meta: {
     title: "Teste grátis para apps feitos com IA: veja seu app num navegador de verdade",
     description:
-      "Cole a URL de um app que você fez com Lovable, Bolt, Cursor, Claude Code ou v0. O Publishub abre o app num navegador de verdade e encontra erros de JavaScript, requisições com falha, links quebrados e páginas que não carregam. Grátis.",
+      "Cole a URL de um app que você fez com Lovable, Bolt, Cursor, Claude Code ou v0. A Pearcrow abre o app num navegador de verdade e encontra erros de JavaScript, requisições com falha, links quebrados e páginas que não carregam. Grátis.",
   },
-  eyebrow: "Publishub Check · Grátis · Relatório em 1 minuto",
+  eyebrow: "Pearcrow Check · Grátis · Relatório em 1 minuto",
   title: "Descubra se seu app quebrou antes dos seus usuários.",
-  sub: "Cole a URL do seu app. A Publishub abre as páginas públicas em um navegador real e lista crashes, requisições que falham e páginas quebradas.",
+  sub: "Cole a URL do seu app. A Pearcrow abre as páginas públicas em um navegador real e lista crashes, requisições que falham e páginas quebradas.",
   submit: "Verificar meu app",
   context: "Grátis. Somente leitura. Não faz login nem envia formulários.",
   worksWith: "Funciona com apps feitos no",

@@ -249,7 +249,7 @@ function testIdentity() {
     email: `signup-test-${id}@getpublishub.com`,
     // atende às regras comuns: 12+ caracteres, maiúscula, minúscula, número e símbolo
     password: `Pu!${randomBytes(6).toString("base64url").replace(/[^A-Za-z0-9]/g, "x")}9a`,
-    first: "Publishub",
+    first: "Pearcrow",
     last: "Test",
     username: `pu_test_${id}`,
   };
@@ -273,11 +273,11 @@ function valueFor(kind: string, who: ReturnType<typeof testIdentity>): string | 
     case "phone":
       return "+15555550100";
     case "company":
-      return "Publishub Test";
+      return "Pearcrow Test";
     case "url":
       return "https://example.com";
     case "text":
-      return "Publishub test";
+      return "Pearcrow test";
     default:
       return null;
   }

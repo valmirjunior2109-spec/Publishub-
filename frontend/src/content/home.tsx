@@ -20,15 +20,15 @@ import type { Locale } from "@/lib/i18n";
  * aqui só o que se lê.
  *
  * Posicionamento (2026-12-17, docs/marca/posicionamento.md): o stillworks vem na frente, como o loop de verificação open
- * source para agentes de IA (Node.js/TypeScript). O Publishub Cloud (teste grátis, relatório de US$ 9 e Monitor de
- * US$ 19/mês, automáticos) é a versão sem terminal para o app publicado; o Publishub Agent é planejado.
+ * source para agentes de IA (Node.js/TypeScript). O Pearcrow Cloud (teste grátis, relatório de US$ 9 e Monitor de
+ * US$ 19/mês, automáticos) é a versão sem terminal para o app publicado; o Pearcrow Agent é planejado.
  *
  * Regra de honestidade: "disponível" só o que roda hoje neste repositório:
  *   - o teste grátis das páginas públicas (lib/check/run.ts), com o relatório para o agente e o "testar de novo";
  *   - o teste de cadastro (lib/check/signup.ts, beta), só depois da meta tag de verificação (lib/server/signup-verify.ts);
  *   - o Monitor diário das páginas públicas (lib/server/monitors.ts), pago;
  *   - o stillworks (CLI e servidor MCP, open source).
- * O pago é o Publishub Monitor (US$ 19/mês, automático, sem trabalho manual): o monitor diário das páginas públicas.
+ * O pago é o Pearcrow Monitor (US$ 19/mês, automático, sem trabalho manual): o monitor diário das páginas públicas.
  * Login e checkout automáticos, monitoramento contínuo de jornadas e a checagem de falhas comuns de segurança estão
  * em desenvolvimento. Integração com GitHub/repositório e correções sugeridas são planejadas.
  * Nada de depoimento, número de clientes, estatística ou certificação. A tela do hero é uma ilustração e diz isso.
@@ -40,7 +40,7 @@ const en = {
   meta: {
     title: "Your AI-built app just broke. Find out why.",
     description:
-      "Publishub tests your app in a real browser, finds broken pages, JavaScript errors and failed requests, and gives you the evidence to fix them, ready for your coding agent. Free check, no sign-up.",
+      "Pearcrow tests your app in a real browser, finds broken pages, JavaScript errors and failed requests, and gives you the evidence to fix them, ready for your coding agent. Free check, no sign-up.",
     keywords: [
       "stillworks",
       "verification loop for AI coding agents",
@@ -61,7 +61,7 @@ const en = {
     h1: "Your AI-built app just broke. Find out why.",
     // o trecho do h1 que ganha o marca-texto amarelo
     h1Mark: "Find out why.",
-    sub: "Publishub tests your application in a real browser, detects broken pages and browser errors, and gives you actionable evidence to fix problems faster.",
+    sub: "Pearcrow tests your application in a real browser, detects broken pages and browser errors, and gives you actionable evidence to fix problems faster.",
     description: "",
     commandLabel: "While you build · stillworks, free and open source",
     copy: "Copy",
@@ -75,7 +75,7 @@ const en = {
     previewCaption: "What the check gives you. Illustration: the app and its results are a made-up example.",
     ctaSecondary: "See how it works",
     liveLead: "App already live?",
-    liveText: "Publishub Monitor checks it every day and emails you when something new breaks.",
+    liveText: "Pearcrow Monitor checks it every day and emails you when something new breaks.",
     liveLink: "See the Monitor",
     builtFor: "Built for people who build with",
   },
@@ -99,9 +99,9 @@ const en = {
   },
   // a tela do Monitor, na seção do Cloud: uma ilustração (não é um resultado real)
   monitor: {
-    label: "Illustration of the Publishub Monitor checking an app",
+    label: "Illustration of the Pearcrow Monitor checking an app",
     caption: "Product illustration. The app and its results are a made-up example.",
-    window: "Publishub · Monitor",
+    window: "Pearcrow · Monitor",
     project: "App",
     host: "acme-app.vercel.app",
     connected: "Monitored daily",
@@ -144,8 +144,8 @@ const en = {
   },
   ecosystem: {
     eyebrow: "While you build, and after you ship",
-    title: "stillworks on your machine. Publishub Cloud on your live app.",
-    sub: "Same browser checks, same report written for your agent. stillworks is free and open source; Publishub Cloud needs no terminal.",
+    title: "stillworks on your machine. Pearcrow Cloud on your live app.",
+    sub: "Same browser checks, same report written for your agent. stillworks is free and open source; Pearcrow Cloud needs no terminal.",
     cards: [
       {
         name: "stillworks",
@@ -154,7 +154,7 @@ const en = {
         cta: "Get it on GitHub",
       },
       {
-        name: "Publishub Cloud",
+        name: "Pearcrow Cloud",
         status: "Available for public pages",
         text: "The same engine on your deployed app, with no terminal: a free summary in a minute, the full report for US$ 9, and the Monitor, which checks every day and emails you when something new breaks (US$ 19/month).",
         cta: "Check my app free",
@@ -164,7 +164,7 @@ const en = {
   how: {
     eyebrow: "How it works",
     title: "From your URL to the fix, in four steps.",
-    sub: "No SDK, no install and no access to your code. Publishub opens the app you deployed the way a visitor uses it.",
+    sub: "No SDK, no install and no access to your code. Pearcrow opens the app you deployed the way a visitor uses it.",
     steps: [
       {
         title: "Paste your URL",
@@ -172,7 +172,7 @@ const en = {
       },
       {
         title: "A real browser opens it",
-        text: "Publishub opens your app in Chromium on desktop and on a phone-sized screen, visits your key pages and follows internal links, recording every crash and failed request.",
+        text: "Pearcrow opens your app in Chromium on desktop and on a phone-sized screen, visits your key pages and follows internal links, recording every crash and failed request.",
       },
       {
         title: "You see the result right away",
@@ -188,11 +188,11 @@ const en = {
   privacy: {
     eyebrow: "Privacy-first",
     title: "Your code. Your data. Your control.",
-    sub: "Publishub tests the app you deploy, not your source code. Here is exactly what it can do, and what it keeps.",
+    sub: "Pearcrow tests the app you deploy, not your source code. Here is exactly what it can do, and what it keeps.",
     items: [
       {
         title: "Customer-controlled access",
-        text: "Publishub never asks for your repository, your code or your keys. It tests the URL you give it. Tests that submit forms only run after you add a verification meta tag to your site, and stop running when you remove it.",
+        text: "Pearcrow never asks for your repository, your code or your keys. It tests the URL you give it. Tests that submit forms only run after you add a verification meta tag to your site, and stop running when you remove it.",
       },
       {
         title: "Least privilege",
@@ -217,31 +217,31 @@ const en = {
   },
   roadmap: {
     eyebrow: "Roadmap",
-    title: "Where Publishub is going.",
+    title: "Where Pearcrow is going.",
     sub: "What you can use today, and the path ahead, labeled honestly, with no dates yet.",
     stages: [
       {
-        name: "Publishub Check",
+        name: "Pearcrow Check",
         status: "Available now",
         text: "A free real-browser check of your public pages, on desktop and phone. The full report adds every problem with evidence, steps to reproduce and the prompt for your coding agent.",
       },
       {
-        name: "Publishub Monitor",
+        name: "Pearcrow Monitor",
         status: "In the founding plan",
         text: "The same check every day on your live app, with an email only when something new breaks. Available today for founding plan subscribers.",
       },
       {
-        name: "Publishub Cloud",
+        name: "Pearcrow Cloud",
         status: "In development",
         text: "Sign-up, login and checkout journeys tested in the cloud, each run compared with the last version that worked, plus checks for the most common security mistakes in AI-built apps.",
       },
       {
-        name: "Publishub Workbench",
+        name: "Pearcrow Workbench",
         status: "Planned",
         text: "One workspace for all your apps: every check, report and journey, the history of what broke and when, and your team in the same place.",
       },
       {
-        name: "Publishub Agent",
+        name: "Pearcrow Agent",
         status: "Planned",
         text: "Takes the report, fixes the bug in your repository and proves the fix in a real browser before you review it. Nothing is applied without you.",
       },
@@ -293,12 +293,12 @@ const en = {
   faqTitle: "Questions",
   faq: [
     {
-      q: "What is Publishub?",
+      q: "What is Pearcrow?",
       a: "A way to know your AI-built app broke before your users do. It opens your deployed app in a real browser and reports crashes, failed requests and broken pages with the evidence: for free, with a paid full report that your coding agent can act on. It's built for apps made with Claude Code, Cursor, Lovable, Replit, Bolt and v0. It isn't a social media or publishing tool.",
     },
     {
-      q: "Does Publishub need access to my code or repository?",
-      a: "No. Publishub tests the deployed app through its URL, the way a visitor would. It never reads your source code, and there's no repository connection today.",
+      q: "Does Pearcrow need access to my code or repository?",
+      a: "No. Pearcrow tests the deployed app through its URL, the way a visitor would. It never reads your source code, and there's no repository connection today.",
     },
     {
       q: "What happens to my data?",
@@ -318,11 +318,11 @@ const en = {
       a: "Not yet: login and checkout journeys are on the roadmap. Today the check covers public pages.",
     },
     {
-      q: "Does Publishub fix bugs for me?",
+      q: "Does Pearcrow fix bugs for me?",
       a: "Not today. It finds and explains issues, and the report is written so your coding agent can fix them. Suggested fixes that you review before applying are planned.",
     },
     {
-      q: "Does Publishub check security?",
+      q: "Does Pearcrow check security?",
       a: "Not today. Checks for the most common security mistakes in AI-built apps (like keys exposed in the browser) are in development. Even then, it won't be a full security audit.",
     },
     {
@@ -348,7 +348,7 @@ const pt: HomeCopy = {
   meta: {
     title: "Seu app feito com IA quebrou. Descubra por quê.",
     description:
-      "A Publishub testa seu app num navegador real, encontra páginas quebradas, erros de JavaScript e requisições com falha, e te dá a evidência para corrigir, pronta para o seu agente de IA. Teste grátis, sem cadastro.",
+      "A Pearcrow testa seu app num navegador real, encontra páginas quebradas, erros de JavaScript e requisições com falha, e te dá a evidência para corrigir, pronta para o seu agente de IA. Teste grátis, sem cadastro.",
     keywords: [
       "stillworks",
       "loop de verificação para agentes de IA",
@@ -368,7 +368,7 @@ const pt: HomeCopy = {
     tag: "Para apps feitos com Lovable, Bolt, v0, Cursor e Claude Code",
     h1: "Seu app feito com IA quebrou. Descubra por quê.",
     h1Mark: "Descubra por quê.",
-    sub: "A Publishub testa seu app num navegador real, encontra páginas quebradas e erros no navegador, e te dá a evidência para corrigir mais rápido.",
+    sub: "A Pearcrow testa seu app num navegador real, encontra páginas quebradas e erros no navegador, e te dá a evidência para corrigir mais rápido.",
     description: "",
     commandLabel: "Enquanto você constrói · stillworks, grátis e open source",
     copy: "Copiar",
@@ -382,7 +382,7 @@ const pt: HomeCopy = {
     previewCaption: "O que o teste te entrega. Ilustração: o app e os resultados são um exemplo inventado.",
     ctaSecondary: "Veja como funciona",
     liveLead: "App já no ar?",
-    liveText: "O Publishub Monitor verifica todo dia e te avisa por e-mail quando algo novo quebra.",
+    liveText: "O Pearcrow Monitor verifica todo dia e te avisa por e-mail quando algo novo quebra.",
     liveLink: "Conhecer o Monitor",
     builtFor: "Feito para quem constrói com",
   },
@@ -404,9 +404,9 @@ const pt: HomeCopy = {
     ],
   },
   monitor: {
-    label: "Ilustração do Publishub Monitor verificando um app",
+    label: "Ilustração do Pearcrow Monitor verificando um app",
     caption: "Ilustração do produto. O app e os resultados são um exemplo inventado.",
-    window: "Publishub · Monitor",
+    window: "Pearcrow · Monitor",
     project: "App",
     host: "acme-app.vercel.app",
     connected: "Monitorado todo dia",
@@ -449,8 +449,8 @@ const pt: HomeCopy = {
   },
   ecosystem: {
     eyebrow: "Enquanto você constrói, e depois do deploy",
-    title: "O stillworks na sua máquina. O Publishub Cloud no seu app no ar.",
-    sub: "Os mesmos testes no navegador, o mesmo relatório escrito para o seu agente. O stillworks é grátis e open source; o Publishub Cloud não precisa de terminal.",
+    title: "O stillworks na sua máquina. O Pearcrow Cloud no seu app no ar.",
+    sub: "Os mesmos testes no navegador, o mesmo relatório escrito para o seu agente. O stillworks é grátis e open source; o Pearcrow Cloud não precisa de terminal.",
     cards: [
       {
         name: "stillworks",
@@ -459,7 +459,7 @@ const pt: HomeCopy = {
         cta: "Ver no GitHub",
       },
       {
-        name: "Publishub Cloud",
+        name: "Pearcrow Cloud",
         status: "Disponível para páginas públicas",
         text: "O mesmo motor no seu app publicado, sem terminal: resumo grátis em um minuto, relatório completo por R$ 49 e o Monitor, que verifica todo dia e te avisa por e-mail quando algo novo quebra (US$ 19/mês).",
         cta: "Testar meu app grátis",
@@ -469,7 +469,7 @@ const pt: HomeCopy = {
   how: {
     eyebrow: "Como funciona",
     title: "Da sua URL à correção, em quatro passos.",
-    sub: "Sem SDK, sem instalar nada e sem acesso ao seu código. A Publishub abre o app publicado do jeito que um visitante usa.",
+    sub: "Sem SDK, sem instalar nada e sem acesso ao seu código. A Pearcrow abre o app publicado do jeito que um visitante usa.",
     steps: [
       {
         title: "Cole sua URL",
@@ -477,7 +477,7 @@ const pt: HomeCopy = {
       },
       {
         title: "Um navegador real abre o app",
-        text: "A Publishub abre seu app no Chromium, no computador e numa tela de celular, visita as páginas principais e segue os links internos, registrando cada erro e requisição com falha.",
+        text: "A Pearcrow abre seu app no Chromium, no computador e numa tela de celular, visita as páginas principais e segue os links internos, registrando cada erro e requisição com falha.",
       },
       {
         title: "Você vê o resultado na hora",
@@ -493,11 +493,11 @@ const pt: HomeCopy = {
   privacy: {
     eyebrow: "Privacidade em primeiro lugar",
     title: "Seu código. Seus dados. Seu controle.",
-    sub: "A Publishub testa o app que você publica, não o seu código-fonte. Aqui está exatamente o que ela pode fazer, e o que ela guarda.",
+    sub: "A Pearcrow testa o app que você publica, não o seu código-fonte. Aqui está exatamente o que ela pode fazer, e o que ela guarda.",
     items: [
       {
         title: "Acesso controlado por você",
-        text: "A Publishub nunca pede seu repositório, seu código nem suas chaves. Ela testa a URL que você dá. Testes que enviam formulários só rodam depois que você coloca uma meta tag de verificação no seu site, e param quando você a remove.",
+        text: "A Pearcrow nunca pede seu repositório, seu código nem suas chaves. Ela testa a URL que você dá. Testes que enviam formulários só rodam depois que você coloca uma meta tag de verificação no seu site, e param quando você a remove.",
       },
       {
         title: "O mínimo de permissão",
@@ -522,31 +522,31 @@ const pt: HomeCopy = {
   },
   roadmap: {
     eyebrow: "Roadmap",
-    title: "Para onde a Publishub vai.",
+    title: "Para onde a Pearcrow vai.",
     sub: "O que você usa hoje, e o caminho à frente, marcado com honestidade e ainda sem datas.",
     stages: [
       {
-        name: "Publishub Check",
+        name: "Pearcrow Check",
         status: "Disponível agora",
         text: "Um teste grátis das suas páginas públicas num navegador real, no computador e no celular. O relatório completo traz todos os problemas com evidência, passos para reproduzir e o prompt para o seu agente de IA.",
       },
       {
-        name: "Publishub Monitor",
+        name: "Pearcrow Monitor",
         status: "No Plano Fundador",
         text: "O mesmo teste todo dia no seu app no ar, com e-mail só quando algo novo quebra. Disponível hoje para quem assina o Plano Fundador.",
       },
       {
-        name: "Publishub Cloud",
+        name: "Pearcrow Cloud",
         status: "Em desenvolvimento",
         text: "Jornadas de cadastro, login e checkout testadas na nuvem, cada execução comparada com a última versão que funcionava, e a checagem dos erros de segurança mais comuns em apps feitos com IA.",
       },
       {
-        name: "Publishub Workbench",
+        name: "Pearcrow Workbench",
         status: "Planejado",
         text: "Um espaço de trabalho para todos os seus apps: cada teste, relatório e jornada, o histórico do que quebrou e quando, e seu time no mesmo lugar.",
       },
       {
-        name: "Publishub Agent",
+        name: "Pearcrow Agent",
         status: "Planejado",
         text: "Pega o relatório, corrige o bug no seu repositório e prova a correção num navegador real antes de você revisar. Nada é aplicado sem você.",
       },
@@ -598,12 +598,12 @@ const pt: HomeCopy = {
   faqTitle: "Dúvidas",
   faq: [
     {
-      q: "O que é a Publishub?",
+      q: "O que é a Pearcrow?",
       a: "Um jeito de saber que seu app feito com IA quebrou antes dos seus usuários. Ela abre seu app publicado num navegador real e mostra erros, requisições com falha e páginas quebradas, com a evidência: de graça, com um relatório completo pago que seu agente de IA consegue usar. É feita para apps criados com Claude Code, Cursor, Lovable, Replit, Bolt e v0. Não é uma ferramenta de redes sociais nem de publicação.",
     },
     {
-      q: "A Publishub precisa de acesso ao meu código ou repositório?",
-      a: "Não. A Publishub testa o app publicado pela URL, como um visitante faria. Ela nunca lê seu código-fonte, e hoje não existe conexão com repositório.",
+      q: "A Pearcrow precisa de acesso ao meu código ou repositório?",
+      a: "Não. A Pearcrow testa o app publicado pela URL, como um visitante faria. Ela nunca lê seu código-fonte, e hoje não existe conexão com repositório.",
     },
     {
       q: "O que acontece com os meus dados?",
@@ -623,11 +623,11 @@ const pt: HomeCopy = {
       a: "Ainda não: as jornadas de login e checkout estão no roadmap. Hoje o teste cobre as páginas públicas.",
     },
     {
-      q: "A Publishub corrige os bugs para mim?",
+      q: "A Pearcrow corrige os bugs para mim?",
       a: "Hoje não. Ela encontra e explica os problemas, e o relatório é escrito para o seu agente de código corrigir. Correções sugeridas, que você revisa antes de aplicar, são planejadas.",
     },
     {
-      q: "A Publishub verifica segurança?",
+      q: "A Pearcrow verifica segurança?",
       a: "Hoje não. A verificação das falhas de segurança mais comuns em apps feitos com IA (como chaves expostas no navegador) está em desenvolvimento. Mesmo assim, não vai ser uma auditoria completa de segurança.",
     },
     {

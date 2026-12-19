@@ -11,7 +11,7 @@ const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 const COPY = {
   en: {
     title: "Manage your subscription",
-    text: "Cancel your Publishub Monitor subscription, change your card or see your invoices. Enter the email you subscribed with and we'll send you a secure link.",
+    text: "Cancel your Pearcrow Monitor subscription, change your card or see your invoices. Enter the email you subscribed with and we'll send you a secure link.",
     email: "Email you subscribed with",
     submit: "Email me the link",
     busy: "Sending…",
@@ -22,7 +22,7 @@ const COPY = {
   },
   pt: {
     title: "Gerencie sua assinatura",
-    text: "Cancele a assinatura do Publishub Monitor, troque o cartão ou veja as faturas. Digite o e-mail da assinatura e mandamos um link seguro.",
+    text: "Cancele a assinatura do Pearcrow Monitor, troque o cartão ou veja as faturas. Digite o e-mail da assinatura e mandamos um link seguro.",
     email: "E-mail da assinatura",
     submit: "Me mandar o link",
     busy: "Enviando…",

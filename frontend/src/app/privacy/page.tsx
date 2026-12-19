@@ -26,7 +26,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           A first-party cookie, <code>publishub_attribution</code>, that remembers how you first found us (the campaign link and the domain of the referring site, never the full address you came from) and
-          the first page you opened, for up to 90 days. It&apos;s used only to see which channels bring people to Publishub, and it&apos;s only stored with your waitlist entry if you join.
+          the first page you opened, for up to 90 days. It&apos;s used only to see which channels bring people to Pearcrow, and it&apos;s only stored with your waitlist entry if you join.
         </li>
         <li>
           If you run a free app check: the URL you enter, the results of the check (errors, failed requests and the addresses of the pages we opened) and screenshots of the public pages we opened. Anyone with

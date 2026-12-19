@@ -13,7 +13,7 @@ export function ownerEmail(): string {
 }
 
 const TO = ownerEmail;
-const FROM = () => process.env.FEEDBACK_FROM_EMAIL?.trim() || "Publishub Feedback <feedback@getpublishub.com>";
+const FROM = () => process.env.FEEDBACK_FROM_EMAIL?.trim() || "Pearcrow Feedback <feedback@getpublishub.com>";
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 

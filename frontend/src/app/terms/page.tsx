@@ -13,13 +13,13 @@ export default function TermsPage() {
       <h2>The service</h2>
       <p>
         {SITE_NAME} is building a verification product for applications built with AI coding tools: it is planned to run real user journeys in a browser and report broken flows and regressions. That product is in development
-        and not available yet. Today getpublishub.com offers Publishub Check (a free app check) and Publishub Monitor (a paid, automated daily check of public pages), described below.
+        and not available yet. Today getpublishub.com offers Pearcrow Check (a free app check) and Pearcrow Monitor (a paid, automated daily check of public pages), described below.
       </p>
       <h2>Acceptable use</h2>
       <ul>
         <li>Don&apos;t submit false information or sign up other people without their permission.</li>
         <li>Don&apos;t try to bypass rate limits, disrupt the site or access systems you aren&apos;t authorized to use.</li>
-        <li>Only run free app checks, and only turn on Publishub Monitor, for apps you own or have permission to test.</li>
+        <li>Only run free app checks, and only turn on Pearcrow Monitor, for apps you own or have permission to test.</li>
       </ul>
       <h2>Free app check</h2>
       <p>
@@ -30,12 +30,12 @@ export default function TermsPage() {
       <p>
         The free app check shows a summary of what it found. When it finds more than one problem, the details of the others (evidence, steps to reproduce, the prompt for your coding agent and the list of
         pages opened) are part of the full report, a one-time purchase of US$ 9 per check (R$ 49 on the Portuguese site), paid through Stripe. The full report covers that check and the re-checks you run from it to confirm your fixes. It has the same
-        limits as the free app check, and is not a subscription. Your payment is refundable on request within {FOUNDING_TERMS.refundDays} days. A Publishub Monitor subscription started from a report also unlocks that
+        limits as the free app check, and is not a subscription. Your payment is refundable on request within {FOUNDING_TERMS.refundDays} days. A Pearcrow Monitor subscription started from a report also unlocks that
         report.
       </p>
-      <h2 id={FOUNDING_TERMS_ANCHOR}>Publishub Monitor (paid subscription)</h2>
+      <h2 id={FOUNDING_TERMS_ANCHOR}>Pearcrow Monitor (paid subscription)</h2>
       <p>
-        Publishub Monitor repeats the free app check on the same public pages about once a day and emails you when a new problem shows up compared with the previous run. It is fully automated and has the same limits as
+        Pearcrow Monitor repeats the free app check on the same public pages about once a day and emails you when a new problem shows up compared with the previous run. It is fully automated and has the same limits as
         the free app check: public pages only, read-only, no login and no forms. It is a best-effort service, not a guarantee that your app works or that every problem is found.
       </p>
       <ul>

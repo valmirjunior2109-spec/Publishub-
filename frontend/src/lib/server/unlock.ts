@@ -29,7 +29,7 @@ export async function createUnlockCheckout(input: { checkId: string; appHost: st
           currency: price.currency,
           unit_amount: price.amount,
           product_data: {
-            name: pt ? "Relatório completo do Publishub Check" : "Publishub Check full report",
+            name: pt ? "Relatório completo do Pearcrow Check" : "Pearcrow Check full report",
             description: pt
               ? `Todos os problemas de ${input.appHost}, com evidência, passos para reproduzir e o prompt para o seu agente. Inclui o reteste para confirmar as correções.`
               : `Every problem found on ${input.appHost}, with evidence, steps to reproduce and the prompt for your coding agent. Includes re-checks to confirm your fixes.`,
@@ -38,7 +38,7 @@ export async function createUnlockCheckout(input: { checkId: string; appHost: st
       },
     ],
     metadata,
-    payment_intent_data: { metadata, description: `Publishub Check full report (${input.checkId})` },
+    payment_intent_data: { metadata, description: `Pearcrow Check full report (${input.checkId})` },
     locale: pt ? "pt-BR" : "auto",
     // em dólar, o Stripe converte para a moeda local de quem paga (quando a moeda é suportada); em reais não precisa
     adaptive_pricing: { enabled: !pt },

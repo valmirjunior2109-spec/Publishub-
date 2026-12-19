@@ -34,7 +34,7 @@ const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => ({ "&": "&a
 async function sendEmail(entry: { verdict: string; liveApp: string | null; message: string; email: string | null }): Promise<boolean> {
   const key = process.env.RESEND_API_KEY?.trim();
   if (!key) return false;
-  const from = process.env.FEEDBACK_FROM_EMAIL?.trim() || "Publishub Feedback <feedback@getpublishub.com>";
+  const from = process.env.FEEDBACK_FROM_EMAIL?.trim() || "Pearcrow Feedback <feedback@getpublishub.com>";
   const lines = [
     ["Reaction", entry.verdict],
     ["Where they'd run it", entry.liveApp ?? "(not answered)"],

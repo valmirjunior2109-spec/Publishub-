@@ -3,7 +3,7 @@ import { SignupTest } from "@/components/check/SignupTest";
 import { SITE_NAME } from "@/lib/site";
 
 const title = "Test your app's sign-up in a real browser";
-const description = "Publishub fills your sign-up form with a new test account, submits it and tells you whether the account was created, with screenshots and the failing request.";
+const description = "Pearcrow fills your sign-up form with a new test account, submits it and tells you whether the account was created, with screenshots and the failing request.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} · ${SITE_NAME}` },
@@ -17,7 +17,7 @@ export default async function SignupTestPage({ searchParams }: { searchParams: P
   const url = typeof raw === "string" ? raw.slice(0, 300) : "";
   return (
     <div className="container-page max-w-3xl py-12 sm:py-16">
-      <p className="eyebrow">Publishub Check · Beta</p>
+      <p className="eyebrow">Pearcrow Check · Beta</p>
       <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Does your sign-up actually work?</h1>
       <p className="mt-4 text-lg text-muted">
         The free check only reads public pages. This test goes one step further: it fills your sign-up form with a new test account, submits it, and tells you whether the

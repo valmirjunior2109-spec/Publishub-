@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /*
- * O site é a Publishub de verificação de aplicações feitas com IA. Os endereços dos produtos
+ * O site é a Pearcrow de verificação de aplicações feitas com IA. Os endereços dos produtos
  * anteriores levam para a home, para links salvos e o Google não caírem num 404:
  * - a análise de vídeo (em 11 idiomas; o código antigo foi removido e fica só no histórico do git);
  * - as landings do scanner de acessibilidade para lojas Shopify, descontinuado.
