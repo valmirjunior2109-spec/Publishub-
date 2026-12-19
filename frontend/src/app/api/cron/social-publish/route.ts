@@ -4,8 +4,8 @@ import { errorJson, json } from "@/lib/server/request";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-/** O repositório da automação de posts e o fluxo que publica (publishub-social → .github/workflows/publish.yml). */
-const SOCIAL_REPO = process.env.SOCIAL_REPO || "valmirjunior2109-spec/publishub-social";
+/** O repositório da automação de posts e o fluxo que publica (pearcrow-social → .github/workflows/publish.yml). */
+const SOCIAL_REPO = process.env.SOCIAL_REPO || "valmirjunior2109-spec/pearcrow-social";
 const WORKFLOW = "publish.yml";
 
 /**
@@ -15,7 +15,7 @@ const WORKFLOW = "publish.yml";
  * idempotente (state/published.json): disparar a mais não duplica nada, e os horários do GitHub ficam como reserva.
  *
  * Precisa de SOCIAL_DISPATCH_TOKEN: um token fine-grained do GitHub só com "Actions: Read and write" no
- * repositório publishub-social. Sem ele, responde 503 e não faz nada.
+ * repositório pearcrow-social. Sem ele, responde 503 e não faz nada.
  */
 export async function GET(request: Request) {
   if (!cronAuthorized(request)) return errorJson("Not allowed.", 401, "UNAUTHORIZED");
