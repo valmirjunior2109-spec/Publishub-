@@ -1,33 +1,31 @@
 import { useId, type CSSProperties } from "react";
 import Link from "next/link";
-import { LOGO_VIEWBOX, PEAR } from "@/lib/brand/logo-art";
+import { LOGO_VIEWBOX, PEAR, PEAR_GRADIENTS } from "@/lib/brand/logo-art";
 import { cn } from "@/lib/cn";
 import { SITE_NAME } from "@/lib/site";
 
 /**
- * A marca: a pera verde-pera (#018D3E), inclinada e mordida. O cabinho e a folha usam --logo-pen, a cor do texto do
- * contexto (tinta no claro, creme no escuro e nas faixas). A mordida é uma máscara: o fundo aparece por ela.
- * Decorativa: quem dá o nome é o texto ou o aria-label de quem usa.
+ * A marca: a pera verde-limão em degradê, mordida do lado direito, com o cabinho e a folha.
+ * A mordida faz parte do contorno: o fundo aparece por ela. Decorativa: quem dá o nome é o texto ou o aria-label de quem usa.
  */
-export function LogoMark({ size = 32, className, style, body = "#018D3E" }: { size?: number | string; className?: string; style?: CSSProperties; body?: string }) {
-  // um id por logo: duas logos na mesma página não podem dividir a mesma máscara
-  const mask = `bite-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+export function LogoMark({ size = 32, className, style }: { size?: number | string; className?: string; style?: CSSProperties }) {
+  // um id por logo: duas logos na mesma página não podem dividir os mesmos degradês
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const parts = (["body", "leaf", "stem"] as const).map((part) => ({ part, id: `pear-${part}-${id}`, g: PEAR_GRADIENTS[part] }));
   return (
     <svg width={size} height={size} viewBox={LOGO_VIEWBOX} aria-hidden="true" focusable="false" className={cn("shrink-0", className)} style={style}>
       <defs>
-        <mask id={mask} maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200">
-          <rect x="-50" y="-50" width="200" height="200" fill="#fff" />
-          {PEAR.bite.map(([cx, cy, r]) => (
-            <circle key={cy} cx={cx} cy={cy} r={r} fill="#000" />
-          ))}
-        </mask>
+        {parts.map(({ id: gid, g }) => (
+          <linearGradient key={gid} id={gid} gradientUnits="userSpaceOnUse" x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2}>
+            {g.stops.map(([offset, color], index) => (
+              <stop key={index} offset={offset} stopColor={color} />
+            ))}
+          </linearGradient>
+        ))}
       </defs>
-      <g transform={PEAR.transform}>
-        <path d={PEAR.body} fill={body} mask={`url(#${mask})`} />
-        {/* pelo style: var() num atributo fill/stroke não funciona em todo navegador */}
-        <path d={PEAR.stem} strokeWidth={4} fill="none" strokeLinecap="round" style={{ stroke: "var(--logo-pen)" }} />
-        <path d={PEAR.leaf} style={{ fill: "var(--logo-pen)" }} />
-      </g>
+      {parts.map(({ part, id: gid }) => (
+        <path key={part} d={PEAR[part]} fill={`url(#${gid})`} />
+      ))}
     </svg>
   );
 }
