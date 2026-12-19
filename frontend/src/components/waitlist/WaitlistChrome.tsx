@@ -53,7 +53,7 @@ const COPY = {
   },
 } satisfies Record<Locale, unknown>;
 
-const NAV_LINK = "inline-flex min-h-11 items-center rounded-full px-3 text-[15px] font-semibold text-ink no-underline hover:bg-surface hover:text-ink";
+const NAV_LINK = "inline-flex min-h-11 items-center rounded-md px-3 text-[14px] font-medium text-muted no-underline transition-colors hover:text-ink";
 
 function useLocale(): { locale: Locale; pathname: string } {
   const pathname = usePathname() || "/";
@@ -134,7 +134,7 @@ export function WaitlistHeader() {
             hrefLang={locale === "en" ? "pt-BR" : "en-US"}
             data-cta={locale === "en" ? "lang_pt" : "lang_en"}
             aria-label={t.switchLabel}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line-strong px-2 text-sm font-bold tracking-wide text-ink no-underline hover:bg-surface hover:text-ink"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line px-2 text-[13px] font-semibold tracking-wide text-muted no-underline hover:border-line-strong hover:text-ink"
           >
             {t.switchShort}
           </Link>

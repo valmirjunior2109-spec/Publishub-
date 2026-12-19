@@ -64,8 +64,9 @@ const config: Config = {
     },
     boxShadow: {
       none: "none",
-      card: "0 1px 2px hsl(var(--shadow-color) / 0.06)",
-      raised: "0 1px 3px hsl(var(--shadow-color) / 0.08), 0 8px 24px -8px hsl(var(--shadow-color) / 0.14)",
+      // as sombras do hero (2026-12-19): fininhas, longas e claras
+      card: "0 1px 2px hsl(var(--shadow-color) / 0.06), 0 12px 36px -18px hsl(var(--shadow-color) / 0.16)",
+      raised: "0 1px 3px hsl(var(--shadow-color) / 0.08), 0 14px 36px -12px hsl(var(--shadow-color) / 0.22)",
       glow: "0 18px 40px -16px color-mix(in srgb, var(--glow-blue) 55%, transparent)",
       // o brilho roxo suave (o nome ficou da fase pixel; usado em botões e cartões em destaque)
       pixel: "0 8px 24px -10px color-mix(in srgb, var(--brand-purple) 70%, transparent)",
