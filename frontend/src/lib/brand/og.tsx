@@ -11,7 +11,7 @@ export const OG_SIZE = { width: 1200, height: 630 };
 /** as cores dos textos dentro do molde */
 export const OG_COLORS = { bg: "#017A36", ink: LOGO_COLORS.cream, soft: "#CDE8D2", red: LOGO_COLORS.red } as const;
 
-const LOGO_SRC = `data:image/svg+xml;base64,${Buffer.from(logoSvg({ body: LOGO_COLORS.cream, detail: LOGO_COLORS.ink })).toString("base64")}`;
+const LOGO_SRC = `data:image/svg+xml;base64,${Buffer.from(logoSvg()).toString("base64")}`;
 
 export function OgFrame({ badge, children, footer }: { badge: string; children: ReactNode; footer: string }) {
   return (
