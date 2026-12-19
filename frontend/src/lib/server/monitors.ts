@@ -29,7 +29,7 @@ export const MAX_MONITORS_PER_EMAIL = 3;
 /** Monitores criados por IP por dia. */
 const MAX_PER_IP_PER_DAY = 5;
 
-const FROM = () => process.env.MONITOR_FROM_EMAIL?.trim() || "Pearcrow Monitor <alerts@getpublishub.com>";
+const FROM = () => process.env.MONITOR_FROM_EMAIL?.trim() || "Pearcrow Monitor <alerts@pearcrow.com>";
 
 export type MonitorStatus = "pending" | "active" | "stopped";
 

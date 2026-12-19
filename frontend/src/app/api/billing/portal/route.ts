@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     if (url) {
       const T = MAIL[locale];
       await sendEmail({
-        from: process.env.MONITOR_FROM_EMAIL?.trim() || "Pearcrow Monitor <alerts@getpublishub.com>",
+        from: process.env.MONITOR_FROM_EMAIL?.trim() || "Pearcrow Monitor <alerts@pearcrow.com>",
         to: email,
         replyTo: ownerEmail(),
         subject: T.subject,

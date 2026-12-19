@@ -24,7 +24,7 @@
  * O estado fica em state.json na mesma pasta: rodar de novo continua de onde parou, sem testar de novo.
  * A API aceita 5 testes por hora por IP; quando o limite chega, o script para e diz quando rodar de novo.
  * Os testes saem marcados com utm_source=outreach, para o painel do funil separar a prospecção do resto.
- * PUBLISHUB_URL troca o site (padrão: https://www.getpublishub.com).
+ * PEARCROW_URL troca o site (padrão: https://pearcrow.com).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -55,7 +55,7 @@ interface Outcome {
   error: string;
 }
 
-const BASE = (process.env.PUBLISHUB_URL || "https://www.getpublishub.com").replace(/\/+$/, "");
+const BASE = (process.env.PEARCROW_URL || "https://pearcrow.com").replace(/\/+$/, "");
 const POLL_MS = 4000;
 const REPORT_TIMEOUT_MS = 150_000;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

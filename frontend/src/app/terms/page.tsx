@@ -13,7 +13,7 @@ export default function TermsPage() {
       <h2>The service</h2>
       <p>
         {SITE_NAME} is building a verification product for applications built with AI coding tools: it is planned to run real user journeys in a browser and report broken flows and regressions. That product is in development
-        and not available yet. Today getpublishub.com offers Pearcrow Check (a free app check) and Pearcrow Monitor (a paid, automated daily check of public pages), described below.
+        and not available yet. Today pearcrow.com offers Pearcrow Check (a free app check) and Pearcrow Monitor (a paid, automated daily check of public pages), described below.
       </p>
       <h2>Acceptable use</h2>
       <ul>

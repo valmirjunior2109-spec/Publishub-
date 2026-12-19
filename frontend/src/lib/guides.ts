@@ -1,5 +1,5 @@
 /**
- * Os guias (getpublishub.com/guides/<slug>): respostas completas às perguntas que quem constrói com IA faz
+ * Os guias (pearcrow.com/guides/<slug>): respostas completas às perguntas que quem constrói com IA faz
  * ao Google e ao ChatGPT. Cada um começa pela resposta direta (é o trecho que os assistentes citam), segue
  * com passos concretos e termina no teste grátis e no plano pago (Pearcrow Monitor). Só fatos gerais e verificáveis:
  * nada de estatística inventada, nada de promessa do produto que ainda não existe.
@@ -533,7 +533,7 @@ export async function GET(request: Request) {
         heading: "Confirm the fix in production",
         paragraphs: [
           "Sign up on the deployed site with an email address you have never used there, open the confirmation email on a different device, click the link and check that you land logged in on the right page. Then log out and log back in. Testing on localhost doesn't prove anything here, because every one of these problems only exists in production.",
-          "To repeat this after every deploy without burning a new email each time, Pearcrow's free sign-up test (getpublishub.com/check/signup) signs up on your live site like a real user and tells you the exact field or request where it broke.",
+          "To repeat this after every deploy without burning a new email each time, Pearcrow's free sign-up test (pearcrow.com/check/signup) signs up on your live site like a real user and tells you the exact field or request where it broke.",
         ],
       },
     ],

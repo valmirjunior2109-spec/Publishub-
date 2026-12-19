@@ -60,8 +60,8 @@ export async function createSubscriptionCheckout(input: { email?: string; locale
     custom_text: {
       submit: {
         message: pt
-          ? `Pearcrow Monitor: ${amount}${per}. ${input.monitorId ? "O monitor liga assim que o pagamento concluir." : "Depois, ligue o monitor no relatório do teste grátis, com este e-mail."} Cancele quando quiser, sozinho, em getpublishub.com/billing.`
-          : `Pearcrow Monitor: ${amount}${per}. ${input.monitorId ? "Your monitor turns on as soon as the payment goes through." : "Then turn on the monitor from your free check's report, with this email."} Cancel anytime yourself at getpublishub.com/billing.`,
+          ? `Pearcrow Monitor: ${amount}${per}. ${input.monitorId ? "O monitor liga assim que o pagamento concluir." : "Depois, ligue o monitor no relatório do teste grátis, com este e-mail."} Cancele quando quiser, sozinho, em pearcrow.com/billing.`
+          : `Pearcrow Monitor: ${amount}${per}. ${input.monitorId ? "Your monitor turns on as soon as the payment goes through." : "Then turn on the monitor from your free check's report, with this email."} Cancel anytime yourself at pearcrow.com/billing.`,
       },
     },
     success_url: `${SITE_URL}${PAYMENT_SUCCESS_PATH}?session_id={CHECKOUT_SESSION_ID}${pt ? "&l=pt" : ""}`,

@@ -138,7 +138,7 @@ export function SignupTest({ defaultUrl = "" }: { defaultUrl?: string }) {
             )}
           </Button>
           <p className="text-sm text-muted">
-            We fill the form with a new test account (signup-test-…@getpublishub.com), submit it once and watch what happens. We never solve CAPTCHAs or click anything outside the sign-up form.
+            We fill the form with a new test account (signup-test-…@pearcrow.com), submit it once and watch what happens. We never solve CAPTCHAs or click anything outside the sign-up form.
           </p>
         </section>
       )}

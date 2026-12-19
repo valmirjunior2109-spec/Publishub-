@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy policy", alternates: { canon
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy policy" updated="December 11, 2026">
-      <p>This policy explains what {SITE_NAME} collects when you use getpublishub.com and how we use it.</p>
+      <p>This policy explains what {SITE_NAME} collects when you use pearcrow.com and how we use it.</p>
       <h2>What we collect</h2>
       <ul>
         <li>A one-way hash of your IP address, used only to limit sign-ups and free checks and to prevent abuse. We don&apos;t store your IP address itself.</li>

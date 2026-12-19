@@ -24,8 +24,8 @@ export default async function SignupTestPage({ searchParams }: { searchParams: P
         account was created. Free while in beta.
       </p>
       <p className="mt-3 text-[15px] text-muted">
-        No app handy? Try it on our demo app, where sign-up is broken on purpose: paste <code>getpublishub.com/demo/broken</code> below (or{" "}
-        <code>getpublishub.com/demo/ok</code> to see a pass, or <code>getpublishub.com/demo/field</code> to see it point at the field that breaks).
+        No app handy? Try it on our demo app, where sign-up is broken on purpose: paste <code>pearcrow.com/demo/broken</code> below (or{" "}
+        <code>pearcrow.com/demo/ok</code> to see a pass, or <code>pearcrow.com/demo/field</code> to see it point at the field that breaks).
       </p>
       <div className="mt-10">
         <SignupTest defaultUrl={url} />

@@ -1,7 +1,7 @@
 import { SITE_URL } from "@/lib/site";
 
 /**
- * A lista de espera da Pearcrow para verificação de código gerado por IA (a home, getpublishub.com).
+ * A lista de espera da Pearcrow para verificação de código gerado por IA (a home, pearcrow.com).
  * Constantes que o navegador e o servidor dividem: nada de segredo aqui.
  */
 

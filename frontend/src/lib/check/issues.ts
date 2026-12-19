@@ -418,7 +418,7 @@ export function agentPrompt({ url, createdAt, issues, locale }: { url: string; c
  * quem vê descobre o teste grátis, e a UTM mostra quantos chegam por esse caminho.
  */
 export function agentSignatureUrl(locale: Locale): string {
-  return `https://getpublishub.com${locale === "pt" ? "/pt" : ""}/check?utm_source=agent_report&utm_medium=check_report&utm_campaign=publishub_check`;
+  return `https://pearcrow.com${locale === "pt" ? "/pt" : ""}/check?utm_source=agent_report&utm_medium=check_report&utm_campaign=publishub_check`;
 }
 
 // ---------------------------------------------------------------- comparação com o teste anterior

@@ -9,11 +9,11 @@
  */
 export function ownerEmail(): string {
   const admin = (process.env.ADMIN_EMAIL || process.env.ADMIN_EMAILS || "").split(",")[0]?.trim();
-  return process.env.FEEDBACK_TO_EMAIL?.trim() || admin || "copilot@getpublishub.com";
+  return process.env.FEEDBACK_TO_EMAIL?.trim() || admin || "copilot@pearcrow.com";
 }
 
 const TO = ownerEmail;
-const FROM = () => process.env.FEEDBACK_FROM_EMAIL?.trim() || "Pearcrow Feedback <feedback@getpublishub.com>";
+const FROM = () => process.env.FEEDBACK_FROM_EMAIL?.trim() || "Pearcrow Feedback <feedback@pearcrow.com>";
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
