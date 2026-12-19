@@ -14,7 +14,7 @@
      ferramentas e a logo (#965DF9 como texto no preto: 5.2:1). No claro, links
      em #6A2FE0 (6.2:1).
    - Preto #000000: o fundo. Branco #FFFFFF: o texto.
-   O hero é sempre preto (.zone-blast), entre a curva amarela de cima e a de baixo. Verde #57D98C só para verificação que
+   O hero é preto no tema escuro e claro no claro (.zone-blast + .zone-hero), entre a curva amarela de cima e a de baixo. Verde #57D98C só para verificação que
    passou; vermelho #FF5C6C só para falha.
 
    WCAG 2.2 AA nos dois temas:
@@ -157,6 +157,30 @@
   display: none;
 }
 
+/* As seções de página (heros e o fechamento da home) levam também .zone-hero: no tema claro elas seguem o claro, senão
+   o botão de tema não muda nada na primeira tela. Terminais e mockups de código continuam só com .zone-blast (sempre
+   escuros). Mais específico que .zone-blast, então ganha dele. */
+:root[data-theme="light"] .zone-hero {
+  --bg: #f6f4ec;
+  --surface: #edeadf;
+  --card: #ffffff;
+  --surface-strong: #e3dfd0;
+  --ink: #000000;
+  --muted: #52526a;
+  --line: #dcd8c8;
+  --line-strong: #6f6f86;
+  --accent: #6a2fe0;
+  --accent-hover: #5320c4;
+  --accent-soft: #efe7ff;
+  --focus: #6a2fe0;
+  --logo-pen: #6a2fe0;
+  --purple-text: #6a2fe0;
+  --success: #0f6b3b;
+  --critical: #b42318;
+  --warning: #8a5300;
+  color-scheme: light;
+}
+
 /* o cabeçalho amarelo: texto e bordas pretos, botão roxo, logo preta com detalhes roxos */
 .zone-yellow {
   --bg: #faea08;
@@ -202,6 +226,14 @@
 .hero-mark {
   background: none;
   color: var(--brand-yellow);
+}
+/* no tema claro o hero é claro: amarelo vira marca-texto atrás do texto preto (19:1) */
+:root[data-theme="light"] .zone-hero .hero-mark {
+  background: var(--brand-yellow);
+  color: #000000;
+  padding: 0 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* a caixa de inscrição do hero: cartão arredondado, discreto, com o campo em pílula */

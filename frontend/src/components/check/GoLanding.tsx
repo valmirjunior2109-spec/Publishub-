@@ -70,7 +70,7 @@ export function GoLanding({ slug, locale }: { slug: string; locale: Locale }) {
   return (
     <div lang={HTML_LANG[locale]}>
       <WaitlistTracker />
-      <section aria-labelledby="go-heading" className="zone-blast relative overflow-hidden border-b border-line">
+      <section aria-labelledby="go-heading" className="zone-blast zone-hero relative overflow-hidden border-b border-line">
         <div className="container-page grid items-center gap-12 pb-16 pt-10 sm:pb-20 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-14">
           <div className="text-center lg:text-left">
             <h1 id="go-heading" className="text-[2.3rem] font-extrabold leading-[1.06] tracking-[-0.02em] sm:text-5xl">

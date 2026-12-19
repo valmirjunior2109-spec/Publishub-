@@ -191,7 +191,7 @@ export function CheckLanding({ locale }: { locale: Locale }) {
   return (
     <div lang={HTML_LANG[locale]}>
       <WaitlistTracker />
-      <section aria-labelledby="check-heading" className="zone-blast relative overflow-hidden">
+      <section aria-labelledby="check-heading" className="zone-blast zone-hero relative overflow-hidden">
         <Swoosh edge="top" />
         <Swoosh edge="bottom" />
         <div className="container-page relative pb-28 pt-28 text-center sm:pb-36 sm:pt-32">

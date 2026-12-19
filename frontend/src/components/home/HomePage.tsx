@@ -70,7 +70,10 @@ function markPhrase(text: string, mark: string) {
   return (
     <>
       {text.slice(0, at)}
-      <mark className="hero-mark sm:block">{mark}</mark>
+      {/* a quebra de linha fica no span: assim o marca-texto do tema claro acompanha só o texto */}
+      <span className="sm:block">
+        <mark className="hero-mark">{mark}</mark>
+      </span>
       {text.slice(at + mark.length)}
     </>
   );
@@ -294,7 +297,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd(locale) }} />
 
       {/* ---------- 1. hero: a promessa e o teste grátis (a porta do que se vende); ao lado, o relatório que sai dele ---------- */}
-      <section aria-labelledby="hero-heading" className="zone-blast relative overflow-hidden border-b border-line">
+      <section aria-labelledby="hero-heading" className="zone-blast zone-hero relative overflow-hidden border-b border-line">
         <div className="container-page grid items-center gap-12 pb-20 pt-8 sm:pb-24 sm:pt-20 [@media(max-height:600px)]:!pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-28 lg:pt-24">
           <div className="text-center lg:text-left">
             {/* no celular, e em telas baixas (capa dos dobráveis, iPhone Duo aberto deitado), o selo sai: a lista de ferramentas logo abaixo do hero já diz para quem é, e o teste sobe para a primeira tela */}
@@ -615,7 +618,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       {/* ---------- 9. convite final: o teste grátis; ao lado, o Monitor para quem já quer o teste todo dia ---------- */}
       <section id={EARLY_ACCESS_ANCHOR} aria-labelledby="final-heading" className="container-page scroll-mt-20 py-20 sm:py-28">
-        <div className={cn("zone-blast grid items-start gap-10 rounded-md border border-line-strong p-6 sm:p-10", FOUNDING_PLAN_ON_SALE && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14")}>
+        <div className={cn("zone-blast zone-hero grid items-start gap-10 rounded-md border border-line-strong p-6 sm:p-10", FOUNDING_PLAN_ON_SALE && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14")}>
           <div>
             <h2 id="final-heading" className="text-3xl font-bold sm:text-[2.75rem] sm:leading-[1.1]">
               {t.final.title}
