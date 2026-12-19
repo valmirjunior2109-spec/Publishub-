@@ -16,6 +16,7 @@ import { FOUNDING_PATH, FOUNDING_TERMS, FOUNDING_TERMS_ANCHOR, FOUNDING_PLAN_ON_
 import { apiError, localePath, type Locale } from "@/lib/i18n";
 import { UNLOCK_PARAM } from "@/lib/check/unlock";
 import { CheckIssues } from "./CheckIssues";
+import { FixOffer } from "./FixOffer";
 import { MonitorOffer } from "./MonitorOffer";
 import { CopyButton } from "./CopyButton";
 import { ShareReport } from "./ShareReport";
@@ -783,6 +784,9 @@ export function CheckReportView({ id, locale = "en", prevId, unlockSession }: { 
       </section>
 
       {/* o monitor diário (o que se vende), logo depois dos problemas: só para quem criou o teste (este relatório é a primeira base) */}
+      {/* a correção automática no GitHub (assinatura de US$ 19/mês): só aparece quando o servidor tem o GitHub App e o agente */}
+      {FOUNDING_PLAN_ON_SALE && <FixOffer checkId={report.id} locale={locale} problems={problems} />}
+
       {FOUNDING_PLAN_ON_SALE && <MonitorOffer checkId={report.id} appUrl={result.finalUrl} locale={locale} problems={problems} locked={Boolean(preview)} />}
 
       {/* o que o teste grátis não abre: o cadastro, que o teste de cadastro (beta) cobre */}

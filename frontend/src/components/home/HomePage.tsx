@@ -23,6 +23,7 @@ import {
 import type { CSSProperties } from "react";
 import { CheckForm } from "@/components/check/CheckForm";
 import { HomeHero } from "@/components/home/HomeHero";
+import { ProductDemo } from "@/components/home/ProductDemo";
 import { STILLWORKS_COMMAND } from "@/components/home/StillworksCommand";
 import { TerminalPlayback } from "@/components/home/TerminalPlayback";
 import { FaqList } from "@/components/FaqList";
@@ -283,6 +284,9 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       {/* ---------- 1. hero: a promessa e o teste grátis; embaixo, o fluxo do produto (páginas → resultado → agente) ---------- */}
       <HomeHero locale={locale} tools={TOOLS} howHref={`#${HOW_ANCHOR}`} />
+
+      {/* ---------- 1b. demonstração: teste grátis → relatório → correção no GitHub ---------- */}
+      <ProductDemo locale={locale} />
 
       {/* ---------- 2. o problema: por que um app feito com IA quebra sem ninguém ver ---------- */}
       <section aria-labelledby="problem-heading" className="container-page pt-20 sm:pt-28">
