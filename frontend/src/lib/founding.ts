@@ -42,6 +42,7 @@ export const FOUNDING_HOW_STEPS_PT = [
 ] as const;
 
 export const FOUNDING_PERKS_NOW = [
+  "AI fixes on GitHub: connect a repository after paying, and Pearcrow fixes the problems from your report, opens a pull request and merges it when your checks pass",
   "Your public pages checked automatically every day: pages that fail, broken links, JavaScript errors and failed requests",
   "An email only when a NEW problem shows up, compared with the previous day",
   "Up to 3 apps monitored with the same email, on one subscription",
@@ -49,6 +50,7 @@ export const FOUNDING_PERKS_NOW = [
 ] as const;
 
 export const FOUNDING_PERKS_NOW_PT = [
+  "Correções com IA no GitHub: depois de pagar, conecte um repositório e a Pearcrow corrige os problemas do relatório, abre um pull request e faz o merge quando os seus checks passarem",
   "Suas páginas públicas verificadas automaticamente todo dia: páginas que falham, links quebrados, erros de JavaScript e requisições que falham",
   "Um e-mail só quando aparece um problema NOVO, comparado com o dia anterior",
   "Até 3 apps monitorados com o mesmo e-mail, numa assinatura só",

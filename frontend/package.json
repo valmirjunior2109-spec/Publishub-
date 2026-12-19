@@ -12,6 +12,7 @@
     "outreach": "tsx scripts/outreach.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@sparticuz/chromium": "^153.0.0",
     "@supabase/supabase-js": "^2.116.0",
     "clsx": "^2.1.1",

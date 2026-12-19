@@ -42,29 +42,33 @@ export async function hasActiveSubscription(email: string): Promise<boolean> {
  * (o e-mail do Checkout fica travado no e-mail do monitor). Sem monitorId, a pessoa liga o monitor depois, pelo
  * relatório do /check, com o mesmo e-mail.
  */
-export async function createSubscriptionCheckout(input: { email?: string; locale: Locale; utm?: Utm; monitorId?: string; checkId?: string; cancelUrl: string }): Promise<string> {
+export async function createSubscriptionCheckout(input: { email?: string; locale: Locale; utm?: Utm; monitorId?: string; checkId?: string; fixJobId?: string; successUrl?: string; cancelUrl: string }): Promise<string> {
   const priceId = foundingCustomersPriceId();
   const price = await stripe().prices.retrieve(priceId);
   if (price.type !== "recurring" || !price.active || !price.recurring || price.unit_amount === null) throw new Error(`price ${priceId} is not an active recurring price`);
   const pt = input.locale === "pt";
   const { amount, per } = formatFoundingPrice({ amount: price.unit_amount, currency: price.currency, interval: price.recurring.interval, intervalCount: price.recurring.interval_count }, input.locale);
 
-  const metadata: Stripe.MetadataParam = { product: FOUNDING_CUSTOMERS_PRODUCT, price_id: priceId, ...(input.monitorId ? { monitor_id: input.monitorId } : {}), ...(input.checkId ? { check_id: input.checkId } : {}), ...(input.utm ?? {}) };
+  const metadata: Stripe.MetadataParam = { product: FOUNDING_CUSTOMERS_PRODUCT, price_id: priceId, ...(input.monitorId ? { monitor_id: input.monitorId } : {}), ...(input.checkId ? { check_id: input.checkId } : {}), ...(input.fixJobId ? { fix_job_id: input.fixJobId } : {}), ...(input.utm ?? {}) };
   const session = await stripe().checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price: priceId, quantity: 1 }],
     customer_email: input.email,
     metadata,
-    subscription_data: { metadata, description: "Pearcrow Monitor: daily automated check of your app, with an email when something new breaks" },
+    subscription_data: { metadata, description: "Pearcrow Pro: AI fixes merged on your GitHub, plus a daily automated check of your app" },
     locale: pt ? "pt-BR" : "auto",
     custom_text: {
       submit: {
-        message: pt
+        message: input.fixJobId
+          ? pt
+            ? `Pearcrow Pro: ${amount}${per}. Depois do pagamento você conecta o GitHub e a Pearcrow corrige o código, abre o PR e faz o merge quando os checks passarem. Cancele quando quiser, sozinho, em pearcrow.com/billing.`
+            : `Pearcrow Pro: ${amount}${per}. After paying you connect GitHub and Pearcrow fixes the code, opens a pull request and merges it when your checks pass. Cancel anytime yourself at pearcrow.com/billing.`
+          : pt
           ? `Pearcrow Monitor: ${amount}${per}. ${input.monitorId ? "O monitor liga assim que o pagamento concluir." : "Depois, ligue o monitor no relatório do teste grátis, com este e-mail."} Cancele quando quiser, sozinho, em pearcrow.com/billing.`
           : `Pearcrow Monitor: ${amount}${per}. ${input.monitorId ? "Your monitor turns on as soon as the payment goes through." : "Then turn on the monitor from your free check's report, with this email."} Cancel anytime yourself at pearcrow.com/billing.`,
       },
     },
-    success_url: `${SITE_URL}${PAYMENT_SUCCESS_PATH}?session_id={CHECKOUT_SESSION_ID}${pt ? "&l=pt" : ""}`,
+    success_url: input.successUrl ?? `${SITE_URL}${PAYMENT_SUCCESS_PATH}?session_id={CHECKOUT_SESSION_ID}${pt ? "&l=pt" : ""}`,
     cancel_url: input.cancelUrl,
   });
   if (!session.url) throw new Error("checkout session without url");

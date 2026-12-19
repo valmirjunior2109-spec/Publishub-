@@ -248,8 +248,8 @@ const en = {
         text: "Free: how many problems, what kind, and the most serious one in full. For US$ 9, the full report: every problem with the failing request, the error and steps to reproduce, ready to paste into Claude Code or Cursor, plus re-checks.",
       },
       {
-        title: "Fix it with your agent",
-        text: "Paste the prompt from the full report into Claude Code, Cursor or Lovable, then run the check again to confirm the fix.",
+        title: "Fix it, or let Pearcrow fix it",
+        text: "Paste the prompt from the full report into Claude Code, Cursor or Lovable. Or, on the US$ 19/month plan, connect GitHub: Pearcrow fixes the code, opens a pull request and merges it when your checks pass.",
       },
     ],
     today: "Covers public pages, read-only. Login and checkout journeys are on the roadmap.",
@@ -343,8 +343,8 @@ const en = {
     founding: {
       name: "Founding plan",
       badge: "Pay now · price locked",
-      tagline: "For apps that already have users. Daily monitoring today, and the roadmap at the same price as it launches.",
-      first: `No test needed to subscribe. After paying, run the free check with the same email and turn on daily monitoring from the report. Your first payment is refundable on request within ${R} days.`,
+      tagline: "AI fixes merged on your GitHub, plus daily monitoring. The roadmap comes at the same price as it launches.",
+      first: `No test needed to subscribe. After paying, run the free check, then use "Fix it on GitHub" on the report (with your subscription email) or turn on daily monitoring. Your first payment is refundable on request within ${R} days.`,
       perksTitle: "If you subscribe, from day one:",
       whyTitle: FOUNDING_PRICE_WHY_TITLE,
       why: [...FOUNDING_PRICE_WHY] as string[],
@@ -367,7 +367,7 @@ const en = {
     },
     {
       q: "Does Pearcrow need access to my code or repository?",
-      a: "No. Pearcrow tests the deployed app through its URL, the way a visitor would. It never reads your source code, and there's no repository connection today.",
+      a: "Not for the check. Pearcrow tests the deployed app through its URL, the way a visitor would, and never reads your source code for that. Only if you subscribe to the US$ 19/month plan and ask for a fix, you install the Pearcrow GitHub App on the repositories you choose. Nothing in your code changes before you pay, every change arrives as a pull request, and it's merged only when your repository's checks pass. You can remove the app from GitHub anytime.",
     },
     {
       q: "What happens to my data?",
@@ -622,8 +622,8 @@ const pt: HomeCopy = {
         text: "Grátis: quantos problemas, de que tipo e o mais grave inteiro. Por R$ 49, o relatório completo: todos os problemas com a requisição que falhou, o erro e os passos para reproduzir, prontos para colar no Claude Code ou no Cursor, e o reteste.",
       },
       {
-        title: "Corrija com o seu agente",
-        text: "Cole o prompt do relatório completo no Claude Code, no Cursor ou no Lovable, e rode o teste de novo para confirmar a correção.",
+        title: "Corrija, ou deixe a Pearcrow corrigir",
+        text: "Cole o prompt do relatório completo no Claude Code, no Cursor ou no Lovable. Ou, no plano de US$ 19/mês, conecte o GitHub: a Pearcrow corrige o código, abre um pull request e faz o merge quando os seus checks passarem.",
       },
     ],
     today: "Cobre as páginas públicas, só leitura. Jornadas de login e checkout estão no roadmap.",
@@ -717,8 +717,8 @@ const pt: HomeCopy = {
     founding: {
       name: "Plano Fundador",
       badge: "Pague agora · preço travado",
-      tagline: "Para apps que já têm usuários. Monitoramento diário hoje, e o roadmap no mesmo preço conforme for lançando.",
-      first: `Não precisa testar antes de assinar. Depois de pagar, faça o teste grátis com o mesmo e-mail e ligue o monitor diário no relatório. A primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
+      tagline: "Correções com IA com merge no seu GitHub, mais o monitoramento diário. O roadmap entra no mesmo preço conforme for lançando.",
+      first: `Não precisa testar antes de assinar. Depois de pagar, faça o teste grátis e use "Corrigir no GitHub" no relatório (com o e-mail da assinatura) ou ligue o monitor diário. A primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
       perksTitle: "Se você assinar, desde o primeiro dia:",
       whyTitle: FOUNDING_PRICE_WHY_TITLE_PT,
       why: [...FOUNDING_PRICE_WHY_PT] as string[],
@@ -741,7 +741,7 @@ const pt: HomeCopy = {
     },
     {
       q: "A Pearcrow precisa de acesso ao meu código ou repositório?",
-      a: "Não. A Pearcrow testa o app publicado pela URL, como um visitante faria. Ela nunca lê seu código-fonte, e hoje não existe conexão com repositório.",
+      a: "Não para o teste. A Pearcrow testa o app publicado pela URL, como um visitante faria, e não lê seu código-fonte para isso. Só se você assinar o plano de US$ 19/mês e pedir uma correção, você instala o GitHub App da Pearcrow nos repositórios que escolher. Nada muda no seu código antes do pagamento, toda mudança chega como pull request, e o merge só acontece quando os checks do repositório passam. Dá para remover o app do GitHub quando quiser.",
     },
     {
       q: "O que acontece com os meus dados?",

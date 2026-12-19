@@ -1,6 +1,7 @@
 import type Stripe from "stripe";
 import { FOUNDING_CUSTOMERS_PRODUCT } from "@/lib/founding";
 import { unlockCheck } from "./checks";
+import { FIX_PRODUCT_FLAG, markFixPaid } from "./fix";
 import { db, UUID_RE } from "./db";
 import { activatePaidMonitor, stopMonitorsForEmail } from "./monitors";
 import { captureServer } from "./posthog";
@@ -64,6 +65,9 @@ export async function applyFoundingEvent(event: Stripe.Event): Promise<boolean> 
       // quem assina o Monitor a partir de um relatório leva o relatório completo dele junto
       const checkId = session.metadata?.check_id;
       if (checkId && UUID_RE.test(checkId)) await unlockCheck(checkId, `monitor:${subscriptionId}`);
+      // a assinatura aberta pelo "Corrigir no GitHub" do relatório: o pedido de correção fica pago
+      const fixJobId = session.metadata?.[FIX_PRODUCT_FLAG];
+      if (fixJobId && UUID_RE.test(fixJobId)) await markFixPaid(fixJobId, email, session.id);
       await captureServer("founding_subscription_started", email ?? subscriptionId, {
         monitor: Boolean(monitorId),
         amount: session.amount_total,
