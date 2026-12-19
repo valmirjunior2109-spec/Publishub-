@@ -9,6 +9,7 @@ import { downloadCsv as download } from "@/lib/csv";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase-browser";
 import { FeedbackPanel } from "./FeedbackPanel";
 import { FunnelPanel } from "./FunnelPanel";
+import { GitHubAppPanel } from "./GitHubAppPanel";
 import { MonitorsPanel } from "./MonitorsPanel";
 import { VerificationPanel } from "./VerificationPanel";
 import { FoundingPanel } from "./FoundingPanel";
@@ -167,6 +168,7 @@ export function AdminApp() {
       {/* cada painel carrega sozinho: um erro num não esconde os outros */}
       <FunnelPanel token={session.access_token} />
       <VerificationPanel token={session.access_token} />
+      <GitHubAppPanel token={session.access_token} />
       <MonitorsPanel token={session.access_token} />
       <FeedbackPanel token={session.access_token} />
       <WaitlistPanel token={session.access_token} />

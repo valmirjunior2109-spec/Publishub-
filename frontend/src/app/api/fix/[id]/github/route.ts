@@ -19,7 +19,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!UUID_RE.test(id)) return errorJson("Not found.", 404, "NOT_FOUND");
   const job = await fixJobForKey(id, key);
   if (!job || !job.paid_at) return errorJson("Not found.", 404, "NOT_FOUND");
-  const target = url.searchParams.get("mode") === "authorize" ? authorizeUrl(id, `${SITE_URL}/api/github/callback`) : installUrl(id);
+  const target = url.searchParams.get("mode") === "authorize" ? await authorizeUrl(id, `${SITE_URL}/api/github/callback`) : await installUrl(id);
   const response = NextResponse.redirect(target, 303);
   response.cookies.set(FIX_KEY_COOKIE(id), key!, { httpOnly: true, secure: true, sameSite: "lax", maxAge: 1800, path: "/api/github" });
   return response;

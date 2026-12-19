@@ -1,14 +1,15 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { ConfigError } from "./db";
+import { createSetting, getSetting } from "./settings";
 
 /**
  * O agente que corrige o código (Claude Managed Agents, beta): a Anthropic roda o loop e um sandbox por sessão.
  * O repositório do cliente é montado no sandbox com o token da instalação do GitHub App; o token nunca entra no
  * container (o proxy de git da Anthropic injeta na saída), então o código do agente não consegue lê-lo.
  *
- * O agente e o ambiente são criados UMA vez por scripts/fix-agent-setup.ts, que imprime os ids:
- *   PEARCROW_FIX_AGENT_ID, PEARCROW_FIX_ENVIRONMENT_ID (e ANTHROPIC_API_KEY para o cliente).
- * Cada pedido de correção vira uma sessão nova com esses ids.
+ * O agente e o ambiente são criados UMA vez: no primeiro pedido de correção (os ids ficam em app_settings.fix_agent)
+ * ou por scripts/fix-agent-setup.ts. PEARCROW_FIX_AGENT_ID e PEARCROW_FIX_ENVIRONMENT_ID, se existirem, têm prioridade.
+ * Só ANTHROPIC_API_KEY é obrigatória. Cada pedido de correção vira uma sessão nova com esses ids.
  */
 
 export const FIX_AGENT_MODEL = "claude-opus-5-5";
@@ -40,7 +41,43 @@ export function anthropic(): Anthropic {
 }
 
 export function fixAgentConfigured(): boolean {
-  return ["ANTHROPIC_API_KEY", "PEARCROW_FIX_AGENT_ID", "PEARCROW_FIX_ENVIRONMENT_ID"].every((n) => Boolean(process.env[n]?.trim()));
+  return Boolean(process.env.ANTHROPIC_API_KEY?.trim());
+}
+
+/** A definição do agente (o script de setup usa a mesma). */
+export const FIX_AGENT_TOOLS = [
+  {
+    type: "agent_toolset_20260401" as const,
+    // ninguém assiste a sessão: as ferramentas do sandbox rodam sem pedir aprovação. O sandbox é isolado e o token
+    // do GitHub nunca entra nele (o proxy de git da Anthropic injeta na saída).
+    default_config: { enabled: true, permission_policy: { type: "always_allow" as const } },
+    configs: [
+      { name: "web_fetch" as const, enabled: false },
+      { name: "web_search" as const, enabled: false },
+    ],
+  },
+];
+
+export const FIX_ENVIRONMENT_CONFIG = { type: "cloud" as const, networking: { type: "limited" as const, allow_package_managers: true, allow_mcp_servers: false } };
+
+interface AgentIds {
+  agent_id: string;
+  environment_id: string;
+}
+
+/** Os ids do agente e do ambiente: das variáveis, de app_settings.fix_agent, ou criados agora (uma vez só). */
+export async function fixAgentIds(): Promise<AgentIds> {
+  const agent = process.env.PEARCROW_FIX_AGENT_ID?.trim();
+  const environment = process.env.PEARCROW_FIX_ENVIRONMENT_ID?.trim();
+  if (agent && environment) return { agent_id: agent, environment_id: environment };
+  const saved = await getSetting<AgentIds>("fix_agent");
+  if (saved) return saved;
+  const env = await anthropic().beta.environments.create({ name: "pearcrow-fix", config: FIX_ENVIRONMENT_CONFIG });
+  const created = await anthropic().beta.agents.create({ name: "Pearcrow Fix", description: "Fixes production problems found by the Pearcrow check and pushes a branch.", model: FIX_AGENT_MODEL, system: FIX_AGENT_SYSTEM, tools: FIX_AGENT_TOOLS });
+  const ids = { agent_id: created.id, environment_id: env.id };
+  // duas chamadas ao mesmo tempo: fica a primeira gravada
+  if (!(await createSetting("fix_agent", ids))) return (await getSetting<AgentIds>("fix_agent"))!;
+  return ids;
 }
 
 const MOUNT = "/workspace/repo";
@@ -66,9 +103,7 @@ export function fixTaskPrompt(input: { repo: string; baseBranch: string; branch:
 
 /** Cria a sessão já com a tarefa (initial_events: ela nasce em "running"). Devolve o id da sessão. */
 export async function startFixSession(input: { jobId: string; repo: string; baseBranch: string; branch: string; token: string; prompt: string }): Promise<string> {
-  const agent = process.env.PEARCROW_FIX_AGENT_ID?.trim();
-  const environment = process.env.PEARCROW_FIX_ENVIRONMENT_ID?.trim();
-  if (!agent || !environment) throw new ConfigError("PEARCROW_FIX_AGENT_ID and PEARCROW_FIX_ENVIRONMENT_ID must be set.");
+  const { agent_id: agent, environment_id: environment } = await fixAgentIds();
   const session = await anthropic().beta.sessions.create({
     agent,
     environment_id: environment,

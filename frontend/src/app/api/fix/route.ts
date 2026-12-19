@@ -11,8 +11,8 @@ import { SITE_URL } from "@/lib/site";
 export const runtime = "nodejs";
 
 /** O "Corrigir no GitHub" só aparece quando tudo o que ele precisa está configurado (GET → { available }). */
-export function GET() {
-  return json({ available: githubConfigured() && fixAgentConfigured() });
+export async function GET() {
+  return json({ available: fixAgentConfigured() && (await githubConfigured()) });
 }
 
 /**
@@ -23,7 +23,7 @@ export function GET() {
  */
 export async function POST(request: Request) {
   if (crossSite(request)) return errorJson("Not allowed.", 403, "FORBIDDEN");
-  if (!githubConfigured() || !fixAgentConfigured()) return errorJson("Fixing on GitHub isn't available yet.", 503, "NOT_CONFIGURED");
+  if (!fixAgentConfigured() || !(await githubConfigured())) return errorJson("Fixing on GitHub isn't available yet.", 503, "NOT_CONFIGURED");
   const body = await readJson(request, 2048);
   if (!body) return errorJson("Send a JSON body.", 400, "BAD_REQUEST");
   const checkId = typeof body.checkId === "string" && UUID_RE.test(body.checkId) ? body.checkId : null;

@@ -1,9 +1,12 @@
-import { createHmac, createSign, timingSafeEqual } from "node:crypto";
+import { createSign } from "node:crypto";
 import { ConfigError } from "./db";
+import { sign, verifySignature } from "./request";
+import { getSetting } from "./settings";
 
 /**
  * O GitHub App da Pearcrow (Pearcrow Fix). Sem dependência nova: o JWT do app é assinado com node:crypto (RS256)
- * e o resto são chamadas REST. Variáveis:
+ * e o resto são chamadas REST. As credenciais vêm de app_settings.github_app, gravado quando o dono cria o app em
+ * /admin com um clique (fluxo de manifesto do GitHub), ou destas variáveis, que têm prioridade:
  *   GITHUB_APP_ID, GITHUB_APP_PRIVATE_KEY (o .pem; "\n" literais viram quebras de linha), GITHUB_APP_SLUG,
  *   GITHUB_APP_CLIENT_ID e GITHUB_APP_CLIENT_SECRET (o OAuth da instalação: prova que quem voltou do GitHub
  *   tem acesso à instalação, para ninguém apontar a Pearcrow para o repositório de outra pessoa).
@@ -13,23 +16,46 @@ import { ConfigError } from "./db";
 
 const API = "https://api.github.com";
 
-function env(name: string): string {
-  const value = process.env[name]?.trim();
-  if (!value) throw new ConfigError(`${name} must be set.`);
-  return value;
+export interface GitHubAppConfig {
+  id: string;
+  slug: string;
+  pem: string;
+  clientId: string;
+  clientSecret: string;
 }
 
-export function githubConfigured(): boolean {
-  return ["GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY", "GITHUB_APP_SLUG", "GITHUB_APP_CLIENT_ID", "GITHUB_APP_CLIENT_SECRET"].every((n) => Boolean(process.env[n]?.trim()));
+/**
+ * As credenciais do app: das variáveis de ambiente, ou de app_settings.github_app (gravado pelo fluxo de manifesto
+ * em /admin, que cria o app no GitHub com um clique). null quando ainda não existe.
+ */
+export async function githubApp(): Promise<GitHubAppConfig | null> {
+  const e = (n: string) => process.env[n]?.trim() || "";
+  if (e("GITHUB_APP_ID") && e("GITHUB_APP_PRIVATE_KEY") && e("GITHUB_APP_SLUG") && e("GITHUB_APP_CLIENT_ID") && e("GITHUB_APP_CLIENT_SECRET")) {
+    return { id: e("GITHUB_APP_ID"), slug: e("GITHUB_APP_SLUG"), pem: e("GITHUB_APP_PRIVATE_KEY").replace(/\\n/g, "\n"), clientId: e("GITHUB_APP_CLIENT_ID"), clientSecret: e("GITHUB_APP_CLIENT_SECRET") };
+  }
+  const saved = await getSetting<{ id: number | string; slug: string; pem: string; client_id: string; client_secret: string }>("github_app");
+  if (!saved) return null;
+  return { id: String(saved.id), slug: saved.slug, pem: saved.pem, clientId: saved.client_id, clientSecret: saved.client_secret };
+}
+
+async function app(): Promise<GitHubAppConfig> {
+  const config = await githubApp();
+  if (!config) throw new ConfigError("The Pearcrow GitHub App isn't set up yet (create it in /admin).");
+  return config;
+}
+
+export async function githubConfigured(): Promise<boolean> {
+  return Boolean(await githubApp().catch(() => null));
 }
 
 const b64url = (input: Buffer | string) => Buffer.from(input).toString("base64url");
 
 /** O JWT do app (vale 9 minutos; o GitHub aceita até 10). */
-export function appJwt(now = Math.floor(Date.now() / 1000)): string {
-  const key = env("GITHUB_APP_PRIVATE_KEY").replace(/\\n/g, "\n");
+export async function appJwt(now = Math.floor(Date.now() / 1000)): Promise<string> {
+  const config = await app();
+  const key = config.pem;
   const header = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const payload = b64url(JSON.stringify({ iat: now - 60, exp: now + 540, iss: env("GITHUB_APP_ID") }));
+  const payload = b64url(JSON.stringify({ iat: now - 60, exp: now + 540, iss: config.id }));
   const signer = createSign("RSA-SHA256");
   signer.update(`${header}.${payload}`);
   return `${header}.${payload}.${b64url(signer.sign(key))}`;
@@ -72,7 +98,7 @@ export async function gh<T>(path: string, token: string, init: { method?: string
 /** Um token de instalação (vale 1 hora), opcionalmente restrito a um repositório. */
 export async function installationToken(installationId: number, repo?: string): Promise<string> {
   const body = repo ? { repositories: [repo.split("/")[1]], permissions: { contents: "write", pull_requests: "write", checks: "read", statuses: "read", metadata: "read" } } : undefined;
-  const data = await gh<{ token: string }>(`/app/installations/${installationId}/access_tokens`, appJwt(), { method: "POST", body });
+  const data = await gh<{ token: string }>(`/app/installations/${installationId}/access_tokens`, await appJwt(), { method: "POST", body });
   return data.token;
 }
 
@@ -96,46 +122,42 @@ export async function listRepos(installationIds: number[]): Promise<RepoInfo[]> 
 
 // ---------------------------------------------------------------- instalação + OAuth
 
-const stateKey = () => env("GITHUB_APP_CLIENT_SECRET");
-
 /** O state do GitHub: o id do pedido de correção com uma assinatura HMAC (o GitHub devolve como veio). */
 export function signState(jobId: string): string {
-  return `${jobId}.${createHmac("sha256", stateKey()).update(`fix:${jobId}`).digest("base64url")}`;
+  return `${jobId}.${sign("fix-github", jobId)}`;
 }
 
 export function verifyState(state: string | null): string | null {
   if (!state) return null;
   const [jobId, mac] = state.split(".");
-  if (!jobId || !mac) return null;
-  const expected = Buffer.from(signState(jobId).split(".")[1]);
-  const given = Buffer.from(mac);
-  return given.length === expected.length && timingSafeEqual(given, expected) ? jobId : null;
+  return jobId && verifySignature("fix-github", jobId, mac) ? jobId : null;
 }
 
 /** Instalar o app (escolher os repositórios). Com "Request user authorization during installation" ligado, o GitHub volta para o callback com ?code. */
-export function installUrl(jobId: string): string {
-  return `https://github.com/apps/${env("GITHUB_APP_SLUG")}/installations/new?state=${encodeURIComponent(signState(jobId))}`;
+export async function installUrl(jobId: string): Promise<string> {
+  return `https://github.com/apps/${(await app()).slug}/installations/new?state=${encodeURIComponent(signState(jobId))}`;
 }
 
 /** Para quem já instalou o app: só autoriza, e a Pearcrow lê as instalações a que a pessoa tem acesso. */
-export function authorizeUrl(jobId: string, redirectUri: string): string {
-  const params = new URLSearchParams({ client_id: env("GITHUB_APP_CLIENT_ID"), state: signState(jobId), redirect_uri: redirectUri });
+export async function authorizeUrl(jobId: string, redirectUri: string): Promise<string> {
+  const params = new URLSearchParams({ client_id: (await app()).clientId, state: signState(jobId), redirect_uri: redirectUri });
   return `https://github.com/login/oauth/authorize?${params}`;
 }
 
 /** Troca o ?code pelo token do usuário e devolve o login e as instalações deste app a que ele tem acesso. */
 export async function userInstallations(code: string): Promise<{ login: string; installationIds: number[] }> {
+  const config = await app();
   const response = await fetch("https://github.com/login/oauth/access_token", {
     method: "POST",
     headers: { accept: "application/json", "content-type": "application/json" },
-    body: JSON.stringify({ client_id: env("GITHUB_APP_CLIENT_ID"), client_secret: env("GITHUB_APP_CLIENT_SECRET"), code }),
+    body: JSON.stringify({ client_id: config.clientId, client_secret: config.clientSecret, code }),
     cache: "no-store",
   });
   const data = (await response.json().catch(() => ({}))) as { access_token?: string; error?: string };
   if (!data.access_token) throw new GitHubError(401, `GitHub OAuth failed: ${data.error ?? response.status}`);
   const user = await gh<{ login: string }>("/user", data.access_token);
   const list = await gh<{ installations: { id: number; app_slug: string }[] }>("/user/installations?per_page=100", data.access_token);
-  const slug = env("GITHUB_APP_SLUG");
+  const slug = config.slug;
   return { login: user.login, installationIds: list.installations.filter((i) => i.app_slug === slug).map((i) => i.id) };
 }
 
