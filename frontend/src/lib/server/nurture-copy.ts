@@ -61,8 +61,8 @@ export const NURTURE_MAIL = {
       subject: "You're on the list. Here's what you can do today",
       blocks: [
         hi(c.name, "en"),
-        "I'm Valmir, I'm building Publishub. Thanks for joining the list.",
-        "The short version: Publishub opens your app in a real browser and shows you what broke, with the evidence, before your users find it.",
+        "I'm Valmir, I'm building Pearcrow. Thanks for joining the list.",
+        "The short version: Pearcrow opens your app in a real browser and shows you what broke, with the evidence, before your users find it.",
         "Three things you can do today:",
         [
           `Run the free check on your public pages. No sign-up, about a minute: ${c.checkUrl}`,
@@ -149,15 +149,15 @@ export const NURTURE_MAIL = {
         "P.S. Fixed something? Open the report and run “Check again” to compare.",
       ],
     }),
-    footer: (unsubscribe: string) => `You're getting this because you joined the Publishub list. Don't want these emails? Unsubscribe: ${unsubscribe}`,
+    footer: (unsubscribe: string) => `You're getting this because you joined the Pearcrow list. Don't want these emails? Unsubscribe: ${unsubscribe}`,
   },
   pt: {
     welcome: (c: MailContext): Mail => ({
       subject: "Você está na lista. O que dá para fazer hoje",
       blocks: [
         hi(c.name, "pt"),
-        "Eu sou o Valmir, estou construindo a Publishub. Obrigado por entrar na lista.",
-        "Em uma frase: a Publishub abre o seu app num navegador real e mostra o que quebrou, com a evidência, antes dos seus usuários encontrarem.",
+        "Eu sou o Valmir, estou construindo a Pearcrow. Obrigado por entrar na lista.",
+        "Em uma frase: a Pearcrow abre o seu app num navegador real e mostra o que quebrou, com a evidência, antes dos seus usuários encontrarem.",
         "Três coisas que você já pode fazer hoje:",
         [
           `Rodar o teste grátis nas suas páginas públicas. Sem cadastro, cerca de um minuto: ${c.checkUrl}`,
@@ -244,6 +244,6 @@ export const NURTURE_MAIL = {
         "P.S. Corrigiu algo? Abra o relatório e use “Testar de novo” para comparar.",
       ],
     }),
-    footer: (unsubscribe: string) => `Você recebe este e-mail porque entrou na lista da Publishub. Não quer mais? Descadastrar: ${unsubscribe}`,
+    footer: (unsubscribe: string) => `Você recebe este e-mail porque entrou na lista da Pearcrow. Não quer mais? Descadastrar: ${unsubscribe}`,
   },
 } satisfies Record<Locale, unknown>;

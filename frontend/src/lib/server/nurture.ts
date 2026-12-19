@@ -46,7 +46,7 @@ const FOLLOWUP_DELAY_MS = 2 * 3600_000;
 const UNSUB = "unsubscribe";
 
 export const nurtureEnabled = () => process.env.NURTURE_ENABLED?.trim() === "1";
-const FROM = () => process.env.NURTURE_FROM_EMAIL?.trim() || "Valmir from Publishub <valmir@getpublishub.com>";
+const FROM = () => process.env.NURTURE_FROM_EMAIL?.trim() || "Valmir from Pearcrow <valmir@pearcrow.com>";
 
 export interface NurtureRow {
   id: string;

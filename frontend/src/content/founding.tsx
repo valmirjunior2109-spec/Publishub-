@@ -19,7 +19,7 @@ import type { Locale } from "@/lib/i18n";
 import { SITE_NAME, SUPPORT_EMAIL } from "@/lib/site";
 
 /**
- * Os textos da página do Publishub Monitor (/founding e /pt/founding; o endereço ficou o mesmo dos Founding Customers).
+ * Os textos da página do Pearcrow Monitor (/founding e /pt/founding; o endereço ficou o mesmo dos Founding Customers).
  * Desde 2026-12-17 a assinatura é 100% automática:
  *   1. a pessoa faz o teste grátis e liga o monitor no relatório (ou assina aqui e liga depois, com o mesmo e-mail);
  *   2. o Stripe cobra, o webhook liga o monitor, o agendamento diário roda o teste e manda e-mail quando algo novo quebra;
@@ -30,13 +30,13 @@ const R = FOUNDING_TERMS.refundDays;
 
 const en = {
   meta: {
-    title: "Publishub Monitor: your app checked every day, automatically",
-    description: "Know your app broke before your users do. Publishub checks your public pages every day and emails you only when something new breaks. US$ 19/month, cancel anytime.",
+    title: "Pearcrow Monitor: your app checked every day, automatically",
+    description: "Know your app broke before your users do. Pearcrow checks your public pages every day and emails you only when something new breaks. US$ 19/month, cancel anytime.",
   },
   hero: {
-    eyebrow: "Publishub Monitor",
+    eyebrow: "Pearcrow Monitor",
     title: "Know your app broke before your users do.",
-    sub: "Publishub checks your app's public pages every day and emails you only when something NEW breaks. Fully automatic: no calls, no setup, no terminal.",
+    sub: "Pearcrow checks your app's public pages every day and emails you only when something NEW breaks. Fully automatic: no calls, no setup, no terminal.",
     primary: "Turn on daily monitoring",
     terms: ` starting today. Cancel yourself anytime; your first payment is refundable on request within ${R} days.`,
     subscribeLead: "Not sure yet?",
@@ -102,7 +102,7 @@ const en = {
     { q: "Do I need to talk to anyone?", a: "No. You run the check, turn on the monitor, pay by card and you're done. Alerts arrive by email." },
     { q: "What does it check?", a: "Your public pages, read-only: pages that fail to load, HTTPS, JavaScript and console errors, failed requests, broken links, the mobile layout and speed. Every day it compares the result with the day before and emails you only about what's new." },
     {
-      q: "Why pay US$ 19 if Publishub is still early?",
+      q: "Why pay US$ 19 if Pearcrow is still early?",
       a: `Today it already replaces opening every page on desktop and phone after each deploy, for up to 3 apps (under US$ 6.50 each). Subscribing now locks your price: it stays US$ 19 while you stay subscribed, including login flows and more frequent checks when they launch. If it isn't worth it, your first payment is refundable on request within ${R} days.`,
     },
     { q: "When am I charged?", a: `On the day you subscribe, then monthly. Cancel yourself anytime at ${BILLING_PATH}; your first payment is refundable on request within ${R} days.` },
@@ -115,8 +115,8 @@ const en = {
         </>
       ),
     },
-    { q: "Does Publishub fix code?", a: "No. It shows what broke, with the details to reproduce it, and you or your agent fix it." },
-    { q: "Does Publishub check security?", a: "Not yet. It won't be a full security audit." },
+    { q: "Does Pearcrow fix code?", a: "No. It shows what broke, with the details to reproduce it, and you or your agent fix it." },
+    { q: "Does Pearcrow check security?", a: "Not yet. It won't be a full security audit." },
   ] as FaqItem[],
   final: {
     title: "Ship with more confidence.",
@@ -129,13 +129,13 @@ export type FoundingCopy = typeof en;
 
 const pt: FoundingCopy = {
   meta: {
-    title: "Publishub Monitor: seu app verificado todo dia, automaticamente",
-    description: "Saiba que seu app quebrou antes dos seus usuários. A Publishub verifica suas páginas públicas todo dia e te avisa por e-mail só quando algo novo quebra. US$ 19/mês, cancele quando quiser.",
+    title: "Pearcrow Monitor: seu app verificado todo dia, automaticamente",
+    description: "Saiba que seu app quebrou antes dos seus usuários. A Pearcrow verifica suas páginas públicas todo dia e te avisa por e-mail só quando algo novo quebra. US$ 19/mês, cancele quando quiser.",
   },
   hero: {
-    eyebrow: "Publishub Monitor",
+    eyebrow: "Pearcrow Monitor",
     title: "Saiba que seu app quebrou antes dos seus usuários.",
-    sub: "A Publishub verifica as páginas públicas do seu app todo dia e te avisa por e-mail só quando algo NOVO quebra. Tudo automático: sem call, sem configuração, sem terminal.",
+    sub: "A Pearcrow verifica as páginas públicas do seu app todo dia e te avisa por e-mail só quando algo NOVO quebra. Tudo automático: sem call, sem configuração, sem terminal.",
     primary: "Ligar o monitor diário",
     terms: ` a partir de hoje. Cancele sozinho quando quiser; a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
     subscribeLead: "Ainda em dúvida?",
@@ -201,7 +201,7 @@ const pt: FoundingCopy = {
     { q: "Preciso falar com alguém?", a: "Não. Você faz o teste, liga o monitor, paga no cartão e pronto. Os alertas chegam por e-mail." },
     { q: "O que ele verifica?", a: "Suas páginas públicas, só leitura: páginas que não carregam, HTTPS, erros de JavaScript e do console, requisições que falham, links quebrados, o layout no celular e a velocidade. Todo dia ele compara com o dia anterior e te avisa só do que é novo." },
     {
-      q: "Por que pagar US$ 19 se a Publishub ainda está no começo?",
+      q: "Por que pagar US$ 19 se a Pearcrow ainda está no começo?",
       a: `Hoje ela já substitui abrir cada página no computador e no celular depois de cada deploy, para até 3 apps (menos de US$ 6,50 cada). Quem assina agora trava o preço: fica em US$ 19 enquanto seguir assinando, inclusive quando entrarem os fluxos com login e as verificações mais frequentes. Se não valer a pena, a primeira mensalidade é reembolsável a pedido em até ${R} dias.`,
     },
     { q: "Quando eu sou cobrado?", a: `No dia em que você assina, e depois todo mês. Cancele sozinho quando quiser em ${BILLING_PATH}; a primeira mensalidade é reembolsável a pedido em até ${R} dias.` },
@@ -214,8 +214,8 @@ const pt: FoundingCopy = {
         </>
       ),
     },
-    { q: "A Publishub corrige código?", a: "Não. Ela mostra o que quebrou, com os detalhes para reproduzir, e quem corrige é você ou seu agente." },
-    { q: "A Publishub verifica segurança?", a: "Ainda não. Não vai ser uma auditoria completa de segurança." },
+    { q: "A Pearcrow corrige código?", a: "Não. Ela mostra o que quebrou, com os detalhes para reproduzir, e quem corrige é você ou seu agente." },
+    { q: "A Pearcrow verifica segurança?", a: "Ainda não. Não vai ser uma auditoria completa de segurança." },
   ],
   final: {
     title: "Publique com mais confiança.",

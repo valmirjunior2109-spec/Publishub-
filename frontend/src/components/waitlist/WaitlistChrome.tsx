@@ -30,9 +30,9 @@ const COPY = {
     logo: `${SITE_NAME} early access`,
     switchLabel: "Ver em português",
     switchShort: "PT",
-    about: "Publishub tests apps built with AI in a real browser and shows what broke, with the evidence to fix it. Today: the Publishub Check, a free check of your public pages with a paid full report.",
+    about: "Pearcrow tests apps built with AI in a real browser and shows what broke, with the evidence to fix it. Today: the Pearcrow Check, a free check of your public pages with a paid full report.",
     footer: "Footer",
-    links: { check: "Publishub Check (free)", guides: "Guides", open: "stillworks (open source)", privacy: "Privacy", terms: "Terms", contact: "Contact" },
+    links: { check: "Pearcrow Check (free)", guides: "Guides", open: "stillworks (open source)", privacy: "Privacy", terms: "Terms", contact: "Contact" },
   },
   pt: {
     nav: [
@@ -47,9 +47,9 @@ const COPY = {
     logo: `${SITE_NAME}, acesso antecipado`,
     switchLabel: "View in English",
     switchShort: "EN",
-    about: "A Publishub testa apps feitos com IA num navegador real e mostra o que quebrou, com a evidência para corrigir. Hoje: o Publishub Check, um teste grátis das suas páginas públicas com relatório completo pago.",
+    about: "A Pearcrow testa apps feitos com IA num navegador real e mostra o que quebrou, com a evidência para corrigir. Hoje: o Pearcrow Check, um teste grátis das suas páginas públicas com relatório completo pago.",
     footer: "Rodapé",
-    links: { check: "Publishub Check (grátis)", guides: "Guias (em inglês)", open: "stillworks (open source)", privacy: "Privacidade", terms: "Termos", contact: "Contato" },
+    links: { check: "Pearcrow Check (grátis)", guides: "Guias (em inglês)", open: "stillworks (open source)", privacy: "Privacidade", terms: "Termos", contact: "Contato" },
   },
 } satisfies Record<Locale, unknown>;
 
@@ -115,7 +115,7 @@ export function WaitlistHeader() {
 
   return (
     <header className="zone-yellow sticky top-0 z-40">
-      <div className="container-page flex min-h-16 items-center justify-between gap-3">
+      <div className="container-page flex min-h-16 items-center justify-between gap-2 sm:gap-3">
         <Logo href={localePath(locale, "/")} label={t.logo} />
         <nav aria-label={t.main} className="hidden md:block">
           <ul className="flex items-center gap-1">
@@ -128,7 +128,7 @@ export function WaitlistHeader() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <Link
             href={counterpart(pathname)}
             hrefLang={locale === "en" ? "pt-BR" : "en-US"}

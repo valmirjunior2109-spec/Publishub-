@@ -1,5 +1,5 @@
 /**
- * As páginas de busca do teste grátis, uma por ferramenta (getpublishub.com/app-checker/<slug>). Quem procura
+ * As páginas de busca do teste grátis, uma por ferramenta (pearcrow.com/app-checker/<slug>). Quem procura
  * "lovable app checker" cai direto num teste que funciona. Só fatos gerais sobre cada ferramenta e riscos que
  * qualquer app pode ter: nada de estatística inventada.
  */

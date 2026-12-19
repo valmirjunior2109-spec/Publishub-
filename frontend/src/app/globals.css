@@ -3,151 +3,148 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Publishub: identidade 8-bit, paleta AMARELO · PRETO · ROXO
+   Pearcrow: paleta VERDE · CREME · VERMELHO
    --------------------------------------------------------------------------
-   Duas cores que brigam no olho de propósito, sobre o preto:
-   - Amarelo #FAEA08: o cabeçalho inteiro, as curvas que abrem e fecham o hero,
-     o botão secundário, as etiquetas amarelas e os links no escuro. Texto em
-     cima dele: sempre preto (16.8:1).
-   - Roxo: o botão principal em pílula (#7C43EE, texto branco 5.4:1; o #965DF9
-     da marca com branco dá 4.0:1 e não passa), as etiquetas roxas, a faixa de
-     ferramentas e a logo (#965DF9 como texto no preto: 5.2:1). No claro, links
-     em #6A2FE0 (6.2:1).
-   - Preto #000000: o fundo. Branco #FFFFFF: o texto.
-   O hero é preto no tema escuro e claro no claro (.zone-blast + .zone-hero), entre a curva amarela de cima e a de baixo. Verde #57D98C só para verificação que
-   passou; vermelho #FF5C6C só para falha.
+   - Verde-pera #018D3E: a marca, as faixas e a pera. Como fundo de texto pequeno ele dá só 4.0:1 com o creme, então
+     botões, links e faixas com texto usam o verde de texto #017A36 (5.1:1 com o creme).
+   - Creme #FDF7E6: o fundo do site (o padrão é o tema claro).
+   - Vermelho #E71506: a mordida, o que quebrou. Com texto pequeno em cima, #D01204 (5.2:1); como texto, #C41104 (5.7:1).
+   - Tinta #0E2A18: o texto (14.4:1 no creme).
+   O tema escuro é a mesma ideia à noite: fundo verde-noite #0B1F12, texto creme.
 
    WCAG 2.2 AA nos dois temas:
    - texto ≥ 4.5:1 sobre --bg, --surface, --card e --surface-strong;
    - bordas de campos e controles ≥ 3:1 (--line-strong); --line é só decorativa;
    - foco: anel de 3px em --focus, nunca removido;
    - movimento: nada se move sozinho por mais de 5 s e "reduzir movimento" desliga tudo.
-     Exceção de marca: a onda das curvas amarelas (components/ui/Swoosh.tsx) é contínua e suave;
-     pausa fora da tela e para com "reduzir movimento".
-   Escuro (sobre #000000): ink 21 · muted 8.8 · accent 16.8 · success 11.7 · critical 7.0
-   Claro (sobre #F6F4EC): ink 19.1 · muted 6.9 · accent 6.2 · success 6.0 · critical 6.0
+   Claro (sobre #FDF7E6): ink 14.4 · muted 6.5 · accent 5.1 · critical 5.7
+   Escuro (sobre #0B1F12): ink 16.1 · muted 7.7 · accent 10.3 · critical 6.8
    ========================================================================== */
 
 :root {
   /* ---- paleta oficial ---- */
-  --brand-black: #000000;
-  --brand-white: #ffffff;
-  --brand-yellow: #faea08;
-  --brand-purple: #965df9;
-  --success-green: #57d98c;
+  --brand-green: #018d3e;
+  --brand-cream: #fdf7e6;
+  --brand-red: #e71506;
+  --brand-ink: #0e2a18;
+  /* nomes antigos, mantidos para quem ainda usa */
+  --brand-black: #0e2a18;
+  --brand-white: #fdf7e6;
+  --brand-yellow: #e3f2df;
+  --brand-purple: #018d3e;
+  --success-green: #017a36;
 
-  /* ---- papéis (tema escuro, o padrão) ---- */
-  --bg: #000000;
-  --surface: #0b0b0b; /* faixas alternadas */
-  --card: #121212;
-  --surface-strong: #1c1c1c;
-  --ink: #ffffff;
-  --muted: #a6a6b8;
-  --line: #262626; /* divisórias decorativas */
-  --line-strong: #74748c; /* bordas de campos e controles: ≥ 4:1 */
-  --accent: #faea08; /* amarelo para texto, links e ícones */
-  --accent-hover: #ffffff;
-  --accent-soft: #1d1a02;
-  --on-accent: #000000;
-  --action: #7c43ee; /* fundo dos botões principais: roxo em pílula, texto branco (5.4:1) */
-  --action-hover: #6a2fe0;
-  --on-action: #ffffff;
-  --purple-text: #965df9; /* roxo como texto (a faixa de ferramentas): 5.2:1 no preto */
-  --pixel-shadow: #965df9; /* a sombra "dura" dos botões, roxa como a da logo */
-  --pixel-shadow-alt: #faea08; /* a sombra do botão roxo (secundário): amarela */
-  --pop: #ffffff;
-  --mint: #57d98c;
-  --focus: #faea08;
-  --logo-pen: #faea08; /* a estrela e o cursor da logo */
-  --logo-shadow: #965df9;
-  /* decorativas (brilhos, grade, gradientes): nunca texto */
-  --glow-blue: #965df9;
-  --glow-orange: #faea08;
-  --glow-mint: #965df9;
-  --hero-glow: 0.35;
-  --grid-dot: rgba(255, 255, 255, 0.09);
-  --grid-line: rgba(255, 255, 255, 0.06);
-  --header-bg: rgba(0, 0, 0, 0.82);
-  --shadow-color: 240 60% 2%;
-  --icon-blue: #faea08;
-  --icon-orange: #ffffff;
-  --icon-mint: #57d98c;
-  --spot: #6a2fe0; /* faixas de destaque ("skip link"): roxo fundo com texto branco (6.8:1) */
-  --critical: #ff5c6c;
-  --critical-soft: #2a1016;
-  --success: #57d98c;
-  --success-soft: #0f2419;
-  /* alerta do teste grátis (/check): nem falha nem sucesso */
-  --warning: #ff9f43;
-  --warning-soft: #2a1c0d;
+  /* ---- papéis (tema claro, o padrão) ---- */
+  --bg: #fdf7e6;
+  --surface: #f6eed6;
+  --card: #ffffff;
+  --surface-strong: #ede2c3;
+  --ink: #0e2a18;
+  --muted: #4d5e52;
+  --line: #e6dbbe;
+  --line-strong: #6b7a6f;
+  --accent: #017a36;
+  --accent-hover: #00632e;
+  --accent-soft: #e3f2df;
+  --on-accent: #fdf7e6;
+  --action: #017a36;
+  --action-hover: #00632e;
+  --on-action: #fdf7e6;
+  --purple-text: #017a36;
+  --pixel-shadow: #0e2a18;
+  --pixel-shadow-alt: #0e2a18;
+  --pop: #0e2a18;
+  --mint: #017a36;
+  --focus: #c41104;
+  --logo-pen: #0e2a18;
+  --logo-shadow: #018d3e;
+  --glow-blue: #018d3e;
+  --glow-orange: #e71506;
+  --glow-mint: #018d3e;
+  --hero-glow: 0.16;
+  --grid-dot: rgba(14, 42, 24, 0.1);
+  --grid-line: rgba(14, 42, 24, 0.06);
+  --header-bg: rgba(253, 247, 230, 0.9);
+  --shadow-color: 140 50% 10%;
+  --icon-blue: #017a36;
+  --icon-orange: #c41104;
+  --icon-mint: #017a36;
+  --spot: #017a36;
+  --critical: #c41104;
+  --critical-soft: #fde4df;
+  --success: #017a36;
+  --success-soft: #e3f2df;
+  --warning: #8a5300;
+  --warning-soft: #fdf0d5;
+  color-scheme: light;
+}
+
+/* tema escuro: só pela escolha no botão do cabeçalho. Verde-noite, texto creme. */
+:root[data-theme="dark"] {
+  --bg: #0b1f12;
+  --surface: #10291a;
+  --card: #133020;
+  --surface-strong: #1a3d29;
+  --ink: #fdf7e6;
+  --muted: #9db3a3;
+  --line: #234a33;
+  --line-strong: #7f9a87;
+  --accent: #5be08f;
+  --accent-hover: #fdf7e6;
+  --accent-soft: #143a24;
+  --on-accent: #0b1f12;
+  --action: #017a36;
+  --action-hover: #018d3e;
+  --on-action: #fdf7e6;
+  --purple-text: #5be08f;
+  --pixel-shadow: #000000;
+  --pixel-shadow-alt: #000000;
+  --pop: #fdf7e6;
+  --mint: #5be08f;
+  --focus: #ff7a6b;
+  --logo-pen: #fdf7e6;
+  --logo-shadow: #018d3e;
+  --hero-glow: 0.3;
+  --grid-dot: rgba(253, 247, 230, 0.08);
+  --grid-line: rgba(253, 247, 230, 0.05);
+  --header-bg: rgba(11, 31, 18, 0.9);
+  --shadow-color: 140 60% 3%;
+  --icon-blue: #5be08f;
+  --icon-orange: #ff7a6b;
+  --icon-mint: #5be08f;
+  --spot: #017a36;
+  --critical: #ff7a6b;
+  --critical-soft: #3a1512;
+  --success: #5be08f;
+  --success-soft: #143a24;
+  --warning: #ffb057;
+  --warning-soft: #33240e;
   color-scheme: dark;
 }
 
-/* tema claro: só pela escolha no botão do cabeçalho. Papel quente, roxo nos links, amarelo nos botões. */
-:root[data-theme="light"] {
-  --bg: #f6f4ec;
-  --surface: #edeadf;
-  --card: #ffffff;
-  --surface-strong: #e3dfd0;
-  --ink: #000000;
-  --muted: #52526a;
-  --line: #dcd8c8;
-  --line-strong: #6f6f86;
-  --accent: #6a2fe0;
-  --accent-hover: #5320c4;
-  --accent-soft: #efe7ff;
-  --on-accent: #ffffff;
-  --pixel-shadow: #000000;
-  --pop: #000000;
-  --mint: #0f6b3b;
-  --focus: #6a2fe0;
-  --logo-pen: #6a2fe0;
-  --logo-shadow: #965df9;
-  --hero-glow: 0.18;
-  --grid-dot: rgba(0, 0, 0, 0.1);
-  --grid-line: rgba(0, 0, 0, 0.06);
-  --header-bg: rgba(246, 244, 236, 0.85);
-  --shadow-color: 240 30% 20%;
-  --icon-blue: #6a2fe0;
-  --icon-orange: #000000;
-  --icon-mint: #0f6b3b;
-  --spot: #6a2fe0;
-  --critical: #b42318;
-  --critical-soft: #fde8e6;
-  --success: #0f6b3b;
-  --success-soft: #e3f4e9;
-  --warning: #8a5300;
-  --warning-soft: #fdf3e1;
-  color-scheme: light;
-  --pixel-shadow-alt: #000000;
-  --action: #7c43ee;
-  --action-hover: #6a2fe0;
-  --on-action: #ffffff;
-  --purple-text: #6a2fe0;
-}
-
 /* ---------------------------------------------------------------------------
-   Seções de destaque (hero e preços): sempre pretas, nos dois temas. Redefinem os
-   papéis só lá dentro, então todo componente se adapta sozinho.
+   .zone-blast: as seções escuras de sempre (terminais, mockups de código). Verde-noite nos dois temas.
+   .zone-hero: as seções de página (heros e o fechamento da home) seguem o tema, por isso, fora do escuro, voltam
+   para os papéis do tema claro. Mais específico que .zone-blast, então ganha dele.
    --------------------------------------------------------------------------- */
 .zone-blast {
-  --bg: #000000;
-  --surface: #000000;
-  --card: #121212;
-  --surface-strong: #1c1c1c;
-  --ink: #ffffff;
-  --muted: #a6a6b8;
-  --line: #262626;
-  --line-strong: #74748c;
-  --accent: #faea08;
-  --accent-hover: #ffffff;
-  --accent-soft: #1d1a02;
-  --focus: #faea08;
-  --logo-pen: #faea08;
-  --purple-text: #965df9;
-  --success: #57d98c;
-  --critical: #ff5c6c;
-  --warning: #ff9f43;
+  --bg: #0b1f12;
+  --surface: #0b1f12;
+  --card: #133020;
+  --surface-strong: #1a3d29;
+  --ink: #fdf7e6;
+  --muted: #9db3a3;
+  --line: #234a33;
+  --line-strong: #7f9a87;
+  --accent: #5be08f;
+  --accent-hover: #fdf7e6;
+  --accent-soft: #143a24;
+  --focus: #ff7a6b;
+  --logo-pen: #fdf7e6;
+  --purple-text: #5be08f;
+  --success: #5be08f;
+  --critical: #ff7a6b;
+  --warning: #ffb057;
   background: var(--bg);
   color: var(--ink);
   color-scheme: dark;
@@ -156,53 +153,68 @@
 .zone-blast .landing-beam {
   display: none;
 }
-
-/* As seções de página (heros e o fechamento da home) levam também .zone-hero: no tema claro elas seguem o claro, senão
-   o botão de tema não muda nada na primeira tela. Terminais e mockups de código continuam só com .zone-blast (sempre
-   escuros). Mais específico que .zone-blast, então ganha dele. */
-:root[data-theme="light"] .zone-hero {
-  --bg: #f6f4ec;
-  --surface: #edeadf;
+:root:not([data-theme="dark"]) .zone-hero {
+  --bg: #fdf7e6;
+  --surface: #f6eed6;
   --card: #ffffff;
-  --surface-strong: #e3dfd0;
-  --ink: #000000;
-  --muted: #52526a;
-  --line: #dcd8c8;
-  --line-strong: #6f6f86;
-  --accent: #6a2fe0;
-  --accent-hover: #5320c4;
-  --accent-soft: #efe7ff;
-  --focus: #6a2fe0;
-  --logo-pen: #6a2fe0;
-  --purple-text: #6a2fe0;
-  --success: #0f6b3b;
-  --critical: #b42318;
+  --surface-strong: #ede2c3;
+  --ink: #0e2a18;
+  --muted: #4d5e52;
+  --line: #e6dbbe;
+  --line-strong: #6b7a6f;
+  --accent: #017a36;
+  --accent-hover: #00632e;
+  --accent-soft: #e3f2df;
+  --focus: #c41104;
+  --logo-pen: #0e2a18;
+  --purple-text: #017a36;
+  --success: #017a36;
+  --critical: #c41104;
   --warning: #8a5300;
   color-scheme: light;
 }
 
-/* o cabeçalho amarelo: texto e bordas pretos, botão roxo, logo preta com detalhes roxos */
-.zone-yellow {
-  --bg: #faea08;
-  --header-bg: #faea08;
-  --surface: rgba(0, 0, 0, 0.08);
-  --card: #faea08;
-  --ink: #000000;
-  --muted: #333333;
-  --line: rgba(0, 0, 0, 0.15);
-  --line-strong: #000000;
-  --accent: #000000;
-  --accent-hover: #000000;
-  --accent-soft: rgba(0, 0, 0, 0.08);
-  --focus: #000000;
-  --logo-pen: #7c43ee;
-  --logo-shadow: #7c43ee;
+/* as faixas da marca: verde (texto creme, 5.1:1) e vermelha (texto creme, 5.2:1), nos dois temas */
+.zone-green,
+.zone-red {
+  --surface: rgba(253, 247, 230, 0.12);
+  --card: rgba(253, 247, 230, 0.1);
+  --ink: #fdf7e6;
+  --muted: #fdf7e6;
+  --line: rgba(253, 247, 230, 0.28);
+  --line-strong: #fdf7e6;
+  --accent: #fdf7e6;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(253, 247, 230, 0.14);
+  --focus: #fdf7e6;
+  --logo-pen: #fdf7e6;
+  --purple-text: #fdf7e6;
+  --success: #fdf7e6;
+  --critical: #ffe1dc;
+  --warning: #ffe7a3;
+  --action: #0e2a18;
+  --action-hover: #000000;
+  --on-action: #fdf7e6;
   background: var(--bg);
   color: var(--ink);
-  color-scheme: light;
+  color-scheme: dark;
+}
+.zone-green {
+  --bg: #017a36;
+}
+.zone-red {
+  --bg: #d01204;
 }
 
-/* as etiquetas em pílula (acima do h1): roxa com texto branco (5.4:1) e amarela com texto preto (16.8:1) */
+/* o cabeçalho: creme no claro, verde-noite no escuro (o nome ficou da fase amarela) */
+.zone-yellow {
+  background: var(--header-bg);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* as etiquetas em pílula (acima do h1): verde com texto creme (5.1:1) e verde-claro com tinta (13:1) */
 .tag {
   display: inline-flex;
   align-items: center;
@@ -214,26 +226,18 @@
   line-height: 1.2;
 }
 .tag-purple {
-  background: #7c43ee;
-  color: #ffffff;
+  background: #017a36;
+  color: #fdf7e6;
 }
 .tag-yellow {
-  background: var(--brand-yellow);
-  color: #000000;
+  background: #e3f2df;
+  color: #0e2a18;
 }
 
-/* o trecho do h1 em amarelo (o hero é sempre preto: 16.8:1) */
+/* o trecho do h1 em destaque: verde no claro, verde-claro no escuro */
 .hero-mark {
   background: none;
-  color: var(--brand-yellow);
-}
-/* no tema claro o hero é claro: amarelo vira marca-texto atrás do texto preto (19:1) */
-:root[data-theme="light"] .zone-hero .hero-mark {
-  background: var(--brand-yellow);
-  color: #000000;
-  padding: 0 0.12em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: var(--accent);
 }
 
 /* a caixa de inscrição do hero: cartão arredondado, discreto, com o campo em pílula */
@@ -305,20 +309,20 @@
     padding: 0.75rem 1rem;
     border-radius: 6px;
     background: var(--spot);
-    color: #ffffff;
+    color: #fdf7e6;
     font-weight: 600;
     text-decoration: none;
   }
   .skip-link:focus {
     top: 1rem;
-    color: #ffffff;
+    color: #fdf7e6;
   }
 
   /* rótulo de seção: etiqueta roxa em pílula, como as da referência */
   .eyebrow {
     @apply inline-flex min-h-8 items-center rounded-full px-3.5 py-1 font-sans text-sm font-bold;
-    background: #7c43ee;
-    color: #ffffff;
+    background: #017a36;
+    color: #fdf7e6;
   }
 
   /* selo em pílula, como os "badges" de lançamento */
@@ -489,25 +493,25 @@
    O terminal é sempre escuro (nos dois temas), como um terminal de verdade.
    --------------------------------------------------------------------------- */
 .terminal {
-  --t-bg: #000000;
-  --t-panel: #0b0b0b;
-  --t-line: #262626;
-  --t-ink: #ffffff;
-  --t-muted: #a6a6b8;
-  --t-accent: #faea08;
-  --t-pass: #57d98c;
-  --t-fail: #ff5c6c;
-  --t-warn: #ff9f43;
+  --t-bg: #0b1f12;
+  --t-panel: #10291a;
+  --t-line: #234a33;
+  --t-ink: #fdf7e6;
+  --t-muted: #9db3a3;
+  --t-accent: #5be08f;
+  --t-pass: #5be08f;
+  --t-fail: #ff7a6b;
+  --t-warn: #ffb057;
   background: var(--t-bg);
   color: var(--t-ink);
   border: 1px solid var(--t-line);
-  box-shadow: 6px 6px 0 0 var(--pixel-shadow), 0 40px 90px -40px rgba(150, 93, 249, 0.6);
+  box-shadow: 6px 6px 0 0 #018d3e, 0 40px 90px -40px rgba(1, 141, 62, 0.45);
 }
-:root[data-theme="light"] .terminal {
-  box-shadow: 6px 6px 0 0 #965df9, 0 40px 90px -50px rgba(0, 0, 0, 0.45);
+:root:not([data-theme="dark"]) .terminal {
+  box-shadow: 6px 6px 0 0 #018d3e, 0 40px 90px -50px rgba(0, 0, 0, 0.35);
 }
 .terminal ::selection {
-  background: rgba(250, 234, 8, 0.35);
+  background: rgba(91, 224, 143, 0.35);
 }
 
 /* as linhas do terminal aparecem em sequência, uma vez. Sem steps(1): no fim da animação o

@@ -14,13 +14,13 @@ const hits = new Map<string, number[]>();
 
 const MAIL = {
   en: {
-    subject: "Manage your Publishub Monitor subscription",
+    subject: "Manage your Pearcrow Monitor subscription",
     intro: "Use this link to cancel your subscription, change your card or see your invoices. It works for a short time and only for you.",
     cta: "Manage my subscription",
     ignore: "Didn't ask for this? Ignore this email and nothing changes.",
   },
   pt: {
-    subject: "Gerencie sua assinatura do Publishub Monitor",
+    subject: "Gerencie sua assinatura do Pearcrow Monitor",
     intro: "Use este link para cancelar a assinatura, trocar o cartão ou ver as faturas. Ele vale por pouco tempo e só para você.",
     cta: "Gerenciar minha assinatura",
     ignore: "Não pediu isso? Ignore este e-mail e nada muda.",
@@ -52,12 +52,12 @@ export async function POST(request: Request) {
     if (url) {
       const T = MAIL[locale];
       await sendEmail({
-        from: process.env.MONITOR_FROM_EMAIL?.trim() || "Publishub Monitor <alerts@getpublishub.com>",
+        from: process.env.MONITOR_FROM_EMAIL?.trim() || "Pearcrow Monitor <alerts@pearcrow.com>",
         to: email,
         replyTo: ownerEmail(),
         subject: T.subject,
         text: `${T.intro}\n\n${T.cta}: ${url}\n\n${T.ignore}`,
-        html: `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.5;color:#111;max-width:560px"><p>${escapeHtml(T.intro)}</p><p><a href="${escapeHtml(url)}" style="display:inline-block;background:#FAEA08;color:#000;box-shadow:3px 3px 0 0 #965DF9;padding:12px 18px;border-radius:3px;text-decoration:none;font-weight:700">${escapeHtml(T.cta)}</a></p><p style="font-size:13px;color:#555">${escapeHtml(T.ignore)}</p></div>`,
+        html: `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.5;color:#111;max-width:560px"><p>${escapeHtml(T.intro)}</p><p><a href="${escapeHtml(url)}" style="display:inline-block;background:#017A36;color:#FDF7E6;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">${escapeHtml(T.cta)}</a></p><p style="font-size:13px;color:#555">${escapeHtml(T.ignore)}</p></div>`,
       });
     }
     return json({ status: "sent" });

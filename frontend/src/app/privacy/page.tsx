@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy policy", alternates: { canon
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy policy" updated="December 11, 2026">
-      <p>This policy explains what {SITE_NAME} collects when you use getpublishub.com and how we use it.</p>
+      <p>This policy explains what {SITE_NAME} collects when you use pearcrow.com and how we use it.</p>
       <h2>What we collect</h2>
       <ul>
         <li>A one-way hash of your IP address, used only to limit sign-ups and free checks and to prevent abuse. We don&apos;t store your IP address itself.</li>
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           A first-party cookie, <code>publishub_attribution</code>, that remembers how you first found us (the campaign link and the domain of the referring site, never the full address you came from) and
-          the first page you opened, for up to 90 days. It&apos;s used only to see which channels bring people to Publishub, and it&apos;s only stored with your waitlist entry if you join.
+          the first page you opened, for up to 90 days. It&apos;s used only to see which channels bring people to Pearcrow, and it&apos;s only stored with your waitlist entry if you join.
         </li>
         <li>
           If you run a free app check: the URL you enter, the results of the check (errors, failed requests and the addresses of the pages we opened) and screenshots of the public pages we opened. Anyone with

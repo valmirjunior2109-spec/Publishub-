@@ -12,7 +12,7 @@ import { AI_TOOL_LABELS, AI_TOOLS, BUILDING_MAX, PRIORITY_FLOW_LABELS, PRIORITY_
 
 const COPY = {
   en: {
-    title: "Help decide what Publishub checks first",
+    title: "Help decide what Pearcrow checks first",
     lead: "Three optional questions. Valmir reads every answer, and it decides which flows the full version learns first.",
     tool: "Which tool did you use to build your app?",
     flow: "Which flow in your app would you most like checked first?",
@@ -24,10 +24,10 @@ const COPY = {
     sending: "Sending…",
     empty: "Answer at least one question, or just skip this.",
     error: "We couldn't save your answers. Please try again later.",
-    thanks: "Thank you! That helps decide what Publishub checks first.",
+    thanks: "Thank you! That helps decide what Pearcrow checks first.",
   },
   pt: {
-    title: "Ajude a decidir o que a Publishub verifica primeiro",
+    title: "Ajude a decidir o que a Pearcrow verifica primeiro",
     lead: "Três perguntas opcionais. O Valmir lê todas as respostas, e elas decidem quais fluxos a versão completa aprende primeiro.",
     tool: "Qual ferramenta você usou para criar seu app?",
     flow: "Qual é o fluxo do seu app que você gostaria de ver verificado primeiro?",
@@ -39,7 +39,7 @@ const COPY = {
     sending: "Enviando…",
     empty: "Responda pelo menos uma pergunta, ou pode pular esta parte.",
     error: "Não conseguimos salvar suas respostas. Tente de novo mais tarde.",
-    thanks: "Obrigado! Isso ajuda a decidir o que a Publishub verifica primeiro.",
+    thanks: "Obrigado! Isso ajuda a decidir o que a Pearcrow verifica primeiro.",
   },
 } satisfies Record<Locale, unknown>;
 

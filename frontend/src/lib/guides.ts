@@ -1,7 +1,7 @@
 /**
- * Os guias (getpublishub.com/guides/<slug>): respostas completas às perguntas que quem constrói com IA faz
+ * Os guias (pearcrow.com/guides/<slug>): respostas completas às perguntas que quem constrói com IA faz
  * ao Google e ao ChatGPT. Cada um começa pela resposta direta (é o trecho que os assistentes citam), segue
- * com passos concretos e termina no teste grátis e no plano pago (Publishub Monitor). Só fatos gerais e verificáveis:
+ * com passos concretos e termina no teste grátis e no plano pago (Pearcrow Monitor). Só fatos gerais e verificáveis:
  * nada de estatística inventada, nada de promessa do produto que ainda não existe.
  */
 
@@ -62,7 +62,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Make it automatic",
         paragraphs: [
-          "Doing this by hand after every prompt eats the time the AI saved. Two free tools run the same kind of check for you: Publishub's free app check opens your deployed app in a real browser and lists crashes, failed requests and broken pages; stillworks, its open-source counterpart, re-runs the check on your machine every time Claude Code or Cursor changes a file (npx stillworks dev).",
+          "Doing this by hand after every prompt eats the time the AI saved. Two free tools run the same kind of check for you: Pearcrow's free app check opens your deployed app in a real browser and lists crashes, failed requests and broken pages; stillworks, its open-source counterpart, re-runs the check on your machine every time Claude Code or Cursor changes a file (npx stillworks dev).",
         ],
       },
     ],
@@ -168,7 +168,7 @@ with check (auth.uid() = user_id);`,
         heading: "After launch: every change is a new risk",
         paragraphs: [
           "Each prompt can touch files beyond the one you asked about, so a page that worked yesterday can break today. Re-run the important checks after every change, or automate them.",
-          "Publishub's free checker opens your published Lovable app in a real browser and lists crashes, failed requests and broken pages in about a minute. If your Lovable project syncs to GitHub, the open-source stillworks GitHub Action can check every change automatically.",
+          "Pearcrow's free checker opens your published Lovable app in a real browser and lists crashes, failed requests and broken pages in about a minute. If your Lovable project syncs to GitHub, the open-source stillworks GitHub Action can check every change automatically.",
         ],
       },
     ],
@@ -250,7 +250,7 @@ with check (auth.uid() = user_id);`,
       {
         heading: "Step 3: automate the boring part",
         paragraphs: [
-          "Publishub's free app check opens your public URL in a real browser, visits your key pages and reports JavaScript crashes, failed requests, broken links and mobile layout problems in about a minute, with no setup. If you build in Claude Code or Cursor, stillworks (free, open source) re-runs that check on your machine after every change, and your agent can write your signup and login flows as journeys for it.",
+          "Pearcrow's free app check opens your public URL in a real browser, visits your key pages and reports JavaScript crashes, failed requests, broken links and mobile layout problems in about a minute, with no setup. If you build in Claude Code or Cursor, stillworks (free, open source) re-runs that check on your machine after every change, and your agent can write your signup and login flows as journeys for it.",
         ],
       },
     ],
@@ -309,7 +309,7 @@ with check (auth.uid() = user_id);`,
         heading: "Find yours in five minutes",
         paragraphs: [
           "Open the deployed URL in a private window with DevTools open. Check the Console for red errors and the Network tab for requests in red, then click the first failing request and read its response. If the build itself fails, the first error in the provider's build log is the one to fix; later errors are often consequences of it.",
-          "Publishub's free app check does this pass for you: it opens your deployed app in a real browser on desktop and phone, visits key pages and lists crashes, failed requests and broken pages, with the evidence to paste into your coding agent.",
+          "Pearcrow's free app check does this pass for you: it opens your deployed app in a real browser on desktop and phone, visits key pages and lists crashes, failed requests and broken pages, with the evidence to paste into your coding agent.",
         ],
       },
     ],
@@ -369,7 +369,7 @@ with check (auth.uid() = user_id);`,
       {
         heading: "Catch it before your users do",
         paragraphs: [
-          "Blank screens are easy to miss because the deploy itself succeeds. Open the production URL after every deploy, on desktop and phone, with the console open. Publishub's free app check does exactly that in a real browser and reports JavaScript crashes and failed requests with the error text, so you see the blank page before a user tells you about it.",
+          "Blank screens are easy to miss because the deploy itself succeeds. Open the production URL after every deploy, on desktop and phone, with the console open. Pearcrow's free app check does exactly that in a real browser and reports JavaScript crashes and failed requests with the error text, so you see the blank page before a user tells you about it.",
         ],
       },
     ],
@@ -392,7 +392,7 @@ with check (auth.uid() = user_id);`,
     description:
       "Manual checks, asking the agent, Playwright and Cypress, uptime monitors, error tracking and real-browser checks: what each one catches in an AI-built app, what it costs in setup, and how to combine them.",
     answer:
-      "There is no single tool that catches everything in an AI-built app, so combine a few by what they see. A short manual pass covers your critical flows; end-to-end frameworks like Playwright or Cypress automate those flows if you can maintain test code; uptime monitors only tell you the site responds; error trackers like Sentry show errors after real users hit them; and a real-browser check of your public pages, like Publishub's free check, catches crashes, failed requests and broken pages with no setup. Most solo builders start with the manual pass plus a zero-setup check, and add automated flows when the app makes money.",
+      "There is no single tool that catches everything in an AI-built app, so combine a few by what they see. A short manual pass covers your critical flows; end-to-end frameworks like Playwright or Cypress automate those flows if you can maintain test code; uptime monitors only tell you the site responds; error trackers like Sentry show errors after real users hit them; and a real-browser check of your public pages, like Pearcrow's free check, catches crashes, failed requests and broken pages with no setup. Most solo builders start with the manual pass plus a zero-setup check, and add automated flows when the app makes money.",
     sections: [
       {
         heading: "What each option catches",
@@ -418,8 +418,8 @@ with check (auth.uid() = user_id);`,
             text: "A script in your app reports errors from real users' browsers, with stack traces. Essential once you have traffic; by definition it tells you after a user hit the problem, and needs an SDK in your code.",
           },
           {
-            title: "Real-browser checks of public pages: Publishub Check",
-            text: "Paste a URL and Publishub opens the app in a real browser on desktop and phone, visits key pages and reports JavaScript crashes, failed requests, broken links and mobile layout problems in about a minute. Free, no setup, read-only. It doesn't log in or submit forms, so flows behind a login need one of the options above (or Publishub's manual verification while the automated version is in development).",
+            title: "Real-browser checks of public pages: Pearcrow Check",
+            text: "Paste a URL and Pearcrow opens the app in a real browser on desktop and phone, visits key pages and reports JavaScript crashes, failed requests, broken links and mobile layout problems in about a minute. Free, no setup, read-only. It doesn't log in or submit forms, so flows behind a login need one of the options above (or Pearcrow's manual verification while the automated version is in development).",
           },
         ],
       },
@@ -433,15 +433,15 @@ with check (auth.uid() = user_id);`,
     faq: [
       {
         q: "What's the fastest way to test an app built with Lovable, Bolt or Cursor?",
-        a: "Run your critical flows once by hand in the deployed app, then paste the public URL into a zero-setup real-browser check such as Publishub's free check. Together they take under ten minutes and need no code.",
+        a: "Run your critical flows once by hand in the deployed app, then paste the public URL into a zero-setup real-browser check such as Pearcrow's free check. Together they take under ten minutes and need no code.",
       },
       {
         q: "Do I need Playwright if I already use Sentry?",
         a: "They answer different questions. Sentry tells you what broke for real users; Playwright tells you whether a flow works before users try it. Start with whichever problem costs you more today.",
       },
       {
-        q: "Is Publishub a replacement for Playwright?",
-        a: "Not today. Publishub Check covers public pages with no setup; Playwright covers any flow you script. Automated checks of logged-in flows are in development at Publishub.",
+        q: "Is Pearcrow a replacement for Playwright?",
+        a: "Not today. Pearcrow Check covers public pages with no setup; Playwright covers any flow you script. Automated checks of logged-in flows are in development at Pearcrow.",
       },
     ],
     source: "guide_tools_compared",
@@ -533,7 +533,7 @@ export async function GET(request: Request) {
         heading: "Confirm the fix in production",
         paragraphs: [
           "Sign up on the deployed site with an email address you have never used there, open the confirmation email on a different device, click the link and check that you land logged in on the right page. Then log out and log back in. Testing on localhost doesn't prove anything here, because every one of these problems only exists in production.",
-          "To repeat this after every deploy without burning a new email each time, Publishub's free sign-up test (getpublishub.com/check/signup) signs up on your live site like a real user and tells you the exact field or request where it broke.",
+          "To repeat this after every deploy without burning a new email each time, Pearcrow's free sign-up test (pearcrow.com/check/signup) signs up on your live site like a real user and tells you the exact field or request where it broke.",
         ],
       },
     ],
@@ -854,7 +854,7 @@ const url2 = import.meta.env.SUPABASE_URL;`,
         heading: "Confirm it works",
         paragraphs: [
           "Open the live URL in a private window, so no old session or cache helps you. Load the home page, sign up with a new account, save something and reload to see it is still there. Then check the console and the Network tab one more time: no red errors means the live site matches the preview.",
-          "Publishub tests web apps, not social media posts. Its free Publishub Check looks at public pages of your live site, and Publishub Monitor (paid) keeps checking them every day. Automated tests of logged-in flows are still in development.",
+          "Pearcrow tests web apps, not social media posts. Its free Pearcrow Check looks at public pages of your live site, and Pearcrow Monitor (paid) keeps checking them every day. Automated tests of logged-in flows are still in development.",
         ],
       },
     ],

@@ -14,7 +14,7 @@ import { assertPublicHost, isBlockedRequestHost } from "./url";
  * dados: só abre páginas públicas. Quem chama (a rota da API ou o script de lote) guarda o resultado.
  */
 
-export const USER_AGENT = "PublishubCheck/1.0 (+https://getpublishub.com/check)";
+export const USER_AGENT = "PearcrowCheck/1.0 (+https://pearcrow.com/check)";
 const DESKTOP_UA = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0 Safari/537.36 ${USER_AGENT}`;
 const MOBILE_UA = `Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1 ${USER_AGENT}`;
 

@@ -16,7 +16,7 @@ const DEMO_VARIANTS = ["ok", "broken", "field"] as const;
 export async function generateMetadata(): Promise<Metadata> {
   const host = new URL(SITE_URL).hostname.replace(/^www\./, "");
   return {
-    title: "Acme Notes · Publishub demo app",
+    title: "Acme Notes · Pearcrow demo app",
     robots: { index: false, follow: false },
     other: { [VERIFY_META]: [verificationToken(host), verificationToken(`www.${host}`)] },
   };

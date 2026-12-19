@@ -1,6 +1,6 @@
 /**
  * O teste grátis em lote, para conferir os SEUS próprios apps (vários projetos ou deploys de uma vez).
- * Não use em apps de terceiros: o Publishub não testa o software de ninguém sem a pessoa pedir.
+ * Não use em apps de terceiros: a Pearcrow não testa o software de ninguém sem a pessoa pedir.
  * Lê URLs (uma por linha; linhas vazias e com # são ignoradas), roda o mesmo teste do /check em cada uma,
  * uma de cada vez, e escreve um CSV. No fim, mostra o resumo no terminal. Não grava nada no banco.
  *

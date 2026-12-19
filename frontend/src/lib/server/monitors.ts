@@ -15,7 +15,7 @@ import { emailPattern, hasActiveSubscription } from "./subscription";
  *
  * Os links de confirmar e parar levam uma assinatura HMAC do id: nada de token guardado no banco.
  *
- * Desde dezembro de 2026 o monitor é pago (Publishub Monitor, a assinatura de lib/server/subscription.ts):
+ * Desde dezembro de 2026 o monitor é pago (Pearcrow Monitor, a assinatura de lib/server/subscription.ts):
  * sem assinatura, o monitor nasce 'pending' e a pessoa vai para o Stripe Checkout; o webhook liga o monitor quando o
  * pagamento conclui (activatePaidMonitor) e para todos os monitores do e-mail quando a assinatura acaba
  * (stopMonitorsForEmail). Com a assinatura já ativa, o monitor novo segue a confirmação por e-mail de sempre.
@@ -29,7 +29,7 @@ export const MAX_MONITORS_PER_EMAIL = 3;
 /** Monitores criados por IP por dia. */
 const MAX_PER_IP_PER_DAY = 5;
 
-const FROM = () => process.env.MONITOR_FROM_EMAIL?.trim() || "Publishub Monitor <alerts@getpublishub.com>";
+const FROM = () => process.env.MONITOR_FROM_EMAIL?.trim() || "Pearcrow Monitor <alerts@pearcrow.com>";
 
 export type MonitorStatus = "pending" | "active" | "stopped";
 
@@ -65,7 +65,7 @@ function hostOf(url: string): string {
 const MAIL = {
   en: {
     confirmSubject: (host: string) => `Confirm the daily check of ${host}`,
-    confirmIntro: (host: string) => `You asked Publishub to check the public pages of ${host} every day and email you only when something new breaks.`,
+    confirmIntro: (host: string) => `You asked Pearcrow to check the public pages of ${host} every day and email you only when something new breaks.`,
     confirmCta: "Confirm and turn on the monitor",
     confirmIgnore: "Didn't ask for this? Ignore this email and nothing happens.",
     alertSubject: (n: number, host: string) => `${n} new ${n === 1 ? "problem" : "problems"} on ${host}`,
@@ -73,11 +73,11 @@ const MAIL = {
     alertCta: "Open the report (compared with the previous check)",
     alertScope: "The monitor opens your public pages only, read-only. Flows behind a login weren't checked.",
     stop: "Stop this monitor",
-    sign: "Valmir, Publishub",
+    sign: "Valmir, Pearcrow",
   },
   pt: {
     confirmSubject: (host: string) => `Confirme a verificação diária de ${host}`,
-    confirmIntro: (host: string) => `Você pediu para a Publishub verificar as páginas públicas de ${host} todo dia e te avisar por e-mail só quando algo novo quebrar.`,
+    confirmIntro: (host: string) => `Você pediu para a Pearcrow verificar as páginas públicas de ${host} todo dia e te avisar por e-mail só quando algo novo quebrar.`,
     confirmCta: "Confirmar e ligar o monitor",
     confirmIgnore: "Não pediu isso? Ignore este e-mail e nada acontece.",
     alertSubject: (n: number, host: string) => `${n} ${n === 1 ? "problema novo" : "problemas novos"} em ${host}`,
@@ -85,7 +85,7 @@ const MAIL = {
     alertCta: "Abrir o relatório (comparado com o teste anterior)",
     alertScope: "O monitor abre só as páginas públicas, sem mexer em nada. Fluxos com login não foram testados.",
     stop: "Parar este monitor",
-    sign: "Valmir, Publishub",
+    sign: "Valmir, Pearcrow",
   },
 } satisfies Record<Locale, unknown>;
 
@@ -93,7 +93,7 @@ function layout(paragraphs: string[], cta: { label: string; href: string }, foot
   return [
     `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.5;color:#111;max-width:560px">`,
     ...paragraphs.map((p) => `<p>${p}</p>`),
-    `<p><a href="${escapeHtml(cta.href)}" style="display:inline-block;background:#FAEA08;color:#000000;box-shadow:3px 3px 0 0 #965DF9;padding:12px 18px;border-radius:3px;text-decoration:none;font-weight:700">${escapeHtml(cta.label)}</a></p>`,
+    `<p><a href="${escapeHtml(cta.href)}" style="display:inline-block;background:#017A36;color:#FDF7E6;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">${escapeHtml(cta.label)}</a></p>`,
     ...footer.map((p) => `<p style="font-size:13px;color:#555">${p}</p>`),
     `</div>`,
   ].join("");

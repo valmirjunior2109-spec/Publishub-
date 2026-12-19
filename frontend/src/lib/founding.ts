@@ -1,5 +1,5 @@
 /**
- * Founding Customers: a assinatura paga da Publishub. Constantes que o navegador e o servidor dividem
+ * Founding Customers: a assinatura paga da Pearcrow. Constantes que o navegador e o servidor dividem
  * (nada de segredo: o id de um preço do Stripe é público, ele aparece no próprio Checkout).
  */
 
@@ -11,7 +11,7 @@ export const DEFAULT_FOUNDING_CUSTOMERS_PRICE_ID = "price_1UaLsA2cdYlX3v8aM3XWVc
 
 /**
  * Os termos da assinatura (o card, o Checkout, a página de sucesso e /terms leem daqui).
- * Desde 2026-12-17 a assinatura é o Publishub Monitor: verificação diária automática das páginas públicas, com alerta
+ * Desde 2026-12-17 a assinatura é o Pearcrow Monitor: verificação diária automática das páginas públicas, com alerta
  * por e-mail quando algo novo quebra. Nada é feito à mão, então não há limite de vagas. Cobrada no dia em que assina;
  * a primeira mensalidade é reembolsável em até refundDays dias, pedindo pelo portal ou por e-mail.
  * noticeDays vale só para as reservas do modelo anterior (cartão guardado, US$ 0 até o lançamento).
@@ -32,13 +32,13 @@ export const BILLING_PATH = "/billing";
 export const FOUNDING_HOW_STEPS = [
   "Run the free check on your app's URL. It takes about a minute and gives you a report.",
   "On the report, turn on the daily monitor with your email and pay by card through Stripe.",
-  "Every day Publishub re-runs the check and emails you only when something NEW breaks.",
+  "Every day Pearcrow re-runs the check and emails you only when something NEW breaks.",
 ] as const;
 
 export const FOUNDING_HOW_STEPS_PT = [
   "Faça o teste grátis na URL do seu app. Leva cerca de um minuto e gera um relatório.",
   "No relatório, ligue o monitor diário com seu e-mail e pague no cartão pelo Stripe.",
-  "Todo dia a Publishub roda o teste de novo e te avisa por e-mail só quando algo NOVO quebra.",
+  "Todo dia a Pearcrow roda o teste de novo e te avisa por e-mail só quando algo NOVO quebra.",
 ] as const;
 
 export const FOUNDING_PERKS_NOW = [

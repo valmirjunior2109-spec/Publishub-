@@ -7,7 +7,7 @@ import { db } from "./db";
 import { foundingCustomersPriceId, stripe } from "./stripe";
 
 /**
- * A assinatura paga da Publishub: o Publishub Monitor, US$ 19/mês (dezembro de 2026). Tudo automático: o
+ * A assinatura paga da Pearcrow: o Pearcrow Monitor, US$ 19/mês (dezembro de 2026). Tudo automático: o
  * Checkout cobra, o webhook liga os monitores e o portal do Stripe cancela. O metadata continua
  * "founding_customers" (FOUNDING_CUSTOMERS_PRODUCT) para o webhook e a tabela founding_subscriptions seguirem iguais.
  */
@@ -55,13 +55,13 @@ export async function createSubscriptionCheckout(input: { email?: string; locale
     line_items: [{ price: priceId, quantity: 1 }],
     customer_email: input.email,
     metadata,
-    subscription_data: { metadata, description: "Publishub Monitor: daily automated check of your app, with an email when something new breaks" },
+    subscription_data: { metadata, description: "Pearcrow Monitor: daily automated check of your app, with an email when something new breaks" },
     locale: pt ? "pt-BR" : "auto",
     custom_text: {
       submit: {
         message: pt
-          ? `Publishub Monitor: ${amount}${per}. ${input.monitorId ? "O monitor liga assim que o pagamento concluir." : "Depois, ligue o monitor no relatório do teste grátis, com este e-mail."} Cancele quando quiser, sozinho, em getpublishub.com/billing.`
-          : `Publishub Monitor: ${amount}${per}. ${input.monitorId ? "Your monitor turns on as soon as the payment goes through." : "Then turn on the monitor from your free check's report, with this email."} Cancel anytime yourself at getpublishub.com/billing.`,
+          ? `Pearcrow Monitor: ${amount}${per}. ${input.monitorId ? "O monitor liga assim que o pagamento concluir." : "Depois, ligue o monitor no relatório do teste grátis, com este e-mail."} Cancele quando quiser, sozinho, em pearcrow.com/billing.`
+          : `Pearcrow Monitor: ${amount}${per}. ${input.monitorId ? "Your monitor turns on as soon as the payment goes through." : "Then turn on the monitor from your free check's report, with this email."} Cancel anytime yourself at pearcrow.com/billing.`,
       },
     },
     success_url: `${SITE_URL}${PAYMENT_SUCCESS_PATH}?session_id={CHECKOUT_SESSION_ID}${pt ? "&l=pt" : ""}`,
@@ -93,9 +93,9 @@ async function portalConfiguration(): Promise<string> {
   const ours = existing.data.find((c) => c.metadata?.product === FOUNDING_CUSTOMERS_PRODUCT) ?? existing.data.find((c) => c.is_default);
   if (ours) return (configurationId = ours.id);
   const created = await stripe().billingPortal.configurations.create({
-    name: "Publishub Monitor",
+    name: "Pearcrow Monitor",
     metadata: { product: FOUNDING_CUSTOMERS_PRODUCT },
-    business_profile: { headline: "Publishub Monitor", privacy_policy_url: `${SITE_URL}/privacy`, terms_of_service_url: `${SITE_URL}/terms` },
+    business_profile: { headline: "Pearcrow Monitor", privacy_policy_url: `${SITE_URL}/privacy`, terms_of_service_url: `${SITE_URL}/terms` },
     default_return_url: SITE_URL,
     features: {
       subscription_cancel: { enabled: true, mode: "at_period_end", cancellation_reason: { enabled: true, options: ["too_expensive", "missing_features", "unused", "low_quality", "switched_service", "other"] } },

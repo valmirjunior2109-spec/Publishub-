@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 export const runtime = "nodejs";
 
 /**
- * POST { email?, utm?, locale? } → { url } do Stripe Checkout da assinatura Publishub Monitor (US$ 19/mês).
+ * POST { email?, utm?, locale? } → { url } do Stripe Checkout da assinatura Pearcrow Monitor (US$ 19/mês).
  *
  * Desde dezembro de 2026 a assinatura é 100% automática: o monitor diário do app (ligado pelo relatório do /check com
  * o mesmo e-mail), sem verificação manual e sem limite de vagas. Quem grava a assinatura é o webhook

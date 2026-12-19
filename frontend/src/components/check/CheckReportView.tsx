@@ -26,7 +26,7 @@ import { UnlockOffer } from "./UnlockOffer";
  * tipo (com a evidência já limpa de dados sensíveis), o botão que copia o relatório para o agente de IA,
  * o compartilhamento seguro (só contagens) e, no fim, o convite para o plano pago (Founding).
  *
- * O teste continua o mesmo: só páginas públicas, só leitura. Nada aqui diz que a Publishub já verifica
+ * O teste continua o mesmo: só páginas públicas, só leitura. Nada aqui diz que a Pearcrow já verifica
  * fluxos com login, de hora em hora ou depois de cada deploy: isso está em desenvolvimento.
  */
 
@@ -104,11 +104,11 @@ const COPY = {
     didntLoad: "Didn't load",
     reloads: "Keeps reloading",
     notFound: 'Shows "not found"',
-    ctaEyebrow: "Publishub Monitor · US$ 19/month",
+    ctaEyebrow: "Pearcrow Monitor · US$ 19/month",
     ctaTitle: "Don't let your next bug be found by a user.",
     ctaText: [
       "/check is a one-time check of your app's public pages.",
-      "The Publishub Monitor runs this same check every day, automatically, and emails you only when something new breaks.",
+      "The Pearcrow Monitor runs this same check every day, automatically, and emails you only when something new breaks.",
     ],
     founding: "See the Monitor",
     foundingNote: `Charged from the day you subscribe. Cancel yourself anytime; your first payment is refundable on request within ${FOUNDING_TERMS.refundDays} days.`,
@@ -184,11 +184,11 @@ const COPY = {
     didntLoad: "Não carregou",
     reloads: "Recarrega sem parar",
     notFound: "Mostra “não encontrado”",
-    ctaEyebrow: "Publishub Monitor · US$ 19/mês",
+    ctaEyebrow: "Pearcrow Monitor · US$ 19/mês",
     ctaTitle: "Não deixe o próximo bug ser descoberto pelo seu usuário.",
     ctaText: [
       "O /check faz uma verificação pontual das páginas públicas do seu app.",
-      "O Publishub Monitor roda este mesmo teste todo dia, sozinho, e te avisa por e-mail só quando algo novo quebra.",
+      "O Pearcrow Monitor roda este mesmo teste todo dia, sozinho, e te avisa por e-mail só quando algo novo quebra.",
     ],
     founding: "Conhecer o Monitor",
     foundingNote: `Cobrado a partir do dia em que você assina. Cancele sozinho quando quiser; a primeira mensalidade é reembolsável a pedido em até ${FOUNDING_TERMS.refundDays} dias.`,
@@ -457,7 +457,7 @@ function ReportLinks({ id, t, locale }: { id: string; t: Copy; locale: Locale })
 }
 
 /**
- * O fim do relatório: o que o /check é (pontual, páginas públicas), o que a Publishub está construindo
+ * O fim do relatório: o que o /check é (pontual, páginas públicas), o que a Pearcrow está construindo
  * (em desenvolvimento) e os dois caminhos: o plano pago (Founding Customer) e o stillworks. Sem lista de espera.
  */
 function NextSteps({ t, locale }: { t: Copy; locale: Locale }) {

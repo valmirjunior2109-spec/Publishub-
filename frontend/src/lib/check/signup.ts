@@ -12,7 +12,7 @@ import { clip, crashes, open, preparePage, screenshot, shortUrl, withTimeout, ty
  * Regras que não mudam:
  * - nunca resolve CAPTCHA: com CAPTCHA na página, para e diz o que encontrou;
  * - só clica no botão de enviar do formulário de cadastro (nada de "Continue with Google", nada fora do formulário);
- * - a conta usa um e-mail @getpublishub.com que aparece no relatório, para o dono apagar depois.
+ * - a conta usa um e-mail @pearcrow.com que aparece no relatório, para o dono apagar depois.
  */
 
 export type SignupVerdict = "pass" | "fail" | "unclear" | "blocked" | "not_found";
@@ -246,10 +246,10 @@ interface Marked {
 function testIdentity() {
   const id = randomBytes(4).toString("hex");
   return {
-    email: `signup-test-${id}@getpublishub.com`,
+    email: `signup-test-${id}@pearcrow.com`,
     // atende às regras comuns: 12+ caracteres, maiúscula, minúscula, número e símbolo
     password: `Pu!${randomBytes(6).toString("base64url").replace(/[^A-Za-z0-9]/g, "x")}9a`,
-    first: "Publishub",
+    first: "Pearcrow",
     last: "Test",
     username: `pu_test_${id}`,
   };
@@ -273,11 +273,11 @@ function valueFor(kind: string, who: ReturnType<typeof testIdentity>): string | 
     case "phone":
       return "+15555550100";
     case "company":
-      return "Publishub Test";
+      return "Pearcrow Test";
     case "url":
       return "https://example.com";
     case "text":
-      return "Publishub test";
+      return "Pearcrow test";
     default:
       return null;
   }
@@ -367,7 +367,7 @@ export async function runSignupTest(target: URL, { deadlineMs, signupUrl }: { de
         break;
       }
       if (marked?.captcha) break;
-      // a origem de onde a página foi parar (getpublishub.com → www.getpublishub.com), não a da URL colada
+      // a origem de onde a página foi parar (pearcrow.com → www.pearcrow.com), não a da URL colada
       if (i === 0 && !signupUrl) for (const link of await signupLinks(page, new URL(page.url()).origin).catch(() => [])) if (!candidates.includes(link)) candidates.push(link);
     }
 

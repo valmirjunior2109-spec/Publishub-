@@ -14,7 +14,7 @@ export const runtime = "nodejs";
 const TEXT = {
   en: {
     title: "Unsubscribe",
-    ask: "Stop getting Publishub emails at this address?",
+    ask: "Stop getting Pearcrow emails at this address?",
     button: "Unsubscribe",
     done: "You're unsubscribed. You won't get any more of these emails. Your spot on the waitlist stays.",
     invalid: "This unsubscribe link isn't valid. Reply to any of our emails and we'll remove you by hand.",
@@ -22,7 +22,7 @@ const TEXT = {
   },
   pt: {
     title: "Cancelar inscrição",
-    ask: "Parar de receber os e-mails do Publishub neste endereço?",
+    ask: "Parar de receber os e-mails da Pearcrow neste endereço?",
     button: "Cancelar inscrição",
     done: "Pronto, inscrição cancelada. Você não recebe mais estes e-mails. Seu lugar na lista de espera continua.",
     invalid: "Este link não é válido. Responda qualquer e-mail nosso e tiramos você da lista na mão.",
@@ -40,7 +40,7 @@ function params(request: Request) {
 }
 
 function page(locale: "en" | "pt", title: string, body: string, status = 200): Response {
-  const html = `<!doctype html><html lang="${locale === "pt" ? "pt-BR" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)} · Publishub</title></head><body style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:480px;margin:80px auto;padding:0 20px;color:#111;line-height:1.5">${body}</body></html>`;
+  const html = `<!doctype html><html lang="${locale === "pt" ? "pt-BR" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)} · Pearcrow</title></head><body style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:480px;margin:80px auto;padding:0 20px;color:#111;line-height:1.5">${body}</body></html>`;
   return new Response(html, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
 

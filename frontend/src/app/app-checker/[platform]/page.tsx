@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ platform:
   const platform = platformBySlug((await params).platform);
   if (!platform) return {};
   const title = `Free ${platform.name} app checker: test your app in a real browser`;
-  const description = `Built your app with ${platform.name}? Paste its URL and Publishub opens it in a real browser, visits your key pages and shows JavaScript crashes, failed requests and broken pages in about a minute. Free and read-only.`;
+  const description = `Built your app with ${platform.name}? Paste its URL and Pearcrow opens it in a real browser, visits your key pages and shows JavaScript crashes, failed requests and broken pages in about a minute. Free and read-only.`;
   const path = `/app-checker/${platform.slug}`;
   return {
     title: { absolute: `${title} · ${SITE_NAME}` },

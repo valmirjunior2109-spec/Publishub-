@@ -24,7 +24,7 @@
  * O estado fica em state.json na mesma pasta: rodar de novo continua de onde parou, sem testar de novo.
  * A API aceita 5 testes por hora por IP; quando o limite chega, o script para e diz quando rodar de novo.
  * Os testes saem marcados com utm_source=outreach, para o painel do funil separar a prospecção do resto.
- * PUBLISHUB_URL troca o site (padrão: https://www.getpublishub.com).
+ * PEARCROW_URL troca o site (padrão: https://pearcrow.com).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -55,7 +55,7 @@ interface Outcome {
   error: string;
 }
 
-const BASE = (process.env.PUBLISHUB_URL || "https://www.getpublishub.com").replace(/\/+$/, "");
+const BASE = (process.env.PEARCROW_URL || "https://pearcrow.com").replace(/\/+$/, "");
 const POLL_MS = 4000;
 const REPORT_TIMEOUT_MS = 150_000;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -178,7 +178,7 @@ function reportMessage(lead: Lead, link: string, problems: number, worst: CheckI
   if (lead.locale === "pt") {
     return [
       `${hi(lead)} Vi seu post pedindo feedback do ${host}.`,
-      `Rodei ele no Publishub, um teste que eu fiz para apps feitos com IA: abre o app num navegador limpo e procura crashes, chamadas de API que falham e páginas quebradas.`,
+      `Rodei ele na Pearcrow, um teste que eu fiz para apps feitos com IA: abre o app num navegador limpo e procura crashes, chamadas de API que falham e páginas quebradas.`,
       `Achou ${problems} possíve${problems === 1 ? "l problema" : "is problemas"}. O mais grave: "${worst?.title ?? "veja no relatório"}"${where}.`,
       `Relatório (o primeiro problema aparece inteiro, de graça): ${link}`,
       `Espero que ajude!`,
@@ -186,7 +186,7 @@ function reportMessage(lead: Lead, link: string, problems: number, worst: CheckI
   }
   return [
     `${hi(lead)} saw your post asking for feedback on ${host}.`,
-    `I ran it through Publishub, a check I built for AI-made apps: it opens the app in a clean browser and looks for crashes, failing API calls and broken pages.`,
+    `I ran it through Pearcrow, a check I built for AI-made apps: it opens the app in a clean browser and looks for crashes, failing API calls and broken pages.`,
     `It found ${problems} possible problem${problems === 1 ? "" : "s"}. The worst one: "${worst?.title ?? "see the report"}"${where}.`,
     `Report (the first problem is shown in full, free): ${link}`,
     `Hope it helps!`,
@@ -197,12 +197,12 @@ function inviteMessage(lead: Lead, link: string): string {
   const host = hostOf(lead.url);
   if (lead.locale === "pt") {
     return [
-      `${hi(lead)} Eu faço o Publishub, um teste grátis para apps feitos com IA: crashes, chamadas de API que falham, páginas quebradas e layout no celular.`,
+      `${hi(lead)} Eu faço a Pearcrow, um teste grátis para apps feitos com IA: crashes, chamadas de API que falham, páginas quebradas e layout no celular.`,
       `Quer ver o que ele acha no ${host}? É um clique, leva cerca de um minuto e não precisa de cadastro: ${link}`,
     ].join("\n");
   }
   return [
-    `${hi(lead)} I build Publishub, a free check for AI-made apps: crashes, failing API calls, broken pages and layout on phones.`,
+    `${hi(lead)} I build Pearcrow, a free check for AI-made apps: crashes, failing API calls, broken pages and layout on phones.`,
     `Want to see what it finds on ${host}? One click, about a minute, no sign-up: ${link}`,
   ].join("\n");
 }

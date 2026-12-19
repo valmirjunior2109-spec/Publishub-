@@ -5,12 +5,12 @@ import { BILLING_PATH, FOUNDING_CUSTOMERS_PRODUCT, FOUNDING_TERMS, FOUNDING_TERM
 import { stripe } from "@/lib/server/stripe";
 
 export const metadata: Metadata = {
-  title: "Welcome to Publishub Monitor",
+  title: "Welcome to Pearcrow Monitor",
   robots: { index: false, follow: false },
 };
 
 /**
- * Depois do Stripe Checkout do Publishub Monitor. Lê a sessão no Stripe só para mostrar o status; quem grava a
+ * Depois do Stripe Checkout do Pearcrow Monitor. Lê a sessão no Stripe só para mostrar o status; quem grava a
  * assinatura e liga o monitor é o webhook. Modo "subscription" = o Monitor (com monitor_id quando veio de um relatório);
  * modo "setup" = as reservas de um modelo anterior (US$ 0 até o lançamento). ?l=pt = em português.
  */
@@ -36,8 +36,8 @@ const COPY = {
     subscribedNoMonitor: "You're subscribed.",
     reserved: "Your spot is reserved.",
     confirming: "We're confirming your payment",
-    fallback: "Publishub Monitor",
-    thanks: (email: string | null) => `Thank you. Publishub will check your app every day${email ? ` and email ${email}` : ""} only when something new breaks.`,
+    fallback: "Pearcrow Monitor",
+    thanks: (email: string | null) => `Thank you. Pearcrow will check your app every day${email ? ` and email ${email}` : ""} only when something new breaks.`,
     thanksNoMonitor: (email: string | null) => `Thank you. Now turn on the monitor for your app: run the free check and, on the report, turn on the daily monitor${email ? ` with ${email}` : " with the email you paid with"}. It turns on right after you confirm by email, with no second payment.`,
     reservedText: (email: string | null) => `You haven't been charged. ${email ? `We'll write to ${email} before your first charge.` : "We'll email you before your first charge."}`,
     confirmingText: "Your payment is still being confirmed. Refresh this page in a minute.",
@@ -52,7 +52,7 @@ const COPY = {
     manage: "Cancel, change your card or see invoices anytime at",
     refund: `Your first payment is refundable on request within ${FOUNDING_TERMS.refundDays} days.`,
     terms: "Full terms",
-    back: "Back to Publishub",
+    back: "Back to Pearcrow",
     reservedNote: `Your reservation is from an earlier model: you're charged nothing before we email you at least ${FOUNDING_TERMS.noticeDays} days before a first charge.`,
   },
   pt: {
@@ -60,8 +60,8 @@ const COPY = {
     subscribedNoMonitor: "Assinatura feita.",
     reserved: "Sua vaga está reservada.",
     confirming: "Estamos confirmando seu pagamento",
-    fallback: "Publishub Monitor",
-    thanks: (email: string | null) => `Obrigado. A Publishub vai verificar seu app todo dia${email ? ` e escrever para ${email}` : ""} só quando algo novo quebrar.`,
+    fallback: "Pearcrow Monitor",
+    thanks: (email: string | null) => `Obrigado. A Pearcrow vai verificar seu app todo dia${email ? ` e escrever para ${email}` : ""} só quando algo novo quebrar.`,
     thanksNoMonitor: (email: string | null) => `Obrigado. Agora ligue o monitor no seu app: faça o teste grátis e, no relatório, ligue o monitor diário${email ? ` com ${email}` : " com o e-mail do pagamento"}. Ele liga logo depois da confirmação por e-mail, sem pagar de novo.`,
     reservedText: (email: string | null) => `Você não foi cobrado. ${email ? `Vamos escrever para ${email} antes da primeira cobrança.` : "Vamos te avisar por e-mail antes da primeira cobrança."}`,
     confirmingText: "Seu pagamento ainda está sendo confirmado. Atualize esta página em um minuto.",
@@ -76,7 +76,7 @@ const COPY = {
     manage: "Cancele, troque o cartão ou veja as faturas quando quiser em",
     refund: `A primeira mensalidade é reembolsável a pedido em até ${FOUNDING_TERMS.refundDays} dias.`,
     terms: "Termos completos (em inglês)",
-    back: "Voltar para a Publishub",
+    back: "Voltar para a Pearcrow",
     reservedNote: `Sua reserva é de um modelo anterior: você não é cobrado antes de receber um e-mail nosso com pelo menos ${FOUNDING_TERMS.noticeDays} dias de antecedência.`,
   },
 };

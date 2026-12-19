@@ -10,12 +10,12 @@ const base =
   "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border font-bold no-underline transition-[color,background-color,border-color,box-shadow,transform] duration-150 " +
   "disabled:cursor-not-allowed disabled:opacity-60";
 
-/* o principal é a pílula roxa com texto branco (5.4:1) e um brilho roxo suave: sobe 1px no mouse */
+/* o principal é a pílula verde com texto creme (5.1:1): sobe 1px no mouse */
 const variants: Record<ButtonVariant, string> = {
   primary:
     "border-transparent bg-action text-on-action shadow-pixel hover:bg-action-hover hover:text-on-action hover:-translate-y-px active:translate-y-0 motion-reduce:transform-none",
-  // o secundário é a pílula amarela, com texto preto (16.8:1)
-  secondary: "border-transparent bg-yellow text-black hover:bg-[#fff35c] hover:text-black hover:-translate-y-px active:translate-y-0 motion-reduce:transform-none",
+  // o secundário é a pílula com contorno: fundo do cartão, borda forte e texto do tema
+  secondary: "border-2 border-ink bg-card text-ink hover:bg-surface hover:text-ink hover:-translate-y-px active:translate-y-0 motion-reduce:transform-none",
   ghost: "border-transparent bg-transparent text-accent hover:bg-accent-soft hover:text-accent-hover",
 };
 

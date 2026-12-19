@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /*
- * O site é a Publishub de verificação de aplicações feitas com IA. Os endereços dos produtos
+ * O site é a Pearcrow de verificação de aplicações feitas com IA. Os endereços dos produtos
  * anteriores levam para a home, para links salvos e o Google não caírem num 404:
  * - a análise de vídeo (em 11 idiomas; o código antigo foi removido e fica só no histórico do git);
  * - as landings do scanner de acessibilidade para lojas Shopify, descontinuado.
@@ -50,6 +50,8 @@ const OLD_ROUTES = [
 
 async function redirects() {
   return [
+    // o domínio antigo (getpublishub.com, com e sem www) leva para o novo, com o mesmo caminho: links salvos e o Google seguem
+    { source: "/:path*", has: [{ type: "host" as const, value: "(?:www\\.)?getpublishub\\.com" }], destination: "https://pearcrow.com/:path*", permanent: true },
     // /es/terms → /terms: esses idiomas não existem mais
     { source: `/:locale(${LOCALES})`, destination: "/", permanent: true },
     { source: `/:locale(${LOCALES})/:path*`, destination: "/:path*", permanent: true },
