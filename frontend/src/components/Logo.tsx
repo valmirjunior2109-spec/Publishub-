@@ -35,7 +35,7 @@ export function Logo({ href = "/", label = `${SITE_NAME} home` }: { href?: strin
   return (
     <Link href={href} className="inline-flex min-h-11 items-center text-ink no-underline hover:text-ink" aria-label={label}>
       <span aria-hidden="true" className="inline-flex items-center gap-1.5 whitespace-nowrap font-brand text-[1.2rem] font-bold leading-none tracking-[-0.02em] sm:text-[1.6rem]">
-        <LogoMark size="1.55em" />
+        <LogoMark size="1.25em" />
         {SITE_NAME}
       </span>
     </Link>
