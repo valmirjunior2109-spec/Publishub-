@@ -12,7 +12,7 @@ import { createSetting, getSetting } from "./settings";
  * Só ANTHROPIC_API_KEY é obrigatória. Cada pedido de correção vira uma sessão nova com esses ids.
  */
 
-export const FIX_AGENT_MODEL = "claude-opus-5-5";
+export const FIX_AGENT_MODEL = "claude-sonnet-5-5";
 
 /** O prompt de sistema do agente (o script de setup lê daqui, para o código e o agente não divergirem). */
 export const FIX_AGENT_SYSTEM = `You are Pearcrow Fix, an autonomous engineer that fixes production problems in a customer's web app.
